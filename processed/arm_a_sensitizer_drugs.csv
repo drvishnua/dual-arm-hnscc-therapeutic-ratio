@@ -1,0 +1,292 @@
+gene,drug_name,concept_id,approved,anti_neoplastic,interaction_score,interaction_types,directionality,sources
+IL6,SILTUXIMAB,rxcui:1535218,True,False,1.300631514968175,inhibitor,INHIBITORY,ChEMBL; TTD
+EGFR,MOBOCERTINIB,rxcui:2570736,True,True,1.138546736507096,inhibitor,INHIBITORY,CIViC; ChEMBL; ClinPGx; Drug Repurposing Hub; GuideToPharmacology; MOAlmanac; TTD
+EGFR,NECITUMUMAB,rxcui:1723738,True,True,0.8539100523803221,antibody; inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology; MyCancerGenome; TALC; TTD; TdgClinicalTrial
+EGFR,AUMOLERTINIB,ncit:C133691,True,True,0.5692733682535481,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; MOAlmanac
+EGFR,AFATINIB,rxcui:1430438,True,True,0.4760303165568462,inhibitor,INHIBITORY,CGI; CIViC; COSMIC; CancerCommons; DTC; DoCM; Drug Repurposing Hub; FDA; GuideToPharmacology; MOAlmanac; MyCancerGenome; MyCancerGenomeClinicalTrial; OncoKB; PRISM; TALC; TTD; TdgClinicalTrial
+AKT1,CAPIVASERTIB,iuphar.ligand:7709,True,True,0.4295663719160948,inhibitor,INHIBITORY,ChEMBL; ClearityFoundationClinicalTrial; GuideToPharmacology
+EGFR,CETUXIMAB,rxcui:318341,True,True,0.3637024297175447,antibody; inhibitor,INHIBITORY,CGI; CIViC; CancerCommons; ChEMBL; ClearityFoundationBiomarkers; DoCM; FDA; GuideToPharmacology; MyCancerGenome; TALC; TEND; TTD; TdgClinicalTrial
+EGFR,SUNVOZERTINIB,rxcui:2719226,True,True,0.3557958551584675,inhibitor,INHIBITORY,CIViC; ClinPGx; GuideToPharmacology; MOAlmanac
+EGFR,ERLOTINIB,rxcui:337525,True,True,0.2783579337416246,inhibitor,INHIBITORY,CGI; CIViC; COSMIC; CancerCommons; ClearityFoundationBiomarkers; ClearityFoundationClinicalTrial; ClinPGx; DTC; DoCM; Drug Repurposing Hub; FDA; GuideToPharmacology; MOAlmanac; MyCancerGenome; OncoKB; PRISM; TALC; TEND; TTD; TdgClinicalTrial
+CA9,ETHOXZOLAMIDE,ncit:C65561,True,False,0.2572677721915073,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub
+EGFR,LAZERTINIB,rxcui:2691150,True,True,0.2277093473014192,inhibitor,INHIBITORY,CIViC; ClinPGx; Drug Repurposing Hub; GuideToPharmacology; MOAlmanac
+EGFR,DACOMITINIB ANHYDROUS,rxcui:2058848,True,True,0.1758050107841839,inhibitor,INHIBITORY,CIViC; CancerCommons; ChEMBL; ClinPGx; DTC; Drug Repurposing Hub; FDA; GuideToPharmacology; MOAlmanac; MyCancerGenome; MyCancerGenomeClinicalTrial; OncoKB; PRISM; TALC; TTD; TdgClinicalTrial
+EGFR,OSIMERTINIB,rxcui:1721560,True,True,0.1668559872467296,inhibitor,INHIBITORY,CGI; CIViC; COSMIC; ChEMBL; ClinPGx; Drug Repurposing Hub; FDA; GuideToPharmacology; MOAlmanac; OncoKB; PRISM; TTD
+EGFR,OLMUTINIB,chembl:CHEMBL3786343,True,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,OSIMERTINIB MESYLATE,chembl:CHEMBL3545063,True,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,LAZERTINIB MESYLATE,chembl:CHEMBL6068478,True,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,ERLOTINIB HYDROCHLORIDE,chembl:CHEMBL1079742,True,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,PANITUMUMAB,rxcui:263034,True,True,0.142318342063387,antibody; inhibitor,INHIBITORY,CGI; CIViC; ChEMBL; ClearityFoundationBiomarkers; ClearityFoundationClinicalTrial; DoCM; FDA; GuideToPharmacology; MyCancerGenome; TALC; TEND; TTD; TdgClinicalTrial
+EGFR,MOBOCERTINIB SUCCINATE,chembl:CHEMBL4802239,True,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+CA9,SULTHIAME,chembl:CHEMBL328560,True,False,0.1393533766037331,inhibitor,INHIBITORY,ChEMBL
+EGFR,GEFITINIB,rxcui:328134,True,True,0.121987150340046,inhibitor,INHIBITORY,CGI; CIViC; COSMIC; CancerCommons; ChEMBL; ClearityFoundationBiomarkers; DTC; DoCM; Drug Repurposing Hub; FDA; GuideToPharmacology; MOAlmanac; MyCancerGenome; MyCancerGenomeClinicalTrial; OncoKB; PRISM; TALC; TEND; TTD; TdgClinicalTrial
+EGFR,ICOTINIB,ncit:C138996,True,True,0.08539100523803222,inhibitor,INHIBITORY,CIViC; Drug Repurposing Hub; MyCancerGenome; PRISM; TALC
+EGFR,LAPATINIB,rxcui:480167,True,True,0.07906574559077058,inhibitor,INHIBITORY,CGI; CIViC; CancerCommons; ClearityFoundationClinicalTrial; ClinPGx; DTC; DoCM; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenomeClinicalTrial; OncoKB; PRISM; TALC; TEND; TTD; TdgClinicalTrial
+AKT1,MILTEFOSINE,rxcui:1494066,True,False,0.07159439531934912,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,LAPATINIB DITOSYLATE,chembl:CHEMBL1201179,True,False,0.07115917103169352,inhibitor,INHIBITORY,ChEMBL
+EGFR,AMIVANTAMAB,chembl:CHEMBL4297774,True,False,0.07115917103169352,inhibitor,INHIBITORY,ChEMBL
+EGFR,NERATINIB,rxcui:1940643,True,True,0.05123460314281933,inhibitor,INHIBITORY,CIViC; ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM; TALC; TTD; TdgClinicalTrial
+EGFR,DACOMITINIB,chembl:CHEMBL2105719,True,False,0.04743944735446234,inhibitor,INHIBITORY,ChEMBL
+EGFR,AFATINIB DIMALEATE,chembl:CHEMBL2105712,True,False,0.04743944735446234,inhibitor,INHIBITORY,ChEMBL
+EGFR,NERATINIB MALEATE,chembl:CHEMBL3989921,True,False,0.04743944735446234,inhibitor,INHIBITORY,ChEMBL
+EGFR,BRIGATINIB,rxcui:1921217,True,True,0.03881409329001464,inhibitor,INHIBITORY,CIViC; ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM
+AKT1,EVEROLIMUS,rxcui:141704,True,True,0.03068331227972105,inhibitor,INHIBITORY,CGI; MyCancerGenomeClinicalTrial; PRISM
+AKT1,NELFINAVIR,rxcui:134527,True,True,0.02386479843978304,inhibitor,INHIBITORY,TALC
+EGFR,TUCATINIB,rxcui:2361285,True,True,0.02371972367723117,inhibitor,INHIBITORY,GuideToPharmacology; TALC
+HIF1A,NITROGLYCERIN,rxcui:4917,True,True,0.02308813340180194,inhibitor,INHIBITORY,MyCancerGenomeClinicalTrial
+EGFR,VANDETANIB,rxcui:1098413,True,True,0.02268843134343851,inhibitor,INHIBITORY,ChEMBL; ClearityFoundationBiomarkers; ClearityFoundationClinicalTrial; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; MyCancerGenomeClinicalTrial; PRISM; TALC; TTD; TdgClinicalTrial
+EGFR,PERTUZUMAB,rxcui:1298944,True,True,0.020331191723341,inhibitor,INHIBITORY,TALC
+EGFR,IBRUTINIB,rxcui:1442981,True,True,0.01323891554078018,inhibitor,INHIBITORY,DTC; GuideToPharmacology; PRISM
+EGFR,MOMELOTINIB,rxcui:2665204,True,True,0.01185986183861558,inhibitor,INHIBITORY,TALC
+EGFR,ACALABRUTINIB,rxcui:1986808,True,True,0.00889489637896169,inhibitor,INHIBITORY,GuideToPharmacology
+RAD51,AMUVATINIB,ncit:C71750,False,True,7.803789089809055,inhibitor,INHIBITORY,Drug Repurposing Hub; TALC; TdgClinicalTrial
+CASP8,Z-IETD-FMK,iuphar.ligand:5296,False,False,5.852841817356791,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,PEPOSERTIB,ncit:C120036,False,False,5.618728144662519,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; TTD
+PRKDC,NU-7026,iuphar.ligand:5959,False,False,3.745818763108345,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+ATR,M4344,chembl:CHEMBL4650286,False,False,2.926420908678395,inhibitor,INHIBITORY,ChEMBL; TTD
+IL6,CLAZAKIZUMAB,ncit:C82359,False,True,1.950947272452263,antibody,INHIBITORY,TALC; TTD; TdgClinicalTrial
+CASP8,NIVOCASAN,chembl:CHEMBL2105721,False,False,1.950947272452263,inhibitor,INHIBITORY,ChEMBL
+PRKDC,DNA-PK INHIBITOR V,iuphar.ligand:5961,False,False,1.872909381554172,inhibitor,INHIBITORY,GuideToPharmacology
+CASP3,AZ10417808,iuphar.ligand:5143,False,False,1.800874405340551,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+CA9,GAMMA-VALEROLACTONE,iuphar.ligand:13648,False,False,1.672240519244797,inhibitor,INHIBITORY,GuideToPharmacology
+CASP8,EMRICASAN,ncit:C76660,False,False,1.463210454339198,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology
+ATR,CERALASERTIB,chembl:CHEMBL4285417,False,False,1.463210454339197,inhibitor,INHIBITORY,ChEMBL
+ATR,GARTISERTIB,ncit:C129693,False,False,1.463210454339197,inhibitor,INHIBITORY,GuideToPharmacology
+ATR,ELIMUSERTIB,iuphar.ligand:10354,False,False,1.463210454339197,inhibitor,INHIBITORY,GuideToPharmacology
+ATR,CAMONSERTIB,iuphar.ligand:12073,False,False,1.463210454339197,inhibitor,INHIBITORY,GuideToPharmacology
+ATR,BERZOSERTIB,chembl:CHEMBL3989870,False,False,1.463210454339197,inhibitor,INHIBITORY,ChEMBL
+ATR,ALNODESERTIB,iuphar.ligand:13731,False,False,1.463210454339197,inhibitor,INHIBITORY,GuideToPharmacology
+ATR,TUVUSERTIB,iuphar.ligand:12082,False,False,1.463210454339197,inhibitor,INHIBITORY,GuideToPharmacology
+CASP8,COMPOUND 4 [PMID: 12408711],iuphar.ligand:8628,False,False,1.463210454339197,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,CCT244747,iuphar.ligand:8215,False,True,1.418870743601646,inhibitor,INHIBITORY,CKB-CORE; DTC; GuideToPharmacology
+HIF1A,PX-478,drugbank:DB06082,False,True,1.2005829368937,inhibitor,INHIBITORY,Drug Repurposing Hub; TALC; TTD; TdgClinicalTrial
+ATM,AZD1390,iuphar.ligand:11277,False,True,1.076384702042628,inhibitor,INHIBITORY,CKB-CORE; Drug Repurposing Hub; GuideToPharmacology; TTD
+ATR,VE-821,iuphar.ligand:8042,False,True,0.9754736362261319,inhibitor,INHIBITORY,CKB-CORE; Drug Repurposing Hub; GuideToPharmacology
+CHEK2,CHK2 INHIBITOR II,iuphar.ligand:5954,False,False,0.9555660109970271,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,KU-0060648,iuphar.ligand:8011,False,True,0.9364546907770865,inhibitor,INHIBITORY,DTC; GuideToPharmacology
+PRKDC,LARTESERTIB,iuphar.ligand:12319,False,False,0.9364546907770864,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,NU-7441,iuphar.ligand:8010,False,True,0.9364546907770864,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+PRKDC,CC-115,chembl:CHEMBL3586573,False,False,0.9364546907770864,inhibitor,INHIBITORY,ChEMBL
+CASP3,Z-DQMD-FMK,iuphar.ligand:5295,False,False,0.9004372026702756,inhibitor,INHIBITORY,GuideToPharmacology
+CASP3,AC-DEVD-CHO,iuphar.ligand:6527,False,False,0.9004372026702756,inhibitor,INHIBITORY,GuideToPharmacology
+CASP3,Z-DEVD-FMK,iuphar.ligand:5294,False,False,0.9004372026702756,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,RABUSERTIB,ncit:C81937,False,True,0.8513224461609877,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM; TALC; TTD
+CA9,SLC-0111,iuphar.ligand:10149,False,False,0.8361202596223987,inhibitor,INHIBITORY,GuideToPharmacology
+ATM,AZD0156,iuphar.ligand:9942,False,True,0.8072885265319713,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; TTD
+ATM,KU-55933,iuphar.ligand:5928,False,True,0.7175898013617522,inhibitor,INHIBITORY,DTC; Drug Repurposing Hub; GuideToPharmacology
+EGFR,NAQUOTINIB,ncit:C115110,False,True,0.7115917103169351,inhibitor,INHIBITORY,CIViC; Drug Repurposing Hub; GuideToPharmacology; TTD
+CHEK1,CCT245737,iuphar.ligand:9187,False,False,0.7094353718008232,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+CHEK1,CHIR-124,iuphar.ligand:9365,False,False,0.7094353718008232,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,RG-7741,chembl:CHEMBL3545199,False,False,0.7094353718008232,inhibitor,INHIBITORY,ChEMBL
+CHEK1,SB 218078,iuphar.ligand:6037,False,False,0.7094353718008232,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,RG-7602,chembl:CHEMBL5314388,False,False,0.7094353718008232,inhibitor,INHIBITORY,ChEMBL
+CHEK1,BEN-28010,iuphar.ligand:13893,False,False,0.7094353718008232,inhibitor,INHIBITORY,GuideToPharmacology
+IL6,SIRUKUMAB,chembl:CHEMBL1743071,False,False,0.6503157574840879,inhibitor,INHIBITORY,ChEMBL
+IL6,PACIBEKITUG,chembl:CHEMBL6068160,False,False,0.6503157574840879,inhibitor,INHIBITORY,ChEMBL; TTD
+IL6,OLOKIZUMAB,chembl:CHEMBL1743050,False,False,0.6503157574840879,inhibitor,INHIBITORY,ChEMBL
+IL6,ZILTIVEKIMAB,chembl:CHEMBL4297732,False,False,0.6503157574840879,binder; inhibitor,INHIBITORY,ChEMBL
+IL6,MRA 003 US,chembl:CHEMBL2109615,False,False,0.6503157574840879,inhibitor,INHIBITORY,ChEMBL
+IL6,ELSILIMOMAB,chembl:CHEMBL2108591,False,False,0.6503157574840879,inhibitor,INHIBITORY,ChEMBL
+HIF1A,ANTI-HIF-1ALPHA LNA ANTISENSE OLIGONUCLEOTIDE EZN-2968,ncit:C68930,False,True,0.6002914684468503,inhibitor,INHIBITORY,TALC; TTD
+ATR,AZ20,iuphar.ligand:8477,False,True,0.5852841817356791,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+ATM,KU-60019,iuphar.ligand:8041,False,True,0.5381923510213141,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; TTD
+ATM,CP466722,iuphar.ligand:9359,False,False,0.5381923510213141,inhibitor,INHIBITORY,GuideToPharmacology
+ATM,A011,iuphar.ligand:12776,False,False,0.5381923510213141,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,AZD7762,iuphar.ligand:7713,False,True,0.5320765288506174,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM; TALC; TTD
+CHEK1,PF-00477736,chembl:CHEMBL3545137,False,True,0.5320765288506174,inhibitor,INHIBITORY,CKB-CORE; ChEMBL
+CHEK2,PF-477736,iuphar.ligand:8043,False,False,0.4777830054985135,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK2,CCT241533,iuphar.ligand:8044,False,False,0.4777830054985135,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK2,XL-844,chembl:CHEMBL3544936,False,False,0.4777830054985135,inhibitor,INHIBITORY,ChEMBL
+CHEK2,CCT245737,iuphar.ligand:9187,False,False,0.4777830054985135,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,BAY-8400,iuphar.ligand:11732,False,False,0.4682273453885432,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,XRD-0394,iuphar.ligand:13457,False,False,0.4682273453885432,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,BEFOTERTINIB,ncit:C175747,False,True,0.426955026190161,inhibitor,INHIBITORY,CIViC; GuideToPharmacology
+EGFR,PD 174265,iuphar.ligand:6017,False,False,0.426955026190161,inhibitor,INHIBITORY,DTC; GuideToPharmacology
+CA9,COMPOUND 5B  [PMID: 31287314],iuphar.ligand:10434,False,False,0.4180601298111993,inhibitor,INHIBITORY,GuideToPharmacology
+CA9,COMPOUND 5A [PMID: 31287314],iuphar.ligand:10433,False,False,0.4180601298111993,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,PIK-75,iuphar.ligand:8012,False,False,0.3745818763108345,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,AZD7648,iuphar.ligand:10601,False,True,0.3745818763108345,inhibitor,INHIBITORY,GuideToPharmacology
+ATR,BAY-8400,iuphar.ligand:11732,False,False,0.3658026135847994,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK2,AZD7762,iuphar.ligand:7713,False,True,0.3583372541238852,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; TALC
+CHEK1,XL-844,chembl:CHEMBL3544936,False,False,0.3547176859004116,inhibitor,INHIBITORY,ChEMBL
+CHEK1,PF-477736,iuphar.ligand:8043,False,False,0.3547176859004116,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,MK-8776,iuphar.ligand:7943,False,False,0.3547176859004116,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,CCT241533,iuphar.ligand:8044,False,False,0.3547176859004116,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,PERIFOSINE,ncit:C1727,False,True,0.3436530975328757,inhibitor,INHIBITORY,Drug Repurposing Hub; MyCancerGenomeClinicalTrial; TALC; TdgClinicalTrial
+CA9,COMPOUND 11 [PMID: 41150938],iuphar.ligand:14261,False,False,0.3344481038489594,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,PREXASERTIB,ncit:C91392,False,True,0.3192459173103704,inhibitor,INHIBITORY,CIViC; CKB-CORE; ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM; TTD
+CHEK2,ISOGRANULATIMIDE,iuphar.ligand:5991,False,False,0.3185220036656757,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,SCH-900776,chembl:CHEMBL2386889,False,False,0.3153046096892547,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; PRISM; TTD
+EGFR,MAVELERTINIB,ncit:C120307,False,False,0.284636684126774,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,ZALUTUMUMAB,chembl:CHEMBL2107861,False,False,0.284636684126774,inhibitor,INHIBITORY,ChEMBL; TdgClinicalTrial
+EGFR,PD 158780,iuphar.ligand:6015,False,False,0.284636684126774,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,MATUZUMAB,ncit:C2012,False,True,0.284636684126774,inhibitor,INHIBITORY,TALC; TTD
+EGFR,ZIPALERTINIB,iuphar.ligand:11889,False,False,0.284636684126774,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology
+EGFR,FUTUXIMAB,chembl:CHEMBL2109388,False,False,0.284636684126774,inhibitor,INHIBITORY,ChEMBL; TTD
+EGFR,FIRMONERTINIB,iuphar.ligand:10477,False,False,0.284636684126774,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology
+EGFR,NIMOTUZUMAB,ncit:C2733,False,True,0.284636684126774,antibody; inhibitor,INHIBITORY,CGI; MyCancerGenome; TALC; TdgClinicalTrial
+EGFR,AZ5104,iuphar.ligand:11580,False,False,0.284636684126774,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,DEPATUXIZUMAB,ncit:C95206,False,True,0.284636684126774,antibody,INHIBITORY,MyCancerGenome; TTD
+ATM,LARTESERTIB,iuphar.ligand:12319,False,False,0.269096175510657,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,COMPOUND 82 [PMID: 21332118],iuphar.ligand:8805,False,False,0.2675584830791675,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,COMPOUND 25 [PMID: 20855207],iuphar.ligand:8159,False,False,0.236478457266941,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,ISOGRANULATIMIDE,iuphar.ligand:5991,False,False,0.236478457266941,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,PP-121,drugbank:DB08052,False,False,0.2341136726942716,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+CASP3,COMPOUND 4 [PMID: 12408711],iuphar.ligand:8628,False,False,0.2251093006675689,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,M-2698,drugbank:DB15431,False,True,0.2147831859580474,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology; TTD
+AKT1,BAY-1125976,chembl:CHEMBL4751394,False,False,0.2147831859580473,inhibitor,INHIBITORY,ChEMBL
+AKT1,HU7691,iuphar.ligand:12722,False,False,0.2147831859580473,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,MM-151,iuphar.ligand:9125,False,True,0.2134775130950805,antibody,INHIBITORY,GuideToPharmacology; MyCancerGenome; TTD
+EGFR,PKI166,iuphar.ligand:7642,False,False,0.2134775130950805,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology
+EGFR,IMGATUZUMAB,chembl:CHEMBL2109389,False,True,0.2134775130950805,antibody; inhibitor,INHIBITORY,ChEMBL; MyCancerGenome; TALC
+EGFR,DULIGOTUZUMAB,ncit:C116628,False,True,0.2134775130950805,antibody; inhibitor,INHIBITORY,ChEMBL; MyCancerGenome; TTD
+PRKDC,TORIN 2,iuphar.ligand:8839,False,False,0.2081010423949081,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,BMS-599626,iuphar.ligand:7647,False,False,0.1897577894178493,inhibitor,INHIBITORY,ChEMBL; DTC; GuideToPharmacology
+EGFR,MULTIKINASE INHIBITOR AEE788,ncit:C48369,False,True,0.1897577894178493,inhibitor,INHIBITORY,CIViC; TALC
+EGFR,FUTUXIMAB/MODOTUXIMAB MIXTURE,ncit:C91381,False,True,0.1897577894178493,antibody,INHIBITORY,CIViC; MyCancerGenome; TdgClinicalTrial
+CASP3,M826,iuphar.ligand:8654,False,False,0.1800874405340551,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,IPATASERTIB,ncit:C91072,False,True,0.1750085218917423,inhibitor,INHIBITORY,ChEMBL; ClearityFoundationClinicalTrial; DTC; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; MyCancerGenomeClinicalTrial; PRISM; TTD; TdgClinicalTrial
+AKT1,MK-2206,iuphar.ligand:7945,False,False,0.1718265487664378,inhibitor; modulator,INHIBITORY,ChEMBL; GuideToPharmacology
+PRKDC,PI-103,iuphar.ligand:5701,False,False,0.1702644892321975,inhibitor,INHIBITORY,GuideToPharmacology
+ATM,BERZOSERTIB,ncit:C116355,False,True,0.1681851096941606,inhibitor,INHIBITORY,CKB-CORE; Drug Repurposing Hub; GuideToPharmacology; TTD
+AKT1,AKT INHIBITOR MK2206,ncit:C90581,False,True,0.1534165613986052,inhibitor,INHIBITORY,CancerCommons; ClearityFoundationBiomarkers; ClearityFoundationClinicalTrial; MyCancerGenomeClinicalTrial; TALC
+CASP3,EMRICASAN,ncit:C76660,False,False,0.1500728671117126,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub
+AKT1,A-674563,iuphar.ligand:5655,False,False,0.1431887906386982,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,MK-2201,chembl:CHEMBL3545000,False,False,0.1431887906386982,inhibitor,INHIBITORY,ChEMBL
+AKT1,MIRANSERTIB,iuphar.ligand:9429,False,False,0.1431887906386982,inhibitor; modulator,INHIBITORY,GuideToPharmacology
+AKT1,PIFUSERTIB,chembl:CHEMBL4297329,False,False,0.1431887906386982,negative modulator,INHIBITORY,ChEMBL
+AKT1,MS15,iuphar.ligand:12216,False,False,0.1431887906386982,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,TRICIRIBINE PHOSPHATE,chembl:CHEMBL462018,False,False,0.1431887906386982,inhibitor,INHIBITORY,ChEMBL
+AKT1,AFURESERTIB HYDROCHLORIDE,ncit:C142902,False,True,0.1431887906386982,inhibitor,INHIBITORY,ClearityFoundationClinicalTrial
+AKT1,SR-13668,chembl:CHEMBL245030,False,False,0.1431887906386982,inhibitor,INHIBITORY,ChEMBL
+AKT1,NTQ1062,iuphar.ligand:12112,False,False,0.1431887906386982,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,TQB3804,iuphar.ligand:12983,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PYROTINIB,iuphar.ligand:9662,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology
+EGFR,TARLOXOTINIB,iuphar.ligand:9409,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,ROCILETINIB,ncit:C99905,False,True,0.142318342063387,inhibitor,INHIBITORY,CGI; CIViC; ChEMBL; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; PRISM; TALC; TTD
+EGFR,SIMOTINIB,iuphar.ligand:7640,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,LIMERTINIB,iuphar.ligand:14195,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,NAZARTINIB,chembl:CHEMBL3787344,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,PRUVONERTINIB,iuphar.ligand:13740,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,TOMUZOTUXIMAB,chembl:CHEMBL4297842,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,EGFR INHIBITOR,iuphar.ligand:5963,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,EPITINIB,chembl:CHEMBL5314411,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,DOSIMERTINIB,iuphar.ligand:12710,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PIMURUTAMAB,chembl:CHEMBL4594549,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,MS154,iuphar.ligand:10635,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,EXAMPLE 10 [CN110740999A],iuphar.ligand:12952,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,SILEVERTINIB,iuphar.ligand:13371,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,BI-4020,iuphar.ligand:12984,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,AZD-4769,chembl:CHEMBL422872,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,"C34 [ZHU ET AL., 2023]",iuphar.ligand:12981,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,REZIVERTINIB,iuphar.ligand:10628,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,ASANDEUTERTINIB,iuphar.ligand:13201,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,COMPOUND 56 [PMID: 8568816],iuphar.ligand:5956,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,COMPOUND 18J [PMID: 35446588],iuphar.ligand:12987,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,STX-241,iuphar.ligand:13828,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,BPIQ-I,iuphar.ligand:5939,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,MODOTUXIMAB,chembl:CHEMBL3989988,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,THELIATINIB,chembl:CHEMBL5314410,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,GOZANERTINIB,iuphar.ligand:12711,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,JBJ-04-125-02,iuphar.ligand:12982,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,GC1118,chembl:CHEMBL4650290,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,EMUPERTINIB,iuphar.ligand:13742,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,ZORIFERTINIB,iuphar.ligand:10456,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology
+EGFR,MAB-425,chembl:CHEMBL2109390,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,TIGOZERTINIB,iuphar.ligand:11948,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,EP26,iuphar.ligand:13364,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,COMPOUND 52 [PMID: 36749735],iuphar.ligand:12412,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,CH7233163,iuphar.ligand:12985,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,JND3229,iuphar.ligand:12986,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,ABIVERTINIB,chembl:CHEMBL4297865,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub
+EGFR,COMPOUND 6G [PMID: 30633509],iuphar.ligand:10194,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,MS39,iuphar.ligand:10634,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PF-06459988,chembl:CHEMBL3786098,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL
+EGFR,S-222611,chembl:CHEMBL3545200,False,False,0.142318342063387,inhibitor,INHIBITORY,ChEMBL; TTD
+EGFR,SH-1028,iuphar.ligand:13760,False,False,0.142318342063387,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,COMPOUND 33 [PMID: 19364658],iuphar.ligand:8163,False,False,0.1418870743601646,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,BX-795,iuphar.ligand:8006,False,False,0.1418870743601646,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+CHEK2,CDK INHIBITOR 4.35,iuphar.ligand:10357,False,False,0.1365094301424324,inhibitor,INHIBITORY,GuideToPharmacology
+ATM,XRD-0394,iuphar.ligand:13457,False,False,0.1345480877553285,inhibitor,INHIBITORY,GuideToPharmacology
+ATM,BAY-8400,iuphar.ligand:11732,False,False,0.1345480877553285,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK1,BX-912,iuphar.ligand:8007,False,False,0.1289882494183314,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+AKT1,TRICIRIBINE,ncit:C142998,False,True,0.1227332491188842,inhibitor,INHIBITORY,ClearityFoundationBiomarkers; ClearityFoundationClinicalTrial; Drug Repurposing Hub; TdgClinicalTrial
+CHEK2,COMPOUND 25B [PMID: 22564207],iuphar.ligand:8139,False,False,0.1194457513746283,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,UPROSERTIB,ncit:C84870,False,True,0.1145510325109586,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM
+AKT1,(2S)-1-(1H-INDOL-3-YL)-3-{[5-(3-METHYL-1H-INDAZOL-5-YL)PYRIDIN-3-YL]OXY}PROPAN-2-AMINE,drugbank:DB08073,False,True,0.1073915929790237,inhibitor,INHIBITORY,DTC; GuideToPharmacology
+AKT1,ORIDONIN,iuphar.ligand:13088,False,False,0.1073915929790236,inhibitor,INHIBITORY,GuideToPharmacology
+PRKDC,WORTMANNIN,drugbank:DB08059,False,False,0.104050521197454,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK2,PREXASERTIB,ncit:C91392,False,True,0.0955566010997027,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology
+EGFR,ALLITINIB,iuphar.ligand:9912,False,False,0.09487889470892469,inhibitor,INHIBITORY,ChEMBL; GuideToPharmacology
+CHEK1,UCN-01,chembl:CHEMBL574737,False,False,0.0886794214751029,inhibitor,INHIBITORY,ChEMBL; TTD
+AKT1,XL-418,chembl:CHEMBL2016893,False,False,0.08591327438321894,inhibitor,INHIBITORY,ChEMBL
+AKT1,LY-2780301,chembl:CHEMBL3545134,False,False,0.08591327438321894,inhibitor,INHIBITORY,ChEMBL
+AKT1,CENISERTIB,ncit:C64540,False,True,0.08591327438321894,inhibitor,INHIBITORY,MyCancerGenome; TALC
+EGFR,CANERTINIB,ncit:C77588,False,True,0.08539100523803222,inhibitor,INHIBITORY,CIViC; DTC; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; PRISM; TALC
+AKT1,AFURESERTIB,ncit:C82390,False,True,0.07954932813261013,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM; TTD
+CHEK1,COMPOUND 25 [PMID: 17935989],iuphar.ligand:8122,False,False,0.07882615242231368,inhibitor,INHIBITORY,GuideToPharmacology
+CHEK2,7-HYDROXYSTAUROSPORINE,iuphar.ligand:7907,False,False,0.07350507776900209,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,COMPOUND E22 [PMID: 31298542],iuphar.ligand:10437,False,False,0.07159439531934912,inhibitor,INHIBITORY,GuideToPharmacology
+AKT1,COMPOUND 1 [PMID: 20005102],iuphar.ligand:8181,False,False,0.07159439531934912,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,SERIBANTUMAB,chembl:CHEMBL3545071,False,True,0.07115917103169352,inhibitor,INHIBITORY,TALC
+EGFR,ZONGERTINIB,iuphar.ligand:12387,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,AG1478,iuphar.ligand:4862,False,False,0.07115917103169352,inhibitor,INHIBITORY,DTC; GuideToPharmacology
+EGFR,TUXOBERTINIB,chembl:CHEMBL4650279,False,False,0.07115917103169352,negative modulator,INHIBITORY,ChEMBL
+EGFR,PETOSEMTAMAB,iuphar.ligand:14238,False,False,0.07115917103169352,antibody,INHIBITORY,GuideToPharmacology
+EGFR,BI-4142,iuphar.ligand:12164,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,SELATINIB,iuphar.ligand:9919,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,EGFR/ERBB-2 INHIBITOR,iuphar.ligand:5964,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,AP-26113,chembl:CHEMBL3397300,False,True,0.07115917103169352,inhibitor,INHIBITORY,MyCancerGenomeClinicalTrial
+EGFR,ABIVERTINIB MALEATE,chembl:CHEMBL4297866,False,False,0.07115917103169352,inhibitor,INHIBITORY,ChEMBL
+EGFR,BIZROLERTINIB,iuphar.ligand:13741,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,MIFANERTINIB,iuphar.ligand:12380,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,ORIC-114,iuphar.ligand:13880,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,JAK3 INHIBITOR II,iuphar.ligand:5993,False,True,0.07115917103169352,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; PRISM
+EGFR,BAFISONTAMAB,chembl:CHEMBL4594472,False,False,0.07115917103169352,inhibitor,INHIBITORY,ChEMBL
+EGFR,AV-412,chembl:CHEMBL6067986,False,False,0.07115917103169352,inhibitor,INHIBITORY,ChEMBL
+EGFR,COMPOUND 17B [PMID: 35286086],iuphar.ligand:11941,False,False,0.07115917103169352,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PELITINIB,ncit:C2713,False,True,0.0711591710316935,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; PRISM; TALC; TTD
+EGFR,FALNIDAMOL,ncit:C80868,False,False,0.06469015548335774,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; PRISM; TTD
+CASP3,IDRONOXIL,ncit:C2642,False,True,0.06002914684468503,inhibitor,INHIBITORY,ClearityFoundationClinicalTrial
+EGFR,VARLITINIB,ncit:C62530,False,False,0.05929930919307793,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; PRISM; TTD; TdgClinicalTrial
+ATR,DACTOLISIB,ncit:C74072,False,True,0.05627732516689222,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+CHEK1,7-HYDROXYSTAUROSPORINE,iuphar.ligand:7907,False,False,0.0545719516769864,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,TESEVATINIB,ncit:C62496,False,True,0.05023000308119542,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; PRISM; TALC; TdgClinicalTrial
+AKT1,GSK690693,iuphar.ligand:5196,False,True,0.04956535060570324,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology
+AKT1,FEXAGRATINIB,iuphar.ligand:7707,False,True,0.04772959687956608,inhibitor,INHIBITORY,MyCancerGenomeClinicalTrial
+EGFR,RUSERONTINIB,iuphar.ligand:12089,False,False,0.04743944735446234,inhibitor,INHIBITORY,ChEMBL
+EGFR,PIROTINIB,iuphar.ligand:12612,False,False,0.04743944735446234,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,RALIMETINIB,ncit:C143046,False,False,0.04743944735446234,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PATRITUMAB,ncit:C78853,False,True,0.04743944735446234,inhibitor,INHIBITORY,TALC
+EGFR,ANTI-ERBB3 MONOCLONAL ANTIBODY AV-203,ncit:C102535,False,True,0.04743944735446234,inhibitor,INHIBITORY,TALC
+EGFR,LIFIRAFENIB,iuphar.ligand:8958,False,False,0.04743944735446234,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,EGFR/ERBB-2/ERBB-4 INHIBITOR,iuphar.ligand:5965,False,False,0.04743944735446234,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,CANERTINIB DIHYDROCHLORIDE,chembl:CHEMBL545315,False,False,0.04743944735446234,inhibitor,INHIBITORY,ChEMBL
+AKT1,TAS0612,chembl:CHEMBL4650277,False,True,0.04295663719160947,inhibitor,INHIBITORY,ChEMBL
+EGFR,AEE788,iuphar.ligand:7643,False,True,0.04185833590099618,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; PRISM
+EGFR,POZIOTINIB,ncit:C98838,False,True,0.04066238344668201,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenomeClinicalTrial; OncoKB; PRISM
+EGFR,SAPITINIB,ncit:C77887,False,True,0.03953287279538529,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; GuideToPharmacology; MyCancerGenome; PRISM
+EGFR,BMS-690514,drugbank:DB11665,False,True,0.03953287279538529,inhibitor,INHIBITORY,Drug Repurposing Hub; MyCancerGenome; PRISM; TALC; TTD
+EGFR,TAK-285,chembl:CHEMBL1614725,False,False,0.03557958551584676,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub; PRISM
+EGFR,PD-0166285 HYDROCHLORIDE,chembl:CHEMBL3545196,False,False,0.03557958551584676,inhibitor,INHIBITORY,ChEMBL
+EGFR,AG 112,iuphar.ligand:5913,False,False,0.03557958551584676,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PF-670462,iuphar.ligand:9371,False,False,0.03557958551584676,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,KBP5209,chembl:CHEMBL4650289,False,False,0.03557958551584676,inhibitor,INHIBITORY,ChEMBL
+EGFR,CUDC-101,drugbank:DB12174,False,True,0.03348666872079695,inhibitor,INHIBITORY,Drug Repurposing Hub; TALC; TTD; TdgClinicalTrial
+EGFR,JNJ-26483327,chembl:CHEMBL3109738,False,False,0.03162629823630823,inhibitor,INHIBITORY,ChEMBL; TTD
+EGFR,ZM-306416,iuphar.ligand:8245,False,False,0.0304967875850115,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology; PRISM
+AKT1,OMIPALISIB,iuphar.ligand:8974,False,True,0.02863775812773965,inhibitor,INHIBITORY,MyCancerGenomeClinicalTrial
+EGFR,XILIERTINIB,iuphar.ligand:9929,False,False,0.02371972367723117,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PP1,iuphar.ligand:8836,False,False,0.02371972367723117,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,AG 9,iuphar.ligand:5917,False,False,0.020331191723341,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,ORANTINIB,ncit:C1884,False,True,0.020331191723341,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,WZ4002,iuphar.ligand:9176,False,True,0.020331191723341,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PP-121,drugbank:DB08052,False,False,0.01778979275792338,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,COMPOUND 19A [PMID: 30503936],iuphar.ligand:10181,False,False,0.01778979275792338,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,COMPOUND 38 [PMID: 24915291],iuphar.ligand:8145,False,False,0.01778979275792338,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,AG 490,iuphar.ligand:5916,False,False,0.01674333436039847,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,AGERAFENIB,iuphar.ligand:7880,False,False,0.01674333436039847,inhibitor,INHIBITORY,ChEMBL; Drug Repurposing Hub
+EGFR,PUQUITINIB MESYLATE DIHYDRATE,chembl:CHEMBL4545915,False,False,0.01293803109667154,inhibitor,INHIBITORY,ChEMBL
+EGFR,KAEMPHEROL,drugbank:DB01852,False,False,0.007115917103169351,inhibitor,INHIBITORY,GuideToPharmacology
+EGFR,PD166285,iuphar.ligand:8183,False,True,0.005271049706051371,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology
+EGFR,DOVITINIB,ncit:C76199,False,True,0.002875118021482566,inhibitor,INHIBITORY,Drug Repurposing Hub; GuideToPharmacology

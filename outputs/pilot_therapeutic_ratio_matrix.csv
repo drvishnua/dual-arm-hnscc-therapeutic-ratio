@@ -1,0 +1,41 @@
+Sensitizer_Drug,Target_Gene,ArmA_Trials_HN_RT,Protector_Drug,ArmB_Mechanism_Class,Shielding_Filter_Status,Scheduling_Recommendation,ArmB_Trials_Mucositis_RT,Combination_Trials_Count,Novel_Pair_Flag
+CAPIVASERTIB,AKT1,1,Benzydamine,Topical anti-inflammatory rinse,PASS,Concurrent / topical oral rinse,18,0,True
+NITROGLYCERIN,HIF1A,1,Benzydamine,Topical anti-inflammatory rinse,PASS,Concurrent / topical oral rinse,18,0,True
+CAPIVASERTIB,AKT1,1,Avasopasem,SOD mimetic,PASS,Concurrent / pre-RT,5,0,True
+NITROGLYCERIN,HIF1A,1,Avasopasem,SOD mimetic,PASS,Concurrent / pre-RT,5,0,True
+CAPIVASERTIB,AKT1,1,BMX-001,SOD mimetic,PASS,Concurrent / pre-RT,3,0,True
+CAPIVASERTIB,AKT1,1,Melatonin,Mitigator / antioxidant,PASS,Post-RT / evening dosing,3,0,True
+NITROGLYCERIN,HIF1A,1,BMX-001,SOD mimetic,PASS,Concurrent / pre-RT,3,0,True
+NITROGLYCERIN,HIF1A,1,Melatonin,Mitigator / antioxidant,PASS,Post-RT / evening dosing,3,0,True
+CAPIVASERTIB,AKT1,1,Pentoxifylline,Anti-fibrotic / TNF-alpha modulator,PASS,Concurrent or post-RT,1,0,True
+NITROGLYCERIN,HIF1A,1,Pentoxifylline,Anti-fibrotic / TNF-alpha modulator,PASS,Concurrent or post-RT,1,0,True
+SILTUXIMAB,IL6,0,Benzydamine,Topical anti-inflammatory rinse,PASS,Concurrent / topical oral rinse,18,0,True
+MOBOCERTINIB,EGFR,0,Benzydamine,Topical anti-inflammatory rinse,PASS,Concurrent / topical oral rinse,18,0,True
+ETHOXZOLAMIDE,CA9,0,Benzydamine,Topical anti-inflammatory rinse,PASS,Concurrent / topical oral rinse,18,0,True
+SILTUXIMAB,IL6,0,Avasopasem,SOD mimetic,PASS,Concurrent / pre-RT,5,0,True
+MOBOCERTINIB,EGFR,0,Avasopasem,SOD mimetic,PASS,Concurrent / pre-RT,5,0,True
+ETHOXZOLAMIDE,CA9,0,Avasopasem,SOD mimetic,PASS,Concurrent / pre-RT,5,0,True
+SILTUXIMAB,IL6,0,BMX-001,SOD mimetic,PASS,Concurrent / pre-RT,3,0,True
+SILTUXIMAB,IL6,0,Melatonin,Mitigator / antioxidant,PASS,Post-RT / evening dosing,3,0,True
+MOBOCERTINIB,EGFR,0,BMX-001,SOD mimetic,PASS,Concurrent / pre-RT,3,0,True
+MOBOCERTINIB,EGFR,0,Melatonin,Mitigator / antioxidant,PASS,Post-RT / evening dosing,3,0,True
+ETHOXZOLAMIDE,CA9,0,BMX-001,SOD mimetic,PASS,Concurrent / pre-RT,3,0,True
+ETHOXZOLAMIDE,CA9,0,Melatonin,Mitigator / antioxidant,PASS,Post-RT / evening dosing,3,0,True
+SILTUXIMAB,IL6,0,Pentoxifylline,Anti-fibrotic / TNF-alpha modulator,PASS,Concurrent or post-RT,1,0,True
+MOBOCERTINIB,EGFR,0,Pentoxifylline,Anti-fibrotic / TNF-alpha modulator,PASS,Concurrent or post-RT,1,0,True
+ETHOXZOLAMIDE,CA9,0,Pentoxifylline,Anti-fibrotic / TNF-alpha modulator,PASS,Concurrent or post-RT,1,0,True
+CAPIVASERTIB,AKT1,1,Palifermin,KGF epithelial growth factor,CAUTION_EPITHELIAL_GROWTH,Post-RT only; avoid concurrent tumor-mucosal overlap,15,0,True
+NITROGLYCERIN,HIF1A,1,Palifermin,KGF epithelial growth factor,CAUTION_EPITHELIAL_GROWTH,Post-RT only; avoid concurrent tumor-mucosal overlap,15,0,True
+CAPIVASERTIB,AKT1,1,Curcumin,Natural polyphenol / ROS scavenger,CAUTION_ROS_SCAVENGER,Post-RT or non-concurrent; hypoxic ROS caution,5,0,True
+NITROGLYCERIN,HIF1A,1,Curcumin,Natural polyphenol / ROS scavenger,CAUTION_ROS_SCAVENGER,Post-RT or non-concurrent; hypoxic ROS caution,5,0,True
+CAPIVASERTIB,AKT1,1,Amifostine,Systemic free-radical scavenger,CAUTION_ROS_SCAVENGER,Pre-RT only with hypoxic tumor caution,3,0,True
+NITROGLYCERIN,HIF1A,1,Amifostine,Systemic free-radical scavenger,CAUTION_ROS_SCAVENGER,Pre-RT only with hypoxic tumor caution,3,0,True
+SILTUXIMAB,IL6,0,Palifermin,KGF epithelial growth factor,CAUTION_EPITHELIAL_GROWTH,Post-RT only; avoid concurrent tumor-mucosal overlap,15,0,True
+MOBOCERTINIB,EGFR,0,Palifermin,KGF epithelial growth factor,CAUTION_EPITHELIAL_GROWTH,Post-RT only; avoid concurrent tumor-mucosal overlap,15,0,True
+ETHOXZOLAMIDE,CA9,0,Palifermin,KGF epithelial growth factor,CAUTION_EPITHELIAL_GROWTH,Post-RT only; avoid concurrent tumor-mucosal overlap,15,0,True
+SILTUXIMAB,IL6,0,Curcumin,Natural polyphenol / ROS scavenger,CAUTION_ROS_SCAVENGER,Post-RT or non-concurrent; hypoxic ROS caution,5,0,True
+MOBOCERTINIB,EGFR,0,Curcumin,Natural polyphenol / ROS scavenger,CAUTION_ROS_SCAVENGER,Post-RT or non-concurrent; hypoxic ROS caution,5,0,True
+ETHOXZOLAMIDE,CA9,0,Curcumin,Natural polyphenol / ROS scavenger,CAUTION_ROS_SCAVENGER,Post-RT or non-concurrent; hypoxic ROS caution,5,0,True
+SILTUXIMAB,IL6,0,Amifostine,Systemic free-radical scavenger,CAUTION_ROS_SCAVENGER,Pre-RT only with hypoxic tumor caution,3,0,True
+MOBOCERTINIB,EGFR,0,Amifostine,Systemic free-radical scavenger,CAUTION_ROS_SCAVENGER,Pre-RT only with hypoxic tumor caution,3,0,True
+ETHOXZOLAMIDE,CA9,0,Amifostine,Systemic free-radical scavenger,CAUTION_ROS_SCAVENGER,Pre-RT only with hypoxic tumor caution,3,0,True

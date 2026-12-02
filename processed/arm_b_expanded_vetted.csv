@@ -1,0 +1,12 @@
+Drug_Name,Entity_Type,Tier,DGIdb_Approved,Mechanism_Class,Normal_Tissue_Endpoint,Source,Shielding_Filter_Status,Flags,DepMap_PRISM_Status
+Benzydamine,Drug / Compound,Tier 1 (FDA/India-Approved),True,Topical anti-inflammatory rinse,Oral mucositis,Clinical_Seed,PASS,,NEEDS_DEPMAP_CSV
+Melatonin,Drug / Compound,Tier 1 (FDA/India-Approved),True,Mitigator / antioxidant,Oral mucositis,Clinical_Seed,PASS,,NEEDS_DEPMAP_CSV
+Pentoxifylline,Drug / Compound,Tier 1 (FDA/India-Approved),True,Anti-fibrotic / TNF-alpha modulator,Fibrosis / Mucositis,Clinical_Seed,PASS,,NEEDS_DEPMAP_CSV
+Amifostine,Drug / Compound,Tier 1 (FDA/India-Approved),False,Systemic free-radical scavenger,Xerostomia / Mucositis,Clinical_Seed,CAUTION,CAUTION_ROS_SCAVENGER,NEEDS_DEPMAP_CSV
+Palifermin,Drug / Compound,Tier 1 (FDA/India-Approved),True,KGF epithelial growth factor,Oral mucositis,Clinical_Seed,CAUTION,CAUTION_EPITHELIAL_GROWTH,NEEDS_DEPMAP_CSV
+Avasopasem,Drug / Compound,Tier 2 (Clinical-Stage/Investigational),False,SOD mimetic,Oral mucositis,Clinical_Seed,PASS,,NEEDS_DEPMAP_CSV
+BMX-001,Drug / Compound,Tier 2 (Clinical-Stage/Investigational),False,SOD mimetic,Oral mucositis / Dermatitis,Clinical_Seed,PASS,,NEEDS_DEPMAP_CSV
+Curcumin,Drug / Compound,Tier 2 (Clinical-Stage/Investigational),False,Natural polyphenol / ROS scavenger,Fibrosis; Pneumonitis / Pulmonary,Clinical_Seed; RadBioNet,CAUTION,CAUTION_ROS_SCAVENGER,NEEDS_DEPMAP_CSV
+SOD2,Gene/Protein,Tier 2 (Clinical-Stage/Investigational),False,Gene/Protein,Fibrosis,RadBioNet,PASS,,NEEDS_DEPMAP_CSV
+p21/CDKN1A,Gene/Protein,Tier 2 (Clinical-Stage/Investigational),False,DNA damage response (DDR); Cell cycle arrest,,RadBioNet,PASS,,NEEDS_DEPMAP_CSV
+NRF2/NFE2L2,Gene/Protein,Tier 2 (Clinical-Stage/Investigational),False,Apoptosis; Oxidative stress / ROS,Fibrosis,RadBioNet,CAUTION,CAUTION_ROS_SCAVENGER,NEEDS_DEPMAP_CSV

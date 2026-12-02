@@ -1,0 +1,201 @@
+---
+title: "A Dual-Arm In-Silico Therapeutic Ratio Screen for Head and Neck Squamous Cell Carcinoma: Coupling Tumor Radiosensitization with Normal-Tissue Protection"
+short-title: "Dual-Arm Therapeutic Ratio Screen in HNSCC"
+author:
+  - name: "Dr. Vishnu Alagarsamy"
+    affiliations:
+      - name: "Independent Researcher, Chennai, Tamil Nadu, India"
+keywords:
+  - Head and neck squamous cell carcinoma
+  - Radiosensitization
+  - Oral mucositis
+  - Therapeutic ratio
+  - Drug repurposing
+  - In-silico screening
+format:
+  docx:
+    toc: false
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    geometry: margin=1in
+bibliography: references.bib
+csl: vancouver.csl
+execute:
+  echo: false
+---
+
+# Abstract {.unnumbered}
+
+**Background and Purpose:** Definitive radiotherapy for head and neck squamous cell carcinoma (HNSCC) remains constrained by a narrow therapeutic ratio: locoregional radioresistance—particularly in human papillomavirus (HPV)-negative disease—limits tumor control, while severe radiation-induced oral mucositis compromises treatment continuity [@Wu2025]. We developed and executed a reproducible dual-arm computational prioritization pipeline to identify repurposable radiosensitizer–radioprotector pairs that maximize tumor-specific radiosensitization while excluding normal-tissue protectors that risk shielding tumor cells.
+
+**Materials and Methods:** We integrated RadBioNet literature-curated radioresistance and protector annotations with TCGA-HNSC bulk RNA-sequencing (`HiSeqV2`, $n = 520$ primary tumors, $n = 44$ normal tissues), survival outcomes ($n = 519$ with follow-up $>0$ days), and HPV status ($n = 80$ HPV-negative; $n = 41$ HPV-positive). Priority Arm A targets were mapped to inhibitory compounds via the DGIdb 5.0 GraphQL API. Candidate Arm B oral mucositis protectors/mitigators ($n = 8$ drugs/compounds) underwent a three-part anti-tumor-shielding filter (RadBioNet clash, DGIdb 5.0 activating-interaction clash, and reactive oxygen species [ROS]/epithelial-growth caution) and DepMap PRISM viability screening across $n = 28$ HNSCC cell lines. Active approved sensitizers ($n = 6$, excluding withdrawn mobocertinib) were paired with the 8 protectors ($48$ pairs), audited for CYP450/P-gp drug–drug interactions (DDI), queried against ClinicalTrials.gov v2 and CTRI for dual-arm novelty, and ranked using a 100-point Composite Therapeutic Ratio Score.
+
+**Results:** Of 23 matched Arm A radioresistance genes, `CA9` ($+5.85$ $\log_2$ units, Mann–Whitney $p = 5.83 \times 10^{-24}$) and `RAD51` ($+1.64$, $p = 2.17 \times 10^{-21}$) showed the strongest tumor-over-normal upregulation, while `AKT1` (OS HR $= 1.39$, 95% CI $1.06$–$1.82$, $p = 0.0158$) and `IL6` (OS HR $= 1.35$, 95% CI $1.03$–$1.76$, $p = 0.0296$) predicted worse bulk overall survival. In HPV-negative HNSCC ($n = 80$), `CA9` (OS HR $= 1.61$, 95% CI $0.73$–$3.52$, $p = 0.236$) and `IL6` (OS HR $= 1.35$, 95% CI $0.62$–$2.95$, $p = 0.444$) retained directional adverse risk, whereas `AKT1` attenuated (OS HR $= 0.65$, 95% CI $0.30$–$1.41$, $p = 0.279$). DGIdb 5.0 yielded 291 unique inhibitory interactions across 13 genes (40 approved). In Arm B PRISM screening ($n = 28$ HNSCC lines), `Benzydamine` (median LFC $= -1.0534$) and `Curcumin` (median LFC $= -0.8070$) were cytotoxic rather than tumor-protective, while `Pentoxifylline` (median LFC $= -0.1137$) and `Melatonin` (median LFC $= -0.0991$) were viability-neutral. Across all 48 pairs, zero active dual-arm trials existed on ClinicalTrials.gov or CTRI; 30 pairs cleared the shielding filter as `PASS` and 18 carried `CAUTION` flags. Composite scores ranged from 59 to 90 (median $77.5$), led by `AFATINIB + Benzydamine`, `CAPIVASERTIB + Benzydamine`, and `ETHOXZOLAMIDE + Benzydamine` (all $90/100$), followed by `CETUXIMAB + Benzydamine` and `SILTUXIMAB + Benzydamine` ($87/100$).
+
+**Conclusion:** This hypothesis-generating in-silico screen identifies `Benzydamine`-paired regimens (`AFATINIB`, `CAPIVASERTIB`, `ETHOXZOLAMIDE`, and `CETUXIMAB`) alongside `Melatonin`- and SOD-mimetic-paired combinations as DDI-safe, non-tumor-shielding dual-arm candidates for preclinical radiation-clonogenic and in-vivo validation.
+
+---
+
+## Introduction
+
+Definitive radiotherapy, alone or combined with systemic therapy, is a cornerstone of curative management for locally advanced head and neck squamous cell carcinoma (HNSCC) [@Machiels2024]. Despite intensity-modulated radiotherapy, locoregional failure remains frequent in human papillomavirus (HPV)-negative HNSCC, where hypoxia, enhanced DNA damage repair, and pro-survival signaling drive intrinsic radioresistance [@Pifer2024]. Simultaneously, acute radiation-induced oral mucositis affects most patients undergoing head and neck irradiation, causing severe pain, dysphagia, unplanned treatment interruptions, and reduced tumor control [@Sonis2023]. Clinical efforts to widen this therapeutic ratio have historically pursued tumor radiosensitization and normal-tissue protection as separate tracks.
+
+Single-track strategies face two recurring translational bottlenecks. First, systemic radiosensitizers—such as EGFR blockade or cytotoxic chemotherapy—often exacerbate mucosal toxicity when combined with high-dose pharyngeal irradiation [@Mell2024]. Second, systemically administered radioprotectors or free-radical scavengers risk inadvertently protecting hypoxic or normoxic tumor cells if they activate pro-survival pathways or scavenge radiation-induced reactive oxygen species (ROS) within the tumor bed [@Koukourakis2003]. In low- and middle-income countries (LMICs), where HNSCC incidence is high and access to novel biologics or parenteral supportive agents is constrained, uncoordinated drug pairing further limits clinical scalability [@Bray2024].
+
+To address this gap, we developed a **Dual-Arm Therapeutic Ratio Screen** that evaluates tumor radiosensitization (Arm A) and normal-tissue protection (Arm B) within a unified, adversarial filtering framework. Rather than ranking sensitizers and protectors in isolation, our pipeline requires candidate protectors to clear literature, target-interaction, cell-line viability, and pharmacokinetic drug–drug interaction (DDI) guardrails against validated HNSCC radioresistance pathways. Here, we report the computational prioritization of 48 repurposable sensitizer–protector pairs and identify top DDI-safe, non-shielding combinations with zero existing dual-arm clinical trials.
+
+---
+
+## Materials and Methods
+
+### Data Acquisition and Ethics Statement
+
+This study used exclusively publicly available, de-identified datasets and public clinical trial registries, and is exempt from institutional review board oversight. All analyses were executed in Python 3.14.3 using `pandas` (2.3.3), `numpy` (2.5.5), `scipy` (1.18.1), `lifelines` (0.30.3), `requests` (2.34.2), `matplotlib` (3.11.2), and `seaborn` (0.13.2).
+
+Literature-curated radiation response annotations were obtained from RadBioNet (`radbionet_hnscc_radioresistance.csv`, `radbionet_mucositis.csv`, and `radbionet_protectors.csv`). Transcriptomic expression (`HiSeqV2.gz`), survival endpoints (`HNSC_survival.txt`), and clinical metadata (`HNSC_clinicalMatrix.tsv`) for The Cancer Genome Atlas Head and Neck Squamous Cell Carcinoma (TCGA-HNSC) cohort were retrieved from UCSC Xena [@Cancer2015]. Cell-line viability data were obtained from the DepMap PRISM Repurposing primary screen (`Model.csv`, `PortalCompounds.csv`, and `primary-screen-replicate-collapsed-logfold-change.csv`) [@Corsello2020]. Drug–gene interactions were queried from the Drug Gene Interaction Database (DGIdb) 5.0 GraphQL API (`https://dgidb.org/api/graphql`), and trial counts were queried from the ClinicalTrials.gov v2 REST API (`https://clinicaltrials.gov/api/v2/studies`).
+
+### Arm A: Target Validation and HPV-Stratified Survival Analysis
+
+In `01_arm_a_targets.py`, `radbionet_hnscc_radioresistance.csv` was filtered to records where `Direction` contained `Radioresistance` (case-insensitive), excluding non-gene agents (`Cetuximab`, `Gold nanoparticles`). Factor names were mapped to official HGNC gene symbols present in `HiSeqV2.gz` (`TP53/p53` to `TP53`, `HIF-1α` to `HIF1A`, `DNA-PK/PRKDC` to `PRKDC`, `HER2/ERBB2` to `ERBB2`, `CA9/CA-IX` to `CA9`, `GLUT1` to `SLC2A1`, `CHK1` to `CHEK1`, `CHK2` to `CHEK2`, `53BP1` to `TP53BP1`, `mTOR` to `MTOR`, `AKT` to `AKT1`, `IL-6` to `IL6`, `TNF-α` to `TNF`, `Caspase-3` to `CASP3`, `Caspase-8` to `CASP8`, `NF-κB` to `NFKB1`, and `γH2AX` to `H2AFX`). Three composite pathway labels (`IRE1α/XBP1`, `MAPK/ERK`, `Wnt/β-catenin`) could not be mapped to a single HGNC symbol and were excluded.
+
+TCGA-HNSC expression profiles were separated into primary tumor (`-01`, $n = 520$) and solid tissue normal (`-11`, $n = 44$) samples. Differential expression was evaluated using the two-sided Mann–Whitney U test. Primary tumor expression was merged with `HNSC_survival.txt` ($n = 520$ matched; $n = 519$ with `OS.time > 0` and `PFI.time > 0`). For each gene, patients were dichotomized at the cohort median expression ($\ge$ median vs. $<$ median), and overall survival (OS) and progression-free interval (PFI) were evaluated using log-rank tests (`lifelines.statistics.logrank_test`) and univariate Cox proportional hazards regression (`lifelines.CoxPHFitter`, with `penalizer=0.01` fallback if convergence warnings occurred).
+
+In `05_hpv_stratified_tcga.py`, `HNSC_clinicalMatrix.tsv` ($604 \times 132$) was merged on primary tumor sample IDs (`-01`) to define HPV status from `hpv_status_by_p16_testing` and `hpv_status_by_ish_testing`: samples positive on either assay were classified as `HPV_Positive` ($n = 41$), and samples negative on either assay without a positive result were classified as `HPV_Negative` ($n = 80$). Within-cohort median-split OS and PFI log-rank tests and univariate Cox hazard ratios (HRs) with 95% confidence intervals (CIs) were computed separately in both strata.
+
+### Arm A: Repurposable Radiosensitizer Mapping
+
+In `02_arm_a_drugs.py`, priority Arm A genes were selected using `os_cox_hr > 1.0` or (`tumor_minus_normal > 0.5` and Mann–Whitney $p < 0.01$), plus explicit inclusion of `AKT1`, `EGFR`, `IL6`, `CA9`, `PRKDC`, `HIF1A`, `ATM`, `ATR`, and `CHEK1` (17 genes total). DGIdb 5.0 was queried via `genes(names: [...])`, and interactions were filtered to inhibitory mechanisms (`directionality == "INHIBITORY"` or `type` containing `inhibitor`, `antagonist`, `blocker`, or `antibody`), deduplicated by `(gene, drug_name)` retaining the highest `interactionScore`, and sorted by `approved` status and `interactionScore`. In `07_ddi_and_ctri.py`, withdrawn/discontinued agents (`MOBOCERTINIB`) were excluded, and six active approved sensitizers spanning five distinct targets were selected for pairing: `SILTUXIMAB` (`IL6`), `AFATINIB` (`EGFR`), `CETUXIMAB` (`EGFR`), `CAPIVASERTIB` (`AKT1`), `ETHOXZOLAMIDE` (`CA9`), and `NITROGLYCERIN` (`HIF1A`).
+
+### Arm B: Protector Curation, Anti-Tumor-Shielding Filter, and DepMap PRISM Validation
+
+In `03_arm_b_filter.py` and `06_expand_arm_b_depmap.py`, `radbionet_protectors.csv` (10 records, 7 unique factors, including 1 small molecule: `Curcumin`) was merged with a curated 8-drug oral mucositis clinical seed (`Benzydamine`, `Pentoxifylline`, `Melatonin`, `Palifermin`, `Amifostine`, `Avasopasem`, `BMX-001`, and `Curcumin`). An attempt to scrape `https://radioprotectors.org/` returned a dynamically rendered HTML shell (1,066 bytes, no static table), so a fallback template (`raw/radioprotectors_org.csv`) was generated. Candidates were classified as Tier 1 (FDA/India-approved: `Benzydamine`, `Melatonin`, `Pentoxifylline`, `Amifostine`, `Palifermin`) or Tier 2 (clinical-stage/investigational: `Avasopasem`, `BMX-001`, `Curcumin`).
+
+Every Arm B candidate underwent a three-part **Anti-Tumor-Shielding Filter**:
+
+1. **Direct RadBioNet Clash (`EXCLUDE_RADBIONET_CLASH`):** Excluded if the factor appeared in `radbionet_hnscc_radioresistance.csv` with `Radioresistance` direction.
+2. **DGIdb Target-Gene Clash (`EXCLUDE_PRO_SURVIVAL_CLASH`):** Queried via DGIdb 5.0 `drugs(names: [...])` and excluded if any interaction targeted one of the 23 Arm A genes with `ACTIVATING` directionality or `agonist`, `activator`, or `inducer` type.
+3. **Mechanistic Guardrails (`CAUTION_ROS_SCAVENGER` / `CAUTION_EPITHELIAL_GROWTH`):** Flagged (retained with scheduling restrictions rather than hard-dropped) if mechanisms involved systemic ROS scavenging (matched via word-boundary regex `\b(amifostine|nac|glutathione|ros)\b|reactive oxygen|scaveng|free[- ]radical`) or epithelial growth factor stimulation (`Palifermin`).
+
+In `09_tighten_depmap_and_score.py`, the 8 surviving Arm B drugs were screened against DepMap PRISM HNSCC cell lines. `Model.csv` was filtered to `OncotreeLineage` or `OncotreePrimaryDisease` containing `Head and Neck` ($96$ `ModelID`s), yielding $n = 28$ HNSCC cell lines in `primary-screen-replicate-collapsed-logfold-change.csv`. Drug names were matched case-insensitively in `PortalCompounds.csv`, stripping `BRD:`/`CTRP:` prefixes from `SampleIDs` to match PRISM column headers (`BRD-...::2.5::HTS`). Compounds were classified by median log2 fold change (LFC) across the 28 HNSCC lines as `PRO_SURVIVAL_RISK` ($\text{LFC} > +0.20$), `NEUTRAL_SAFE` ($-0.50 \le \text{LFC} \le +0.20$), `CYTOTOXIC_BENEFICIAL` ($\text{LFC} < -0.50$), or `NOT_IN_PRISM`.
+
+### Pharmacokinetic DDI Audit, Clinical Trial Gap Check, and Composite Scoring
+
+Each of the 48 sensitizer–protector pairs ($6 \times 8$) was audited for CYP450, P-glycoprotein (P-gp), and hemodynamic DDIs (`07_ddi_and_ctri.py`). ClinicalTrials.gov v2 was queried (`pageSize=5`, `countTotal=true`, 0.3 s delay) for Arm A trials (`"<drug>" AND "head and neck" AND radiation`), Arm B trials (`"<drug>" AND "oral mucositis" AND radiation`), and dual-arm combination trials (`"<sensitizer>" AND "<protector>" AND "head and neck"`). Known Indian Clinical Trials Registry (CTRI) mucositis studies were logged (e.g., `CTRI/2015/12/006413` for `Curcumin`) alongside dual-arm CTRI counts.
+
+To eliminate ceiling effects, `09_tighten_depmap_and_score.py` computed a 100-point **Composite Therapeutic Ratio Score** (`Composite_Score_v2`) across six domains:
+
+- **Arm A Target Evidence (25 pts):** Bulk TCGA-HNSC OS/PFI $p < 0.05$ and $\text{HR} > 1.0$ (10 pts; directional $\text{HR} > 1.0$, 5 pts); HPV-negative OS/PFI $p < 0.05$ and $\text{HR} > 1.0$ (10 pts; directional $\text{HR} > 1.0$, 5 pts); tumor-over-normal upregulation (`tumor_minus_normal > 0.25` and Mann–Whitney $p < 0.05$, 5 pts).
+- **Arm B Clinical Evidence Depth (15 pts):** $\ge 10$ mucositis+RT trials (15 pts), 3–9 trials (10 pts), 1–2 trials (6 pts), 0 trials (2 pts).
+- **Anti-Tumor-Shielding Safety (25 pts):** `PASS` without `PRO_SURVIVAL_RISK` (25 pts), `CAUTION` (12 pts), `EXCLUDED` or `PRO_SURVIVAL_RISK` (0 pts).
+- **LMIC / Repurposing Accessibility (15 pts):** Up to 7.5 pts per arm (oral/topical generic = 7.5 pts; Tier 1 IV/biologic = 5.0 pts; Tier 2 investigational = 4.0 pts), rounded to the nearest integer.
+- **DDI & Scheduling Compatibility (10 pts):** `Low DDI Risk` (10 pts), `Moderate` or `Low/Monitor` (5 pts), `Moderate/High` (0 pts).
+- **Clinical Trial Novelty (10 pts):** Zero dual-arm trials on both ClinicalTrials.gov and CTRI (10 pts).
+
+### Visualization
+
+Publication figures (`outputs/fig1_therapeutic_ratio_heatmap_v2.png` and `outputs/fig2_dual_arm_validation.png`) were rendered at 300 DPI with colorblind-safe palettes and despined axes (`09_tighten_depmap_and_score.py`, `10_plot_fig2_validation.py`).
+
+---
+
+## Results
+
+### Arm A: TCGA-HNSC Target Validation and HPV-Stratified Survival
+
+Across 23 matched RadBioNet radioresistance genes in TCGA-HNSC ($n = 520$ primary tumors vs. $n = 44$ normals), `CA9` ($+5.85$ $\log_2$ units, Mann–Whitney $p = 5.83 \times 10^{-24}$), `SLC2A1` ($+1.89$, $p = 5.27 \times 10^{-16}$), `RAD51` ($+1.64$, $p = 2.17 \times 10^{-21}$), and `CHEK1` ($+1.21$, $p = 2.04 \times 10^{-19}$) exhibited the strongest tumor-over-normal overexpression. In bulk TCGA-HNSC survival ($n = 519$), high `AKT1` expression (OS HR $= 1.39$, 95% CI $1.06$–$1.82$, Cox $p = 0.0158$, log-rank $p = 0.0154$) and high `IL6` expression (OS HR $= 1.35$, 95% CI $1.03$–$1.76$, Cox $p = 0.0296$, log-rank $p = 0.0290$) were significantly associated with worse overall survival, while `EGFR` showed a borderline adverse association (OS HR $= 1.29$, 95% CI $0.99$–$1.69$, Cox $p = 0.0613$, log-rank $p = 0.0606$). Conversely, `ERBB2` was downregulated in tumors ($-0.93$, $p = 1.98 \times 10^{-15}$) and associated with favorable PFI (HR $= 0.70$, log-rank $p = 0.0126$).
+
+Stratification by HPV status ($n = 80$ `HPV_Negative`; $n = 41$ `HPV_Positive`) revealed cohort-specific divergence (**Table 1**, **Figure 2A**). In HPV-negative HNSCC ($n = 80$), `TP53` (OS HR $= 0.35$, log-rank $p = 0.0103$; PFI HR $= 0.43$, log-rank $p = 0.0286$) and `BCL2` (OS HR $= 0.41$, log-rank $p = 0.0274$) were significantly associated with survival. Among the five priority drug-mapped targets, `CA9` (OS HR $= 1.61$, 95% CI $0.73$–$3.52$, Cox $p = 0.236$; PFI HR $= 1.57$, log-rank $p = 0.231$) and `IL6` (OS HR $= 1.35$, 95% CI $0.62$–$2.95$, Cox $p = 0.444$) maintained directional adverse HRs in HPV-negative disease, `EGFR` was near unity (OS HR $= 1.02$, 95% CI $0.47$–$2.21$, Cox $p = 0.958$), and `AKT1` (OS HR $= 0.65$, 95% CI $0.30$–$1.41$, Cox $p = 0.279$) and `HIF1A` (OS HR $= 0.85$, 95% CI $0.39$–$1.85$, Cox $p = 0.690$) attenuated with wide confidence intervals reflecting the smaller subgroup size.
+
+| Gene | Tumor $-$ Normal ($\log_2$) | MW $p$-value | Bulk OS HR (95% CI, $n=519$) | Bulk Cox $p$ | HPV-Neg OS HR (95% CI, $n=80$) | HPV-Neg Cox $p$ |
+|---|---:|---:|---|---:|---|---:|
+| `AKT1` | $+0.30$ | $1.11 \times 10^{-6}$ | $1.39$ ($1.06$–$1.82$) | $0.0158$ | $0.65$ ($0.30$–$1.41$) | $0.2786$ |
+| `IL6` | $-1.04$ | $0.0114$ | $1.35$ ($1.03$–$1.76$) | $0.0296$ | $1.35$ ($0.62$–$2.95$) | $0.4445$ |
+| `EGFR` | $+0.48$ | $0.0111$ | $1.29$ ($0.99$–$1.69$) | $0.0613$ | $1.02$ ($0.47$–$2.21$) | $0.9581$ |
+| `CA9` | $+5.85$ | $5.83 \times 10^{-24}$ | $1.20$ ($0.92$–$1.57$) | $0.1787$ | $1.61$ ($0.73$–$3.52$) | $0.2364$ |
+| `HIF1A` | $+0.69$ | $8.12 \times 10^{-9}$ | $1.09$ ($0.83$–$1.41$) | $0.5469$ | $0.85$ ($0.39$–$1.85$) | $0.6896$ |
+
+: **Table 1.** Differential expression (TCGA-HNSC primary tumor $n=520$ vs. normal $n=44$) and median-split overall survival Cox hazard ratios for the five priority drug-mapped Arm A targets in bulk and HPV-negative cohorts.
+
+### Arm A: Repurposable Radiosensitizer Mapping
+
+Querying DGIdb 5.0 across 17 priority Arm A genes returned 291 unique inhibitory drug–gene interactions spanning 13 genes, of which 40 involved approved drugs. Excluding withdrawn `MOBOCERTINIB` (`EGFR`), six active approved sensitizers were carried forward: `CETUXIMAB` (`EGFR`, 221 head-and-neck+RT trials), `AFATINIB` (`EGFR`, 13 trials), `CAPIVASERTIB` (`AKT1`, 1 trial), `NITROGLYCERIN` (`HIF1A`, 1 trial), `SILTUXIMAB` (`IL6`, 0 trials), and `ETHOXZOLAMIDE` (`CA9`, 0 trials).
+
+### Arm B: Anti-Tumor-Shielding Filter and DepMap PRISM Validation
+
+In `radbionet_protectors.csv`, three gene/protein factors (`ATM`, `PRKDC`, `TP53`) were excluded by `EXCLUDE_RADBIONET_CLASH` because they appeared in `radbionet_hnscc_radioresistance.csv` with a radioresistance direction. No candidate triggered a DGIdb 5.0 activating clash against the 23 Arm A genes. Across the 8-drug Arm B clinical pool, five agents (`Benzydamine`, `Melatonin`, `Pentoxifylline`, `Avasopasem`, `BMX-001`) achieved `PASS` status, while three received scheduling `CAUTION` flags (`Curcumin` and `Amifostine` for `CAUTION_ROS_SCAVENGER`; `Palifermin` for `CAUTION_EPITHELIAL_GROWTH`).
+
+DepMap PRISM screening across $n = 28$ HNSCC cell lines (**Table 2**, **Figure 2B**) confirmed that none of the four PRISM-matched protectors promoted tumor-cell proliferation above the $+0.20$ LFC threshold. `Benzydamine` (median LFC $= -1.0534$) and `Curcumin` (median LFC $= -0.8070$) demonstrated direct anti-HNSCC cytotoxicity (`CYTOTOXIC_BENEFICIAL`), whereas `Pentoxifylline` (median LFC $= -0.1137$) and `Melatonin` (median LFC $= -0.0991$) were viability-neutral (`NEUTRAL_SAFE`). `Amifostine`, `Palifermin`, `Avasopasem`, and `BMX-001` were absent from the PRISM primary-screen LFC matrix (`NOT_IN_PRISM`).
+
+| Protector Drug | Arm B Tier | Mucositis+RT Trials | Shielding Filter | PRISM HNSCC Lines | PRISM Median LFC | PRISM Classification |
+|---|---|---:|---|---:|---:|---|
+| `Benzydamine` | Tier 1 (FDA/India-Approved) | 18 | `PASS` | 28 | $-1.0534$ | `CYTOTOXIC_BENEFICIAL` |
+| `Melatonin` | Tier 1 (FDA/India-Approved) | 3 | `PASS` | 28 | $-0.0991$ | `NEUTRAL_SAFE` |
+| `Pentoxifylline` | Tier 1 (FDA/India-Approved) | 1 | `PASS` | 28 | $-0.1137$ | `NEUTRAL_SAFE` |
+| `Avasopasem` | Tier 2 (Investigational) | 5 | `PASS` | 0 | — | `NOT_IN_PRISM` |
+| `BMX-001` | Tier 2 (Investigational) | 3 | `PASS` | 0 | — | `NOT_IN_PRISM` |
+| `Palifermin` | Tier 1 (FDA/India-Approved) | 15 | `CAUTION` (`EPITHELIAL_GROWTH`) | 0 | — | `NOT_IN_PRISM` |
+| `Amifostine` | Tier 1 (FDA/India-Approved) | 16 | `CAUTION` (`ROS_SCAVENGER`) | 0 | — | `NOT_IN_PRISM` |
+| `Curcumin` | Tier 2 (Investigational) | 5 | `CAUTION` (`ROS_SCAVENGER`) | 28 | $-0.8070$ | `CYTOTOXIC_BENEFICIAL` |
+
+: **Table 2.** Arm B normal-tissue protector vetting summary integrating ClinicalTrials.gov v2 mucositis trial depth, anti-tumor-shielding filter status, and DepMap PRISM viability across $n=28$ HNSCC cell lines.
+
+### Dual-Arm Therapeutic Ratio Matrix, DDI Audit, and Trial Novelty
+
+Across all 48 sensitizer–protector pairs, zero dual-arm combination trials were identified on ClinicalTrials.gov (`Combination_Trials_Count == 0`) or CTRI (`CTRI_DualArm_Trials == 0`), even though `Curcumin` had prior single-arm Indian mucositis trial activity (`CTRI/2015/12/006413`). Thirty pairs cleared the shielding filter as `PASS`, and 18 carried `CAUTION` flags. Pharmacokinetic auditing flagged `Curcumin + CAPIVASERTIB` as `Moderate/High DDI Risk` (CYP3A4/UGT inhibition against a sensitive CYP3A4 substrate) and `Curcumin + AFATINIB` as `Moderate DDI Risk` (P-gp modulation), whereas `NITROGLYCERIN` paired with `Amifostine`, `Avasopasem`, or `BMX-001` was flagged `Low/Monitor Hemodynamic` for potential additive hypotension.
+
+Composite Therapeutic Ratio Scores (`Composite_Score_v2`) spanned $59$ to $90$ (median $77.5$) without ceiling saturation (**Figure 1**, **Table 3**). The top-ranked combinations ($90/100$) paired `Benzydamine` with `AFATINIB` (`EGFR`), `CAPIVASERTIB` (`AKT1`), or `ETHOXZOLAMIDE` (`CA9`), followed closely by `CETUXIMAB + Benzydamine` and `SILTUXIMAB + Benzydamine` ($87/100$), and `Melatonin`-paired oral/topical regimens ($85/100$).
+
+| Rank | Sensitizer (Target) | Protector | Shielding | PRISM Flag | DDI Risk | Arm A (25) | Arm B (15) | Safety (25) | LMIC (15) | DDI (10) | Novelty (10) | Score v2 |
+|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `AFATINIB` (`EGFR`) | `Benzydamine` | `PASS` | `CYTOTOXIC_BENEFICIAL` | Low DDI Risk | 15 | 15 | 25 | 15 | 10 | 10 | **90** |
+| 2 | `CAPIVASERTIB` (`AKT1`) | `Benzydamine` | `PASS` | `CYTOTOXIC_BENEFICIAL` | Low DDI Risk | 15 | 15 | 25 | 15 | 10 | 10 | **90** |
+| 3 | `ETHOXZOLAMIDE` (`CA9`) | `Benzydamine` | `PASS` | `CYTOTOXIC_BENEFICIAL` | Low DDI Risk | 15 | 15 | 25 | 15 | 10 | 10 | **90** |
+| 4 | `CETUXIMAB` (`EGFR`) | `Benzydamine` | `PASS` | `CYTOTOXIC_BENEFICIAL` | Low DDI Risk | 15 | 15 | 25 | 12 | 10 | 10 | **87** |
+| 5 | `SILTUXIMAB` (`IL6`) | `Benzydamine` | `PASS` | `CYTOTOXIC_BENEFICIAL` | Low DDI Risk | 15 | 15 | 25 | 12 | 10 | 10 | **87** |
+| 6 | `AFATINIB` (`EGFR`) | `Melatonin` | `PASS` | `NEUTRAL_SAFE` | Low DDI Risk | 15 | 10 | 25 | 15 | 10 | 10 | **85** |
+| 7 | `NITROGLYCERIN` (`HIF1A`) | `Benzydamine` | `PASS` | `CYTOTOXIC_BENEFICIAL` | Low DDI Risk | 10 | 15 | 25 | 15 | 10 | 10 | **85** |
+| 8 | `CAPIVASERTIB` (`AKT1`) | `Melatonin` | `PASS` | `NEUTRAL_SAFE` | Low DDI Risk | 15 | 10 | 25 | 15 | 10 | 10 | **85** |
+| 9 | `ETHOXZOLAMIDE` (`CA9`) | `Melatonin` | `PASS` | `NEUTRAL_SAFE` | Low DDI Risk | 15 | 10 | 25 | 15 | 10 | 10 | **85** |
+| 10 | `AFATINIB` (`EGFR`) | `Avasopasem` | `PASS` | `NOT_IN_PRISM` | Low DDI Risk | 15 | 10 | 25 | 12 | 10 | 10 | **82** |
+
+: **Table 3.** Top 10 ranked sensitizer–protector pairs by Composite Therapeutic Ratio Score (`Composite_Score_v2`, maximum 100 points). All 10 pairs have zero active dual-arm trials on ClinicalTrials.gov and CTRI.
+
+![**Figure 1. Dual-Arm HNSCC Therapeutic Ratio Matrix v2.** Heatmap of 48 sensitizer–protector pairs ordered by mean Composite Therapeutic Ratio Score (0–100) so the highest-priority quadrant appears top-left. Each cell displays the composite score and Anti-Tumor-Shielding Filter status (`PASS` vs. `CAUT` for scheduling caution).](fig1_therapeutic_ratio_heatmap_v2.png)
+
+![**Figure 2. Dual-Arm Biological Validation.** (**A**) Overall survival univariate Cox hazard ratios (log scale) and 95% confidence intervals for the five priority Arm A targets comparing bulk TCGA-HNSC ($n = 519$, blue circles) and HPV-negative HNSCC ($n = 80$, vermilion squares). (**B**) DepMap PRISM log2 fold change (LFC) viability distributions across $n = 28$ HNSCC cell lines for the four PRISM-screened Arm B protectors, plotted against the Pro-Survival Exclusion Threshold ($\text{LFC} = +0.20$, dashed orange), Neutral Viability ($0.00$, dotted gray), and Cytotoxic Threshold ($-0.50$, dashed teal).](fig2_dual_arm_validation.png)
+
+---
+
+## Discussion
+
+Our dual-arm framework demonstrates that integrating tumor radiosensitization discovery with adversarial normal-tissue protector screening resolves key translational blind spots before preclinical testing. First, `Benzydamine` emerged as the highest-scoring Arm B partner across all sensitizer classes (85–90/100). Clinically, topical benzydamine oral rinse is an established, low-cost intervention for radiation-induced oral mucositis [@NicolatouGalitis2021] with minimal systemic absorption, eliminating CYP450/P-gp DDI risk even when paired with sensitive oral targeted agents such as `CAPIVASERTIB` or `AFATINIB`. Notably, PRISM screening across 28 HNSCC cell lines showed that `Benzydamine` itself reduced HNSCC viability (median LFC $= -1.0534$), refuting concerns of direct tumor shielding.
+
+Second, systemic mitigators with non-overlapping clearance—`Melatonin` (85/100 with `AFATINIB`, `CAPIVASERTIB`, or `ETHOXZOLAMIDE`) and `Pentoxifylline` (81/100)—offer viable oral alternatives when mucosal pain limits topical rinsing or when deeper submucosal/fibrotic protection is desired [@Wu2025]. By contrast, `Curcumin` (median PRISM LFC $= -0.8070$) and `Amifostine` incurred ROS-scavenging cautions, and `Curcumin` triggered `Moderate/High` CYP3A4/P-gp DDI warnings with `CAPIVASERTIB` and `AFATINIB`, underscoring why systemic herbal or thiol protectors require either post-irradiation scheduling or topical-only delivery when combined with kinase inhibitors. Similarly, `Palifermin` carries an epithelial growth factor caution in HNSCC and should be restricted to post-radiotherapy windows [@Wu2025].
+
+Third, HPV-stratified survival analysis highlighted the importance of biomarker calibration. While `AKT1` and `IL6` reached statistical significance in bulk TCGA-HNSC ($n = 519$), `AKT1` attenuated in the smaller HPV-negative subset ($n = 80$, HR $= 0.65$), whereas `CA9`—a hypoxia-inducible carbonic anhydrase IX target massively upregulated in HNSCC ($+5.85$ $\log_2$ units)—showed the highest directional HR in HPV-negative disease (OS HR $= 1.61$, 95% CI $0.73$–$3.52$). `ETHOXZOLAMIDE`, an inexpensive, approved carbonic anhydrase inhibitor, paired with `Benzydamine` or `Melatonin` represents a compelling, LMIC-accessible hypoxia-targeting hypothesis for HPV-negative HNSCC [@Dubois2013].
+
+Several limitations temper these findings. First, this study is a hypothesis-generating in-silico prioritization; neither clonogenic radiation survival assays nor in-vivo mucositis models were performed. Second, TCGA-HNSC HPV testing was available for only a subset of tumors ($n = 80$ HPV-negative, $n = 41$ HPV-positive), yielding wide confidence intervals and low statistical power for subgroup survival inference. Third, DepMap PRISM measures single-agent viability rather than radiation-combined clonogenic survival, and four clinical protectors (`Avasopasem`, `BMX-001`, `Palifermin`, `Amifostine`) were absent from the PRISM primary-screen matrix. Finally, `radioprotectors.org` loaded dynamically without a static table, requiring future manual curation to expand the Arm B pool beyond our 8-drug clinical seed. Prospective clonogenic radiation assays (with and without hypoxic conditioning) and in-vivo oral mucositis models are required before clinical trial translation.
+
+---
+
+## Data and Code Availability
+
+All analysis scripts (`scripts/00_inspect_raw.py` through `scripts/11_resolve_citations.py`), intermediate tables (`processed/`), and final scored matrices and figures (`outputs/`) are openly available at [https://github.com/drvishnua/dual-arm-hnscc-therapeutic-ratio](https://github.com/drvishnua/dual-arm-hnscc-therapeutic-ratio). Public source datasets are available from RadBioNet, UCSC Xena (TCGA-HNSC), DepMap PRISM, DGIdb 5.0, ClinicalTrials.gov, and CTRI.
+
+## Declaration of Competing Interest
+
+The author declares no competing financial interests or personal relationships.
+
+## Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+## Ethics Statement
+
+This study used exclusively publicly available, de-identified datasets (TCGA-HNSC, DepMap PRISM, RadBioNet, DGIdb 5.0, ClinicalTrials.gov, and CTRI) and is exempt from institutional review board oversight.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

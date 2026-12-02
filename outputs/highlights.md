@@ -1,0 +1,4 @@
+- Dual-arm screen pairs HNSCC radiosensitizers with non-shielding protectors.
+- PRISM (n=28) shows benzydamine (-1.05) and curcumin (-0.81) reduce HNSCC viability.
+- Afatinib, capivasertib, or ethoxzolamide + benzydamine score 90/100 (DDI-safe).
+- Zero active dual-arm trials exist in ClinicalTrials.gov or CTRI across 48 pairs.

@@ -1,0 +1,17 @@
+# Large raw data files (download separately — see README.md)
+raw/*.gz
+raw/primary-screen-*.csv
+raw/Model.csv
+raw/PortalCompounds.csv
+raw/HNSC_clinicalMatrix.tsv
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+factor,factor_type,is_drug_or_small_molecule,n_records,direction,toxicity_endpoint,oral_mucosal_relevance,salivary_relevance,skin_relevance,general_normal_tissue,in_mucositis_ref,dgidb_found,dgidb_approved,dgidb_targets,filter_status,flags,exclusion_reason
+Curcumin,Small molecule,True,1,Toxicity-sparing benefit,Fibrosis; Pneumonitis / Pulmonary,False,False,False,True,False,True,False,EP300; TRPV4,CAUTION,CAUTION_ROS_SCAVENGER,Mechanism/sentence references free-radical or ROS scavenging
+NRF2/NFE2L2,Gene/Protein,False,2,Toxicity-sparing benefit,Fibrosis,False,False,False,True,False,False,False,,CAUTION,CAUTION_ROS_SCAVENGER,Mechanism/sentence references free-radical or ROS scavenging
+ATM,Gene/Protein (kinase),False,1,Toxicity-sparing benefit,,False,False,False,True,False,False,False,,EXCLUDED,EXCLUDE_RADBIONET_CLASH,Present in radbionet_hnscc_radioresistance.csv with Radioresistance direction
+DNA-PK/PRKDC,Gene/Protein (kinase),False,1,Toxicity-sparing benefit,,False,False,False,True,False,False,False,,EXCLUDED,EXCLUDE_RADBIONET_CLASH,Present in radbionet_hnscc_radioresistance.csv with Radioresistance direction
+TP53/p53,Gene/Protein,False,3,Toxicity-sparing benefit,,False,False,False,True,True,False,False,,EXCLUDED,EXCLUDE_RADBIONET_CLASH,Present in radbionet_hnscc_radioresistance.csv with Radioresistance direction
