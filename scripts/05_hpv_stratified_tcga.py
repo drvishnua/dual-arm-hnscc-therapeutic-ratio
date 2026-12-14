@@ -114,13 +114,32 @@ def classify_hpv_8cat(row: pd.Series) -> str:
     return "Unannotated"
 
 
+def classify_ascocap_7cat(row: pd.Series) -> str:
+    cat8 = row["hpv_assay_category"]
+    sub = row["anatomic_subsite"]
+    if cat8 == "Discordant_p16_ISH":
+        return "Discordant_p16_ISH"
+    if cat8 == "Unannotated":
+        return "Unannotated"
+    if sub == "Oropharyngeal":
+        if cat8 in {"Dual_Assay_Concordant_Positive", "Single_Assay_Positive_p16_only", "Single_Assay_Positive_ISH_only"}:
+            return "Oropharyngeal_HPV_Positive"
+        return "Oropharyngeal_HPV_Negative"
+    # Non-Oropharyngeal: separate direct ISH from p16-only uncertain surrogate per ASCO/CAP
+    if cat8 in {"Dual_Assay_Concordant_Positive", "Single_Assay_Positive_ISH_only"}:
+        return "Non_Oropharyngeal_ISH_Verified_Positive"
+    if cat8 in {"Dual_Assay_Concordant_Negative", "Single_Assay_Negative_ISH_only"}:
+        return "Non_Oropharyngeal_ISH_Verified_Negative"
+    return "Non_Oropharyngeal_p16_Only_Uncertain_Surrogate"
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     raw_dir = root / "raw"
     processed_dir = root / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v41.csv")
+    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v42.csv")
     symbols = targets_df["symbol"].dropna().astype(str).str.strip().tolist()
     factor_map = dict(zip(targets_df["symbol"], targets_df["factor"]))
 
@@ -142,34 +161,44 @@ def main() -> None:
     clin_df = clin_df[clin_df["sample"].str.endswith("-01")].drop_duplicates(subset=["sample"])
     clin_df["anatomic_subsite"] = clin_df["anatomic_neoplasm_subdivision"].apply(classify_subsite)
     clin_df["hpv_assay_category"] = clin_df.apply(classify_hpv_8cat, axis=1)
+    clin_df["hpv_ascocap_category"] = clin_df.apply(classify_ascocap_7cat, axis=1)
 
     clin_cols = [
         "sample", "anatomic_neoplasm_subdivision", "anatomic_subsite",
-        "hpv_assay_category", "clinical_stage",
-        "age_at_initial_pathologic_diagnosis", "gender", "tobacco_smoking_history"
+        "hpv_assay_category", "hpv_ascocap_category", "hpv_status_by_p16_testing",
+        "clinical_stage", "age_at_initial_pathologic_diagnosis", "gender", "tobacco_smoking_history"
     ]
     bulk = expr_t.merge(surv_df, on="sample", how="inner").merge(clin_df[clin_cols], on="sample", how="left")
     bulk["anatomic_subsite"] = bulk["anatomic_subsite"].fillna("Unknown")
     bulk["hpv_assay_category"] = bulk["hpv_assay_category"].fillna("Unannotated")
+    bulk["hpv_ascocap_category"] = bulk["hpv_ascocap_category"].fillna("Unannotated")
 
-    # 1. Subsite x 8-category HPV counts
-    ctab = pd.crosstab(bulk["hpv_assay_category"], bulk["anatomic_subsite"], margins=True, margins_name="Total").reset_index()
-    ctab.to_csv(processed_dir / "hpv_subsite_concordance_v41.csv", index=False)
-    print("Subsite x HPV 8-category table saved:")
-    print(ctab.to_string(index=False))
+    # 1. Subsite-aware ASCO/CAP 7-category counts
+    asco_counts = (
+        bulk["hpv_ascocap_category"]
+        .value_counts()
+        .rename_axis("ASCO_CAP_HPV_Category")
+        .reset_index(name="Primary_Tumor_Count")
+    )
+    asco_counts.to_csv(processed_dir / "hpv_subsite_ascocap_v42.csv", index=False)
+    print("ASCO/CAP Subsite-Aware 7-Category Counts (n=520):")
+    print(asco_counts.to_string(index=False))
 
     # 2. Cohort survival stratification
     hpv_neg_cats = {"Dual_Assay_Concordant_Negative", "Single_Assay_Negative_p16_only", "Single_Assay_Negative_ISH_only"}
     hpv_pos_cats = {"Dual_Assay_Concordant_Positive", "Single_Assay_Positive_p16_only", "Single_Assay_Positive_ISH_only"}
 
     cohorts = {
-        "Dual_Assay_Concordant_Negative": bulk[bulk["hpv_assay_category"] == "Dual_Assay_Concordant_Negative"],
-        "All_Non_Discordant_HPV_Negative": bulk[bulk["hpv_assay_category"].isin(hpv_neg_cats)],
-        "All_Non_Discordant_HPV_Positive": bulk[bulk["hpv_assay_category"].isin(hpv_pos_cats)],
+        "ASCO_CAP_Verified_HPV_Negative": bulk[bulk["hpv_ascocap_category"].isin({"Oropharyngeal_HPV_Negative", "Non_Oropharyngeal_ISH_Verified_Negative"})],
+        "Including_NonOropharyngeal_p16_Only_Neg": bulk[
+            bulk["hpv_ascocap_category"].isin({"Oropharyngeal_HPV_Negative", "Non_Oropharyngeal_ISH_Verified_Negative"})
+            | ((bulk["hpv_ascocap_category"] == "Non_Oropharyngeal_p16_Only_Uncertain_Surrogate") & (bulk["hpv_status_by_p16_testing"] == "Negative"))
+        ],
+        "Oropharyngeal_HPV_Negative": bulk[bulk["hpv_ascocap_category"] == "Oropharyngeal_HPV_Negative"],
+        "Oropharyngeal_HPV_Positive": bulk[bulk["hpv_ascocap_category"] == "Oropharyngeal_HPV_Positive"],
+        "Non_Oropharyngeal_ISH_Verified_Negative": bulk[bulk["hpv_ascocap_category"] == "Non_Oropharyngeal_ISH_Verified_Negative"],
         "Oropharyngeal_All": bulk[bulk["anatomic_subsite"] == "Oropharyngeal"],
         "Non_Oropharyngeal_All": bulk[bulk["anatomic_subsite"] == "Non_Oropharyngeal"],
-        "Oropharyngeal_HPV_Negative": bulk[(bulk["anatomic_subsite"] == "Oropharyngeal") & (bulk["hpv_assay_category"].isin(hpv_neg_cats))],
-        "Non_Oropharyngeal_HPV_Negative": bulk[(bulk["anatomic_subsite"] == "Non_Oropharyngeal") & (bulk["hpv_assay_category"].isin(hpv_neg_cats))],
     }
 
     strat_rows = []
@@ -213,8 +242,8 @@ def main() -> None:
         strat_rows.append(cdf_out)
 
     strat_df = pd.concat(strat_rows, ignore_index=True)
-    strat_df.to_csv(processed_dir / "arm_a_hpv_stratified_v41.csv", index=False)
-    print(f"Saved {len(strat_df)} stratified rows to {processed_dir / 'arm_a_hpv_stratified_v41.csv'}")
+    strat_df.to_csv(processed_dir / "arm_a_hpv_stratified_v42.csv", index=False)
+    print(f"Saved {len(strat_df)} stratified rows to {processed_dir / 'arm_a_hpv_stratified_v42.csv'}")
 
     # 3. Multivariable Cox OS model for HPV missingness
     mv = bulk.copy()
@@ -284,7 +313,7 @@ def main() -> None:
         })
 
     mv_df = pd.DataFrame(mv_rows)
-    mv_df.to_csv(processed_dir / "hpv_missingness_multivariable_v41.csv", index=False)
+    mv_df.to_csv(processed_dir / "hpv_missingness_multivariable_v42.csv", index=False)
     print("Multivariable HPV missingness Cox OS:")
     print(mv_df.to_string(index=False))
 

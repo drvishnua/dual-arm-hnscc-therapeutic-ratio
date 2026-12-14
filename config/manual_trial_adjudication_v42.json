@@ -1,0 +1,46 @@
+{
+  "version": "4.2",
+  "description": "Cloud Supervisor manual clinical-trial adjudication overrides and exclusions backed by frozen ClinicalTrials.gov v2 snapshot and primary publications.",
+  "arm_b_manual_overrides": {
+    "NCT02397486": {
+      "protector": "Pentoxifylline",
+      "verdict": "VERIFIED_ELIGIBLE_COINTERVENTION",
+      "rationale": "CT.gov briefTitle omits 'mucositis' ('The Impact of Pentoxifylline and Vitamin E on Radiotherapy-induced Toxicity in Head & Neck Cancer Patients'), but the published RCT (Sayed et al., Med Oncol 2019, PMID 31748905) specifically evaluates pentoxifylline + vitamin E for HNSCC RT-induced oral mucositis and dysphagia.",
+      "source": "Sayed2019 (PMID 31748905)"
+    }
+  },
+  "pair_manual_annotations": {
+    "NCT02630004": {
+      "pair_query": "CETUXIMAB + Melatonin",
+      "verdict": "NOT_DEDICATED_COMBINATION_TRIAL_BACKGROUND_CRT_OVERLAP",
+      "rationale": "Randomized trial of melatonin oral gel versus placebo during HNSCC chemoradiotherapy where participants received background concurrent cisplatin or cetuximab; not a formally designed cetuximab-melatonin combination trial, though background co-exposure could occur.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    }
+  },
+  "explicit_programmatic_exclusions_verified": {
+    "NCT04839471": {
+      "reason": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "note": "Esophageal squamous cell carcinoma trial; must not pass HNSCC site filter"
+    },
+    "NCT01034189": {
+      "reason": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "note": "Esophageal cancer trial; must not pass HNSCC site filter"
+    },
+    "NCT04229459": {
+      "reason": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "note": "Esophageal cancer trial; must not pass HNSCC site filter"
+    },
+    "NCT01427478": {
+      "reason": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "note": "Maintenance/adjuvant afatinib after chemoradiotherapy; not concurrent radiosensitization"
+    },
+    "NCT01345669": {
+      "reason": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "note": "Adjuvant/maintenance afatinib post-CRT (LUX-Head & Neck 2); not concurrent radiosensitization"
+    },
+    "NCT01824823": {
+      "reason": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "note": "Adjuvant/maintenance afatinib post-CRT; not concurrent radiosensitization"
+    }
+  }
+}

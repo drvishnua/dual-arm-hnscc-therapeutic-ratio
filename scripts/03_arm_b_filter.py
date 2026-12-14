@@ -31,7 +31,7 @@ query($names: [String!]!) {
 
 DRUG_TYPE_KEYWORDS = ("drug", "compound", "natural", "cytokine", "chemical", "small molecule")
 ROS_PATTERN = re.compile(
-    r"\b(amifostine|nac|glutathione|ros)\b|reactive oxygen|scaveng|free[- ]radical|antioxidant",
+    r"(?<!non-)(?<!non )(?<!without )(?<!anti-)(?<!pan-)\b(?:amifostine|nac|glutathione|ros|free[- ]radical|antioxidant)\b",
     flags=re.IGNORECASE,
 )
 
@@ -47,8 +47,12 @@ def load_or_query_dgidb_drugs(names: list[str], snap_dir: Path, offline: bool) -
         if not snaps:
             raise FileNotFoundError("No frozen DGIdb Arm B snapshot found in raw/api_snapshots/ for --offline mode.")
         snap_path = snaps[-1]
-        data = json.loads(snap_path.read_text(encoding="utf-8"))["response"]
-        print(f"Offline replay: loaded {snap_path.name}")
+        snap_obj = json.loads(snap_path.read_text(encoding="utf-8"))
+        snap_vars = snap_obj.get("variables", {}).get("names", [])
+        if set(snap_vars) != set(names) or "response" not in snap_obj:
+            raise ValueError(f"Snapshot query mismatch in {snap_path.name}")
+        data = snap_obj["response"]
+        print(f"Offline replay: loaded & verified {snap_path.name}")
     else:
         resp = requests.post(
             DGIDB_URL,
@@ -86,13 +90,13 @@ def main() -> None:
     processed_dir.mkdir(parents=True, exist_ok=True)
     snap_dir.mkdir(parents=True, exist_ok=True)
 
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v41.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v42.json").read_text(encoding="utf-8"))
     reg_protectors = reg["arm_b_protectors"]
 
     prot_df = pd.read_csv(raw_dir / "radbionet_protectors.csv")
     muc_df = pd.read_csv(raw_dir / "radbionet_mucositis.csv")
     rr_df = pd.read_csv(raw_dir / "radbionet_hnscc_radioresistance.csv")
-    arm_a_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v41.csv")
+    arm_a_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v42.csv")
 
     arm_a_genes = set(arm_a_df["symbol"].dropna().astype(str).str.strip())
     rr_factors = set(
@@ -169,7 +173,7 @@ def main() -> None:
             flags.append("EXCLUDE_PRO_SURVIVAL_CLASH")
             reasons.append(f"Activating interaction with Arm A gene(s): {', '.join(sorted(set(clashing_targets)))}")
 
-        if ROS_PATTERN.search(f"{name} {mech} {sent}") and not (in_registry and r_reg.get("regulatory_triage_status") == "Cleared_Mechanistic_Unscreened_PRISM"):
+        if ROS_PATTERN.search(f"{name} {mech} {sent}"):
             flags.append("CAUTION_ROS_SCAVENGER")
             reasons.append("Mechanism/evidence references free-radical or antioxidant ROS scavenging")
 
@@ -204,8 +208,8 @@ def main() -> None:
         })
 
     all_df = pd.DataFrame(records)
-    vetted_path = processed_dir / "arm_b_protectors_vetted_v41.csv"
-    excluded_path = processed_dir / "arm_b_protectors_excluded_log_v41.csv"
+    vetted_path = processed_dir / "arm_b_protectors_vetted_v42.csv"
+    excluded_path = processed_dir / "arm_b_protectors_excluded_log_v42.csv"
     all_df.to_csv(vetted_path, index=False)
     all_df[all_df["flags"] != ""].to_csv(excluded_path, index=False)
     print(f"Saved {len(all_df)} evaluated Arm B entries (8 clinical pool + RadBioNet) to {vetted_path}")

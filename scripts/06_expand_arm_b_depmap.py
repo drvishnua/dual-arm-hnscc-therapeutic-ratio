@@ -97,15 +97,24 @@ def main() -> None:
     root = Path(__file__).resolve().parent.parent
     raw_dir = root / "raw"
     processed_dir = root / "processed"
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v41.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v42.json").read_text(encoding="utf-8"))
     reg_prot = reg["arm_b_protectors"]
 
-    vetted_03 = pd.read_csv(processed_dir / "arm_b_protectors_vetted_v41.csv")
+    vetted_03 = pd.read_csv(processed_dir / "arm_b_protectors_vetted_v42.csv")
     clin_03 = vetted_03[vetted_03["in_clinical_pool"] == True].copy()
+    # Integrity assertion between 03 automated filter and v4.2 regulatory registry
+    for _, r in clin_03.iterrows():
+        fac = str(r["factor"]).strip()
+        auto_st = str(r["Automated_Pathway_Filter_Status"])
+        reg_st = reg_prot[fac]["regulatory_triage_status"]
+        if reg_st == "Cleared_Mechanistic_Regulatory_Guardrail":
+            assert auto_st == "CLEARED_AUTOMATED_FILTER", f"{fac}: 03={auto_st} vs reg={reg_st}"
+        elif reg_st == "Caution_Antioxidant_ROS_Mechanism":
+            assert auto_st == "CAUTION_ANTIOXIDANT_ROS", f"{fac}: 03={auto_st} vs reg={reg_st}"
     clin_names = clin_03["factor"].astype(str).str.strip().tolist()
 
     prism_df, miss_df = run_prism_hnscc_audit(raw_dir, clin_names)
-    miss_df.to_csv(processed_dir / "arm_b_prism_missingness_v41.csv", index=False)
+    miss_df.to_csv(processed_dir / "arm_b_prism_missingness_v42.csv", index=False)
 
     prism_map = prism_df.set_index("Protector_Drug").to_dict(orient="index")
 
@@ -125,8 +134,9 @@ def main() -> None:
                 "Automated_Pathway_Filter_Status": r["Automated_Pathway_Filter_Status"],
                 "Regulatory_Triage_Status": meta["regulatory_triage_status"],
                 "Inclusion_Disposition": meta["inclusion_disposition"],
-                "Safety_Tier_v41_Pts": meta["safety_tier_v41_pts"],
+                "Safety_Tier_v42_Pts": meta["safety_tier_v42_pts"],
                 "Independent_Safety_Evidence": meta["independent_safety_evidence_citation"],
+                "Approved_Jurisdictions": "; ".join(meta["approved_jurisdictions"]),
                 "Market_Status": meta["market_status"],
                 "Formulation_Route": meta["formulation_route"],
                 "Availability_Pts": meta["availability_pts"],
@@ -150,8 +160,9 @@ def main() -> None:
                 "Automated_Pathway_Filter_Status": r["Automated_Pathway_Filter_Status"],
                 "Regulatory_Triage_Status": r["Regulatory_Triage_Status"],
                 "Inclusion_Disposition": r["Inclusion_Disposition"],
-                "Safety_Tier_v41_Pts": np.nan,
+                "Safety_Tier_v42_Pts": np.nan,
                 "Independent_Safety_Evidence": "",
+                "Approved_Jurisdictions": "",
                 "Market_Status": "Non_Drug_Or_Reference_Only",
                 "Formulation_Route": "Non-drug biological factor",
                 "Availability_Pts": np.nan,
@@ -166,9 +177,9 @@ def main() -> None:
             })
 
     out_df = pd.DataFrame(rows)
-    out_path = processed_dir / "arm_b_expanded_vetted_v41.csv"
+    out_path = processed_dir / "arm_b_expanded_vetted_v42.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"Unified 03->06 v4.1: saved {len(out_df)} rows ({int(out_df['In_Clinical_Pool'].sum())} clinical pool) to {out_path}")
+    print(f"Unified 03->06 v4.2: saved {len(out_df)} rows ({int(out_df['In_Clinical_Pool'].sum())} clinical pool) to {out_path}")
 
 
 if __name__ == "__main__":

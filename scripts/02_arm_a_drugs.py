@@ -42,9 +42,9 @@ def main() -> None:
     processed_dir = root / "processed"
     snap_dir = root / "raw" / "api_snapshots"
     snap_dir.mkdir(parents=True, exist_ok=True)
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v41.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v42.json").read_text(encoding="utf-8"))
 
-    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v41.csv")
+    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v42.csv")
     priority_df = df[(df["os_med_hr"] > 1.0) | ((df["unmatched_median_diff"] > 0.5) & (df["unmatched_mw_p"] < 0.01))]
     priority_genes = set(priority_df["symbol"].dropna().astype(str).tolist())
     priority_genes.update(["AKT1", "EGFR", "IL6", "CA9", "PRKDC", "HIF1A", "ATM", "ATR", "CHEK1"])
@@ -55,8 +55,12 @@ def main() -> None:
         if not snaps:
             raise FileNotFoundError("No frozen DGIdb snapshot found in raw/api_snapshots/ for --offline mode.")
         snap_path = snaps[-1]
-        data = json.loads(snap_path.read_text(encoding="utf-8"))["response"]
-        print(f"Offline replay: loaded {snap_path.name}")
+        snap_obj = json.loads(snap_path.read_text(encoding="utf-8"))
+        snap_vars = sorted(snap_obj.get("variables", {}).get("names", []))
+        if snap_vars != priority_list or "response" not in snap_obj:
+            raise ValueError(f"Snapshot query mismatch in {snap_path.name}: expected {priority_list}, got {snap_vars}")
+        data = snap_obj["response"]
+        print(f"Offline replay: loaded & verified {snap_path.name}")
     else:
         variables = {"names": priority_list}
         resp = requests.post(DGIDB_URL, json={"query": QUERY, "variables": variables}, timeout=30)
@@ -142,6 +146,10 @@ def main() -> None:
             "dgidb_sources": isources,
             "market_status": meta["market_status"],
             "regulatory_status": meta["regulatory_status"],
+            "approved_indication": meta["approved_indication"],
+            "approved_jurisdictions": "; ".join(meta["approved_jurisdictions"]),
+            "target_selectivity_caveat": meta["target_selectivity_caveat"],
+            "is_pan_target": meta["is_pan_target"],
             "availability_pts": meta["availability_pts"],
             "jurisdiction": meta["jurisdiction"],
             "source_url_or_setid": meta["source_url_or_setid"],
@@ -149,7 +157,7 @@ def main() -> None:
         })
 
     vetted_df = pd.DataFrame(vetted_rows)
-    vetted_path = processed_dir / "arm_a_drugs_vetted_v41.csv"
+    vetted_path = processed_dir / "arm_a_drugs_vetted_v42.csv"
     vetted_df.to_csv(vetted_path, index=False)
     print(f"Saved {len(out_df)} DGIdb interactions and {len(vetted_df)} vetted Arm A candidates to {vetted_path}")
 
