@@ -139,7 +139,7 @@ def main() -> None:
     processed_dir = root / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v42.csv")
+    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v43.csv")
     symbols = targets_df["symbol"].dropna().astype(str).str.strip().tolist()
     factor_map = dict(zip(targets_df["symbol"], targets_df["factor"]))
 
@@ -180,29 +180,26 @@ def main() -> None:
         .rename_axis("ASCO_CAP_HPV_Category")
         .reset_index(name="Primary_Tumor_Count")
     )
-    asco_counts.to_csv(processed_dir / "hpv_subsite_ascocap_v42.csv", index=False)
+    asco_counts.to_csv(processed_dir / "hpv_subsite_ascocap_v43.csv", index=False)
     print("ASCO/CAP Subsite-Aware 7-Category Counts (n=520):")
     print(asco_counts.to_string(index=False))
 
-    # 2. Cohort survival stratification
-    hpv_neg_cats = {"Dual_Assay_Concordant_Negative", "Single_Assay_Negative_p16_only", "Single_Assay_Negative_ISH_only"}
-    hpv_pos_cats = {"Dual_Assay_Concordant_Positive", "Single_Assay_Positive_p16_only", "Single_Assay_Positive_ISH_only"}
-
+    # 2. Cohort survival stratification (strictly separate anatomical HPV-negative cohorts)
     cohorts = {
-        "ASCO_CAP_Verified_HPV_Negative": bulk[bulk["hpv_ascocap_category"].isin({"Oropharyngeal_HPV_Negative", "Non_Oropharyngeal_ISH_Verified_Negative"})],
-        "Including_NonOropharyngeal_p16_Only_Neg": bulk[
+        "Oropharyngeal_HPV_Negative": bulk[bulk["hpv_ascocap_category"] == "Oropharyngeal_HPV_Negative"],
+        "Non_Oropharyngeal_ISH_Verified_Negative": bulk[bulk["hpv_ascocap_category"] == "Non_Oropharyngeal_ISH_Verified_Negative"],
+        "All_Non_Discordant_HPV_Negative_Sensitivity": bulk[
             bulk["hpv_ascocap_category"].isin({"Oropharyngeal_HPV_Negative", "Non_Oropharyngeal_ISH_Verified_Negative"})
             | ((bulk["hpv_ascocap_category"] == "Non_Oropharyngeal_p16_Only_Uncertain_Surrogate") & (bulk["hpv_status_by_p16_testing"] == "Negative"))
         ],
-        "Oropharyngeal_HPV_Negative": bulk[bulk["hpv_ascocap_category"] == "Oropharyngeal_HPV_Negative"],
         "Oropharyngeal_HPV_Positive": bulk[bulk["hpv_ascocap_category"] == "Oropharyngeal_HPV_Positive"],
-        "Non_Oropharyngeal_ISH_Verified_Negative": bulk[bulk["hpv_ascocap_category"] == "Non_Oropharyngeal_ISH_Verified_Negative"],
         "Oropharyngeal_All": bulk[bulk["anatomic_subsite"] == "Oropharyngeal"],
         "Non_Oropharyngeal_All": bulk[bulk["anatomic_subsite"] == "Non_Oropharyngeal"],
     }
 
     strat_rows = []
     for cohort_name, cdf in cohorts.items():
+        n_classified = len(cdf)
         c_rows = []
         for sym in symbols:
             os_res = compute_survival_stats(cdf, sym, "OS", "OS.time")
@@ -211,6 +208,7 @@ def main() -> None:
                 "cohort": cohort_name,
                 "factor": factor_map.get(sym, sym),
                 "symbol": sym,
+                "n_classified": n_classified,
                 "os_n": os_res["n"],
                 "os_events": os_res["events"],
                 "os_med_hr": os_res["med_hr"],
@@ -242,8 +240,8 @@ def main() -> None:
         strat_rows.append(cdf_out)
 
     strat_df = pd.concat(strat_rows, ignore_index=True)
-    strat_df.to_csv(processed_dir / "arm_a_hpv_stratified_v42.csv", index=False)
-    print(f"Saved {len(strat_df)} stratified rows to {processed_dir / 'arm_a_hpv_stratified_v42.csv'}")
+    strat_df.to_csv(processed_dir / "arm_a_hpv_stratified_v43.csv", index=False)
+    print(f"Saved {len(strat_df)} stratified rows to {processed_dir / 'arm_a_hpv_stratified_v43.csv'}")
 
     # 3. Multivariable Cox OS model for HPV missingness
     mv = bulk.copy()
@@ -313,7 +311,7 @@ def main() -> None:
         })
 
     mv_df = pd.DataFrame(mv_rows)
-    mv_df.to_csv(processed_dir / "hpv_missingness_multivariable_v42.csv", index=False)
+    mv_df.to_csv(processed_dir / "hpv_missingness_multivariable_v43.csv", index=False)
     print("Multivariable HPV missingness Cox OS:")
     print(mv_df.to_string(index=False))
 

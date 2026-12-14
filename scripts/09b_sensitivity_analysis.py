@@ -7,13 +7,13 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 _MOD_PATH = Path(__file__).resolve().parent / "09_tighten_depmap_and_score.py"
-_SPEC = importlib.util.spec_from_file_location("score_v42", _MOD_PATH)
+_SPEC = importlib.util.spec_from_file_location("score_v43", _MOD_PATH)
 _SCORE_MOD = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_SCORE_MOD)
 
 DEFAULT_WEIGHTS = _SCORE_MOD.DEFAULT_WEIGHTS
-load_v42_inputs = _SCORE_MOD.load_v42_inputs
-compute_v42_scores = _SCORE_MOD.compute_v42_scores
+load_v42_inputs = _SCORE_MOD.load_v43_inputs
+compute_v42_scores = _SCORE_MOD.compute_v43_scores
 
 
 def _pair_key(df: pd.DataFrame) -> pd.Series:
@@ -25,10 +25,10 @@ def compare_to_baseline(base_df: pd.DataFrame, alt_df: pd.DataFrame) -> tuple[fl
     a = alt_df.copy()
     b["pair"] = _pair_key(b)
     a["pair"] = _pair_key(a)
-    m = b[["pair", "Exploratory_Prioritization_Index_v42"]].merge(
-        a[["pair", "Exploratory_Prioritization_Index_v42"]], on="pair", suffixes=("_base", "_alt")
+    m = b[["pair", "Exploratory_Prioritization_Index_v43"]].merge(
+        a[["pair", "Exploratory_Prioritization_Index_v43"]], on="pair", suffixes=("_base", "_alt")
     )
-    rho = float(spearmanr(m["Exploratory_Prioritization_Index_v42_base"], m["Exploratory_Prioritization_Index_v42_alt"]).statistic)
+    rho = float(spearmanr(m["Exploratory_Prioritization_Index_v43_base"], m["Exploratory_Prioritization_Index_v43_alt"]).statistic)
     top5_base = set(b.head(5)["pair"])
     top5_alt = set(a.head(5)["pair"])
     top5_overlap = len(top5_base & top5_alt) / 5.0
@@ -148,9 +148,9 @@ def main() -> None:
         })
 
     out_df = pd.DataFrame(rows)
-    out_path = processed_dir / "sensitivity_suite_v42.csv"
+    out_path = processed_dir / "sensitivity_suite_v43.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"Saved {len(out_df)} computed v4.2 sensitivity rows to {out_path}")
+    print(f"Saved {len(out_df)} computed v4.3 sensitivity rows to {out_path}")
 
 
 if __name__ == "__main__":

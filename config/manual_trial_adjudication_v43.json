@@ -1,0 +1,74 @@
+{
+  "version": "4.3",
+  "description": "Cloud Supervisor manual clinical-trial adjudication overrides, reviews, and exclusions backed by frozen ClinicalTrials.gov v2 snapshot and primary publications.",
+  "arm_b_manual_reviews": {
+    "NCT02397486": {
+      "agent": "Pentoxifylline",
+      "manually_reviewed": true,
+      "override_applied": true,
+      "verdict": "VERIFIED_ELIGIBLE_COINTERVENTION",
+      "rationale": "CT.gov briefTitle omits 'mucositis' ('The Impact of Pentoxifylline and Vitamin E on Radiotherapy-induced Toxicity in Head & Neck Cancer Patients'), but the published RCT (Sayed et al., Med Oncol 2019, PMID 31748905) specifically evaluates pentoxifylline + vitamin E for HNSCC RT-induced oral mucositis and dysphagia.",
+      "source": "Sayed2019 (PMID 31748905)"
+    }
+  },
+  "pair_manual_reviews": {
+    "NCT02630004": {
+      "agent": "CETUXIMAB+Melatonin",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "Background_CRT_CoExposure_Not_Dedicated_Combination_Trial",
+      "rationale": "Randomised trial of melatonin oral gel versus placebo during HNSCC chemoradiotherapy where participants received background concurrent cisplatin or cetuximab; not a formally designed cetuximab-melatonin combination trial, though background co-exposure could occur.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    }
+  },
+  "arm_a_manual_reviews": {
+    "NCT04839471": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "rationale": "Oesophageal squamous cell carcinoma trial; excluded by anatomical HNSCC filter.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01034189": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "rationale": "Oesophageal cancer trial; excluded by anatomical HNSCC filter.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT04229459": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "rationale": "Oesophageal cancer trial; excluded by anatomical HNSCC filter.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01427478": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "rationale": "Maintenance/adjuvant afatinib after chemoradiotherapy; not concurrent radiosensitisation.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01345669": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "rationale": "LUX-Head & Neck 2 adjuvant/maintenance afatinib post-CRT; not concurrent radiosensitisation.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01824823": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "rationale": "Adjuvant afatinib after chemoradiation and surgery; not concurrent radiosensitisation.",
+      "source": "Frozen CT.gov v2 snapshot (2026-12-14)"
+    }
+  }
+}

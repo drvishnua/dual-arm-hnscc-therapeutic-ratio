@@ -7,9 +7,9 @@ outputs/cover_letter*.md
 outputs/highlights*.md
 outputs/references.bib
 outputs/vancouver.csl
-outputs/archive_v1_v4/
+outputs/archive_v1_v42/
 processed/archive_v1_v3/
-submission_blinded_v42/
+submission_v43/
 column_shapes_summary.md
 
 # Large raw data files (download separately — see README.md)

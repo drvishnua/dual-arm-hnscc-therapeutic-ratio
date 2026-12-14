@@ -51,7 +51,7 @@ def insert_section_break_before_or_after(element, landscape: bool) -> None:
 
 
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v42.docx")
+    doc_path = Path("outputs/manuscript_blinded_v43.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata

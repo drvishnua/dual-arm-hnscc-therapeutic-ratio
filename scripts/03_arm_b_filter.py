@@ -90,13 +90,13 @@ def main() -> None:
     processed_dir.mkdir(parents=True, exist_ok=True)
     snap_dir.mkdir(parents=True, exist_ok=True)
 
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v42.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v43.json").read_text(encoding="utf-8"))
     reg_protectors = reg["arm_b_protectors"]
 
     prot_df = pd.read_csv(raw_dir / "radbionet_protectors.csv")
     muc_df = pd.read_csv(raw_dir / "radbionet_mucositis.csv")
     rr_df = pd.read_csv(raw_dir / "radbionet_hnscc_radioresistance.csv")
-    arm_a_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v42.csv")
+    arm_a_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v43.csv")
 
     arm_a_genes = set(arm_a_df["symbol"].dropna().astype(str).str.strip())
     rr_factors = set(
@@ -208,8 +208,8 @@ def main() -> None:
         })
 
     all_df = pd.DataFrame(records)
-    vetted_path = processed_dir / "arm_b_protectors_vetted_v42.csv"
-    excluded_path = processed_dir / "arm_b_protectors_excluded_log_v42.csv"
+    vetted_path = processed_dir / "arm_b_protectors_vetted_v43.csv"
+    excluded_path = processed_dir / "arm_b_protectors_excluded_log_v43.csv"
     all_df.to_csv(vetted_path, index=False)
     all_df[all_df["flags"] != ""].to_csv(excluded_path, index=False)
     print(f"Saved {len(all_df)} evaluated Arm B entries (8 clinical pool + RadBioNet) to {vetted_path}")

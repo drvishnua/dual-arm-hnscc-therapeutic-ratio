@@ -1,4 +1,4 @@
-"""v4.2 Exact Non-Rounded Exploratory Prioritization Scoring Engine."""
+"""v4.3 Exact Non-Rounded Exploratory Prioritisation Scoring Engine with Documented 0.0 Floor."""
 
 import json
 from pathlib import Path
@@ -16,29 +16,29 @@ DEFAULT_WEIGHTS = {
 
 
 def assert_filter_registry_integrity(root: Path) -> None:
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v42.json").read_text(encoding="utf-8"))
-    vetted_03 = pd.read_csv(root / "processed" / "arm_b_protectors_vetted_v42.csv")
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v43.json").read_text(encoding="utf-8"))
+    vetted_03 = pd.read_csv(root / "processed" / "arm_b_protectors_vetted_v43.csv")
     clin_03 = vetted_03[vetted_03["in_clinical_pool"] == True].set_index("factor")
     for name, meta in reg["arm_b_protectors"].items():
         assert name in clin_03.index, f"Missing {name} in 03 output"
         auto_st = str(clin_03.loc[name, "Automated_Pathway_Filter_Status"])
         reg_st = meta["regulatory_triage_status"]
-        if reg_st == "Cleared_Mechanistic_Regulatory_Guardrail":
+        if reg_st == "NO_CONFIGURED_EXCLUSION_FLAG":
             assert auto_st == "CLEARED_AUTOMATED_FILTER", f"Integrity fail for {name}: 03={auto_st} vs reg={reg_st}"
-        elif reg_st == "Caution_Antioxidant_ROS_Mechanism":
+        elif reg_st == "ANTIOXIDANT_ROS_CAUTION":
             assert auto_st == "CAUTION_ANTIOXIDANT_ROS", f"Integrity fail for {name}: 03={auto_st} vs reg={reg_st}"
 
 
-def load_v42_inputs(root: Path | None = None) -> pd.DataFrame:
+def load_v43_inputs(root: Path | None = None) -> pd.DataFrame:
     if root is None:
         root = Path(__file__).resolve().parent.parent
     assert_filter_registry_integrity(root)
     processed_dir = root / "processed"
     outputs_dir = root / "outputs"
 
-    matrix_df = pd.read_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v42.csv")
-    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v42.csv")
-    ddi_df = pd.read_csv(processed_dir / "ddi_pairwise_v42.csv")
+    matrix_df = pd.read_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v43.csv")
+    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v43.csv")
+    ddi_df = pd.read_csv(processed_dir / "ddi_pairwise_v43.csv")
 
     t_cols = [
         "symbol", "n_paired", "paired_median_diff", "paired_wilcoxon_p", "paired_wilcoxon_q_bh",
@@ -50,16 +50,24 @@ def load_v42_inputs(root: Path | None = None) -> pd.DataFrame:
     ddi_sub = ddi_df[[
         "Sensitizer_Drug", "Protector_Drug", "DDI_Category", "DDI_Confidence",
         "DDI_Mechanism_Summary", "DDI_Evidence_Source", "Score_DDI",
-        "Hard_DDI_or_Protocol_Caution_Flag", "Protocol_Exclusion_Flag"
+        "Protocol_Exclusion_Flag", "Label_PD_Caution_Flag", "Mechanistic_PK_Caution_Flag",
     ]]
     merged = merged.drop(
-        columns=["DDI_Category", "DDI_Confidence", "DDI_Mechanism_Summary", "DDI_Evidence_Source", "Score_DDI", "Hard_DDI_or_Protocol_Caution_Flag", "Protocol_Exclusion_Flag"],
+        columns=[
+            "DDI_Category", "DDI_Confidence", "DDI_Mechanism_Summary", "DDI_Evidence_Source",
+            "Score_DDI", "Protocol_Exclusion_Flag", "Label_PD_Caution_Flag", "Mechanistic_PK_Caution_Flag",
+        ],
         errors="ignore",
     ).merge(ddi_sub, on=["Sensitizer_Drug", "Protector_Drug"], how="left")
+    merged["Any_DDI_Caution_Flag"] = (
+        merged["Protocol_Exclusion_Flag"].fillna(False).astype(bool)
+        | merged["Label_PD_Caution_Flag"].fillna(False).astype(bool)
+        | merged["Mechanistic_PK_Caution_Flag"].fillna(False).astype(bool)
+    )
     return merged
 
 
-def compute_v42_scores(
+def compute_v43_scores(
     df_inputs: pd.DataFrame,
     weights: dict[str, float] | None = None,
     prism_pos_cutoff: float = 0.20,
@@ -79,7 +87,6 @@ def compute_v42_scores(
     arm_b_evid_list, safety_list, prism_list, avail_list, ddi_list, total_list = [], [], [], [], [], []
 
     for _, r in df.iterrows():
-        # 1. Arm A Paired Expression (15.0) + Model-Matched Continuous OS (10.0 or 3.0 nominal)
         a_pts = 0.0
         a_note = []
         if pd.notna(r["paired_wilcoxon_q_bh"]) and r["paired_wilcoxon_q_bh"] < 0.05 and pd.notna(r["paired_median_diff"]) and r["paired_median_diff"] > 0.25:
@@ -103,16 +110,13 @@ def compute_v42_scores(
             a_pts = a_pts * 0.5
             a_note.append("PanTarget_Halved")
 
-        # 2. Arm B Clinical Evidence (20.0)
         if pentoxifylline_evid_pts is not None and r["Protector_Drug"] == "Pentoxifylline":
             b_evid = float(pentoxifylline_evid_pts)
         else:
             b_evid = float(r["ArmB_Evidence_Pts"])
 
-        # 3. Independent Regulatory & Mechanistic Gating (20.0)
-        saf = float(r["ArmB_Safety_Tier_v42_Pts"])
+        saf = float(r["ArmB_Safety_Tier_v43_Pts"])
 
-        # 4. Single-Agent PRISM Viability Check (10.0)
         if bool(r["ArmB_PRISM_Evaluable"]):
             lfc = float(r["ArmB_median_LFC"])
             if lfc > prism_pos_cutoff:
@@ -124,14 +128,12 @@ def compute_v42_scores(
         else:
             p_pts = float(unscreened_prism_pts)
 
-        # 5. Cross-Jurisdictional Regulatory & Formulation Status Proxy (15.0, exact .5 retained!)
         b_avail = 0.0 if (us_fda_only_avail and r["Protector_Drug"] == "Benzydamine") else float(r["ArmB_Availability_Pts"])
         avail = float(r["ArmA_Availability_Pts"]) + b_avail
 
-        # 6. Structured Pairwise DDI Screen (10.0)
         if r["Protector_Drug"] == "Benzydamine":
             ddi_p = float(benzydamine_ddi_pts)
-        elif bool(r.get("Hard_DDI_or_Protocol_Caution_Flag", False)) and hard_ddi_penalty_pts != 0.0:
+        elif bool(r.get("Any_DDI_Caution_Flag", False)) and hard_ddi_penalty_pts != 0.0:
             ddi_p = float(hard_ddi_penalty_pts)
         else:
             ddi_p = float(r["Score_DDI"])
@@ -145,16 +147,18 @@ def compute_v42_scores(
             + ddi_p * (w["ddi"] / 10.0)
         )
         w_sum = sum(w.values())
-        tot = raw_weighted * (100.0 / w_sum) if w_sum > 0 else 0.0
+        raw_tot = raw_weighted * (100.0 / w_sum) if w_sum > 0 else 0.0
+        # Documented 0.0 floor so declared [0.0, 100.0] scale is mathematically exact
+        tot = round(max(0.0, raw_tot), 1)
 
-        arm_a_list.append(round(a_pts, 2))
+        arm_a_list.append(round(a_pts, 1))
         arm_a_notes.append("; ".join(a_note))
-        arm_b_evid_list.append(round(b_evid, 2))
-        safety_list.append(round(saf, 2))
-        prism_list.append(round(p_pts, 2))
-        avail_list.append(round(avail, 2))
-        ddi_list.append(round(ddi_p, 2))
-        total_list.append(round(tot, 2))
+        arm_b_evid_list.append(round(b_evid, 1))
+        safety_list.append(round(saf, 1))
+        prism_list.append(round(p_pts, 1))
+        avail_list.append(round(avail, 1))
+        ddi_list.append(round(ddi_p, 1))
+        total_list.append(tot)
 
     df["Score_ArmA_Biology"] = arm_a_list
     df["ArmA_Score_Breakdown"] = arm_a_notes
@@ -163,11 +167,11 @@ def compute_v42_scores(
     df["Score_PRISM_SingleAgent"] = prism_list
     df["Score_Reg_Formulation_Proxy"] = avail_list
     df["Score_DDI_Compatibility"] = ddi_list
-    df["Exploratory_Prioritization_Index_v42"] = total_list
+    df["Exploratory_Prioritization_Index_v43"] = total_list
 
     df = df.sort_values(
         by=[
-            "Exploratory_Prioritization_Index_v42", "Score_Reg_Mech_Gating",
+            "Exploratory_Prioritization_Index_v43", "Score_Reg_Mech_Gating",
             "Score_ArmB_Clinical_Evidence", "Score_DDI_Compatibility", "Sensitizer_Drug"
         ],
         ascending=[False, False, False, False, True],
@@ -178,22 +182,30 @@ def compute_v42_scores(
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
+    processed_dir = root / "processed"
     outputs_dir = root / "outputs"
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
-    df_inputs = load_v42_inputs(root)
-    ext_df = compute_v42_scores(df_inputs)
-    prim_df = compute_v42_scores(df_inputs[df_inputs["Cohort_Tier"] == "Primary_Active_Market"].copy())
+    df_inputs = load_v43_inputs(root)
+    ext_df = compute_v43_scores(df_inputs)
+    prim_df = compute_v43_scores(df_inputs[df_inputs["Cohort_Tier"] == "Primary_Active_Market"].copy())
 
-    prim_path = outputs_dir / "primary_active_matrix_v42.csv"
-    ext_path = outputs_dir / "extended_matrix_with_historical_v42.csv"
-    s1_path = outputs_dir / "supplementary_table_s1_v42.csv"
+    prim_path = outputs_dir / "primary_active_matrix_v43.csv"
+    ext_path = outputs_dir / "extended_matrix_with_historical_v43.csv"
+    s1_path = outputs_dir / "supplementary_table_s1_v43.csv"
+    s2_path = outputs_dir / "supplementary_table_s2_ctgov_adjudication_v43.csv"
 
     prim_df.to_csv(prim_path, index=False)
     ext_df.to_csv(ext_path, index=False)
     ext_df.to_csv(s1_path, index=False)
 
-    print(f"Integrity assertion passed; saved {len(prim_df)} primary pairs -> {prim_path.name}, {len(ext_df)} extended pairs -> {ext_path.name}")
+    a_sum = pd.read_csv(processed_dir / "arm_a_ctgov_summary_v43.csv").rename(columns={"Sensitizer_Drug": "Candidate_Name"})
+    a_sum.insert(0, "Arm", "Arm_A_Sensitizer_Candidate")
+    b_sum = pd.read_csv(processed_dir / "arm_b_ctgov_summary_v43.csv").rename(columns={"Protector_Drug": "Candidate_Name"})
+    b_sum.insert(0, "Arm", "Arm_B_Mucositis_Mitigator")
+    pd.concat([a_sum, b_sum], ignore_index=True).to_csv(s2_path, index=False)
+
+    print(f"Integrity assertion passed; saved v4.3 matrices ({len(prim_df)} primary, {len(ext_df)} extended) and S1/S2")
 
 
 if __name__ == "__main__":
