@@ -1,20 +1,13 @@
-# scripts/02_arm_a_drugs.py
+"""Map priority Arm A HNSCC targets to repurposable inhibitors via DGIdb 5.0 with frozen API snapshot."""
 
+from datetime import datetime, timezone
+import json
+from pathlib import Path
 import pandas as pd
 import requests
 
-# Load processed/arm_a_validated_targets.csv
-df = pd.read_csv("processed/arm_a_validated_targets.csv")
-
-# Select priority genes
-priority_genes = df[(df['os_cox_hr'] > 1.0) | ((df['tumor_minus_normal'] > 0.5) & (df['mw_p'] < 0.01))]
-priority_genes = priority_genes['symbol'].tolist()
-priority_genes.extend(['AKT1', 'EGFR', 'IL6', 'CA9', 'PRKDC', 'HIF1A', 'ATM', 'ATR', 'CHEK1'])
-priority_genes = list(set(priority_genes))
-print(priority_genes)
-
-# Query DGIdb 5.0 GraphQL API
-query = '''query($names: [String!]!) {
+DGIDB_URL = "https://dgidb.org/api/graphql"
+QUERY = """query($names: [String!]!) {
   genes(names: $names) {
     nodes {
       name
@@ -36,58 +29,77 @@ query = '''query($names: [String!]!) {
       }
     }
   }
-}'''
+}"""
 
-variables = {
-  "names": priority_genes
-}
 
-response = requests.post("https://dgidb.org/api/graphql", json={'query': query, 'variables': variables}, timeout=30)
-response.raise_for_status()
-data = response.json()
-if data.get("errors"):
-    raise RuntimeError(f"DGIdb GraphQL errors: {data['errors']}")
+def main() -> None:
+    root = Path(__file__).resolve().parent.parent
+    processed_dir = root / "processed"
+    snap_dir = root / "raw" / "api_snapshots"
+    snap_dir.mkdir(parents=True, exist_ok=True)
 
-# Flatten results
-interactions = []
-for node in data['data']['genes']['nodes']:
-    for interaction in node.get('interactions') or []:
-        gene = node['name']
-        drug_name = interaction['drug']['name']
-        concept_id = interaction['drug'].get('conceptId')
-        approved = bool(interaction['drug'].get('approved'))
-        anti_neoplastic = bool(interaction['drug'].get('antiNeoplastic'))
-        interaction_score = interaction['interactionScore']
-        interaction_types = [t.get('type') for t in (interaction.get('interactionTypes') or []) if t.get('type')]
-        directions = [t.get('directionality') for t in (interaction.get('interactionTypes') or []) if t.get('directionality')]
-        if any(d.lower() == 'inhibitory' for d in directions) or any('inhibitor' in t.lower() or 'antagonist' in t.lower() or 'blocker' in t.lower() or 'antibody' in t.lower() for t in interaction_types):
-            types_str = '; '.join(sorted(set(interaction_types)))
-            directionality_str = '; '.join(sorted(set(directions)))
-            sources_str = '; '.join(sorted({s.get('sourceDbName', '') for s in interaction['sources'] or [] if s.get('sourceDbName')}))
-            interactions.append((gene, drug_name, concept_id, approved, anti_neoplastic, interaction_score, types_str, directionality_str, sources_str))
+    df = pd.read_csv(processed_dir / "arm_a_validated_targets.csv")
+    priority_df = df[(df["os_cox_hr"] > 1.0) | ((df["tumor_minus_normal"] > 0.5) & (df["mw_p"] < 0.01))]
+    priority_genes = set(priority_df["symbol"].dropna().astype(str).tolist())
+    priority_genes.update(["AKT1", "EGFR", "IL6", "CA9", "PRKDC", "HIF1A", "ATM", "ATR", "CHEK1"])
+    priority_list = sorted(priority_genes)
 
-# Deduplicate by (gene, drug_name), keep highest interaction_score
-interactions = sorted(interactions, key=lambda x: (bool(x[3]), float(x[5]) if x[5] is not None else -1.0), reverse=True)
-unique_interactions = []
-seen = set()
-for gene, drug_name, concept_id, approved, anti_neoplastic, interaction_score, types_str, directionality_str, sources_str in interactions:
-    key = (gene, drug_name)
-    if key not in seen:
-        seen.add(key)
-        unique_interactions.append((gene, drug_name, concept_id, approved, anti_neoplastic, interaction_score, types_str, directionality_str, sources_str))
+    variables = {"names": priority_list}
+    resp = requests.post(DGIDB_URL, json={"query": QUERY, "variables": variables}, timeout=30)
+    resp.raise_for_status()
+    data = resp.json()
+    if data.get("errors"):
+        raise RuntimeError(f"DGIdb GraphQL errors: {data['errors']}")
 
-# Save to processed/arm_a_sensitizer_drugs.csv
-df_output = pd.DataFrame(unique_interactions, columns=['gene', 'drug_name', 'concept_id', 'approved', 'anti_neoplastic', 'interaction_score', 'interaction_types', 'directionality', 'sources'])
-df_output.to_csv("processed/arm_a_sensitizer_drugs.csv", index=False)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    snap_path = snap_dir / f"dgidb_arm_a_genes_{ts}.json"
+    snap_path.write_text(
+        json.dumps({"queried_at_utc": ts, "url": DGIDB_URL, "query": QUERY, "variables": variables, "response": data}, indent=2),
+        encoding="utf-8",
+    )
+    print(f"Saved DGIdb 5.0 snapshot to {snap_path}")
 
-# Print total interactions found, count of approved inhibitors, and top 15 approved inhibitors
-total_interactions = len(unique_interactions)
-approved_inhibitors = [x for x in unique_interactions if x[3]]
-count_approved_inhibitors = len(approved_inhibitors)
-top_15_approved_inhibitors = approved_inhibitors[:15]
+    interactions = []
+    for node in (data.get("data") or {}).get("genes", {}).get("nodes", []):
+        gene = node["name"]
+        for inter in node.get("interactions") or []:
+            drug = inter["drug"]
+            itypes = [t.get("type") for t in (inter.get("interactionTypes") or []) if t.get("type")]
+            dirs = [t.get("directionality") for t in (inter.get("interactionTypes") or []) if t.get("directionality")]
+            is_inhib = any(d.lower() == "inhibitory" for d in dirs) or any(
+                k in t.lower() for t in itypes for k in ("inhibitor", "antagonist", "blocker", "antibody")
+            )
+            if not is_inhib:
+                continue
+            interactions.append((
+                gene,
+                drug["name"],
+                drug.get("conceptId"),
+                bool(drug.get("approved")),
+                bool(drug.get("antiNeoplastic")),
+                inter.get("interactionScore"),
+                "; ".join(sorted(set(itypes))),
+                "; ".join(sorted(set(dirs))),
+                "; ".join(sorted({s.get("sourceDbName", "") for s in (inter.get("sources") or []) if s.get("sourceDbName")})),
+            ))
 
-print(f"Total interactions found: {total_interactions}")
-print(f"Count of approved inhibitors: {count_approved_inhibitors}")
-print("Top 15 approved inhibitor candidates:")
-for inhibitor in top_15_approved_inhibitors:
-    print(f"Gene: {inhibitor[0]}, Drug: {inhibitor[1]}, Concept ID: {inhibitor[2]}, AntiNeoplastic: {inhibitor[4]}, Score: {inhibitor[5]}, Types: {inhibitor[6]}")
+    interactions.sort(key=lambda x: (bool(x[3]), float(x[5]) if x[5] is not None else -1.0), reverse=True)
+    seen = set()
+    unique_rows = []
+    for row in interactions:
+        key = (row[0], row[1])
+        if key not in seen:
+            seen.add(key)
+            unique_rows.append(row)
+
+    out_df = pd.DataFrame(
+        unique_rows,
+        columns=["gene", "drug_name", "concept_id", "approved", "anti_neoplastic", "interaction_score", "interaction_types", "directionality", "sources"],
+    )
+    out_path = processed_dir / "arm_a_sensitizer_drugs.csv"
+    out_df.to_csv(out_path, index=False)
+    print(f"Saved {len(out_df)} unique inhibitory interactions ({int(out_df['approved'].sum())} approved) to {out_path}")
+
+
+if __name__ == "__main__":
+    main()

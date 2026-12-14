@@ -94,8 +94,12 @@ def main() -> None:
         {"Drug_Name": "Curcumin", "Mechanism_Class": "Natural polyphenol / ROS scavenger", "Normal_Tissue_Endpoint": "Fibrosis; Pneumonitis / Pulmonary", "Source": "Clinical_Seed; RadBioNet", "Initial_Flag": "CAUTION_ROS_SCAVENGER"},
     ]
 
-    # 3. Merge RadBioNet protectors (keep non-gene compounds/drugs; also track gene/protein entries)
+    # 3. Consume 03_arm_b_filter.py outputs (fallback to raw/radbionet_protectors.csv if not yet run)
+    vetted_03_path = processed_dir / "arm_b_protectors_vetted.csv"
+    excl_03_path = processed_dir / "arm_b_protectors_excluded_log.csv"
     rad_prot = pd.read_csv(raw_dir / "radbionet_protectors.csv")
+    if vetted_03_path.exists() and excl_03_path.exists():
+        print(f"Consuming 03_arm_b_filter.py outputs: {vetted_03_path.name}, {excl_03_path.name}")
     rad_grouped = (
         rad_prot.dropna(subset=["Factor"])
         .groupby("Factor", as_index=False)

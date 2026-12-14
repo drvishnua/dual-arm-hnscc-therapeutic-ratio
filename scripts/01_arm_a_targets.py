@@ -1,11 +1,11 @@
-"""Validate Arm A (HNSCC Radioresistance) targets against TCGA-HNSC expression and survival."""
+"""Validate Arm A (HNSCC Radioresistance) targets with BH-FDR, continuous Cox, and PH diagnostics."""
 
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from lifelines import CoxPHFitter
-from lifelines.statistics import logrank_test
-from scipy.stats import mannwhitneyu
+from lifelines.statistics import logrank_test, proportional_hazard_test
+from scipy.stats import false_discovery_control, mannwhitneyu
 
 ALIAS_MAP = {
     "TP53/p53": "TP53",
@@ -30,9 +30,18 @@ ALIAS_MAP = {
 EXCLUDED_FACTORS = {"Cetuximab", "Gold nanoparticles"}
 
 
-def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str, time_col: str) -> tuple[int, float, float, float]:
-    """Compute median-split log-rank p-value and univariate Cox HR (High vs Low)."""
-    sub = merged_df[[symbol, event_col, time_col]].dropna().copy()
+def bh_adjust(pvals: list[float]) -> list[float]:
+    arr = np.asarray(pvals, dtype=float)
+    valid = np.isfinite(arr)
+    out = np.full_like(arr, np.nan)
+    if valid.any():
+        out[valid] = false_discovery_control(arr[valid], method="bh")
+    return out.tolist()
+
+
+def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str, time_col: str) -> dict:
+    """Compute median-split log-rank/Cox, continuous Cox, and proportional-hazards test."""
+    sub = merged_df[[symbol, event_col, time_col]].copy()
     sub[symbol] = pd.to_numeric(sub[symbol], errors="coerce")
     sub[event_col] = pd.to_numeric(sub[event_col], errors="coerce")
     sub[time_col] = pd.to_numeric(sub[time_col], errors="coerce")
@@ -40,8 +49,12 @@ def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str,
     sub = sub[sub[time_col] > 0]
 
     n_samples = len(sub)
+    empty = {
+        "n": n_samples, "lr_p": np.nan, "hr": np.nan, "cox_p": np.nan,
+        "cont_hr": np.nan, "cont_p": np.nan, "ph_p": np.nan,
+    }
     if n_samples < 4:
-        return n_samples, np.nan, np.nan, np.nan
+        return empty
 
     median_val = sub[symbol].median()
     sub["high"] = (sub[symbol] >= median_val).astype(int)
@@ -49,29 +62,38 @@ def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str,
     low = sub[sub["high"] == 0]
 
     if high.empty or low.empty or sub["high"].nunique() < 2:
-        return n_samples, np.nan, np.nan, np.nan
+        return empty
 
-    lr = logrank_test(
-        high[time_col],
-        low[time_col],
-        event_observed_A=high[event_col],
-        event_observed_B=low[event_col],
-    )
-    lr_p = float(lr.p_value)
+    lr_p = float(logrank_test(high[time_col], low[time_col], event_observed_A=high[event_col], event_observed_B=low[event_col]).p_value)
 
-    cox_hr = np.nan
-    cox_p = np.nan
+    cox_hr = cox_p = ph_p = np.nan
     for penalizer in (0.0, 0.01):
         try:
             cph = CoxPHFitter(penalizer=penalizer)
             cph.fit(sub[[time_col, event_col, "high"]], duration_col=time_col, event_col=event_col)
             cox_hr = float(np.exp(cph.params_["high"]))
             cox_p = float(cph.summary.loc["high", "p"])
+            ph_res = proportional_hazard_test(cph, sub[[time_col, event_col, "high"]], time_transform="rank")
+            ph_p = float(ph_res.p_value[0])
             break
         except Exception:
             continue
 
-    return n_samples, lr_p, cox_hr, cox_p
+    cont_hr = cont_p = np.nan
+    for penalizer in (0.0, 0.01):
+        try:
+            cph_c = CoxPHFitter(penalizer=penalizer)
+            cph_c.fit(sub[[time_col, event_col, symbol]], duration_col=time_col, event_col=event_col)
+            cont_hr = float(np.exp(cph_c.params_[symbol]))
+            cont_p = float(cph_c.summary.loc[symbol, "p"])
+            break
+        except Exception:
+            continue
+
+    return {
+        "n": n_samples, "lr_p": lr_p, "hr": cox_hr, "cox_p": cox_p,
+        "cont_hr": cont_hr, "cont_p": cont_p, "ph_p": ph_p,
+    }
 
 
 def main() -> None:
@@ -83,30 +105,19 @@ def main() -> None:
     rad_df = pd.read_csv(raw_dir / "radbionet_hnscc_radioresistance.csv", sep=",")
     rr_df = rad_df[rad_df["Direction"].astype(str).str.contains("Radioresistance", case=False, na=False)]
     raw_factors = sorted(rr_df["Factor"].dropna().astype(str).str.strip().unique())
-
-    excluded = [f for f in raw_factors if f in EXCLUDED_FACTORS]
     gene_factors = [f for f in raw_factors if f not in EXCLUDED_FACTORS]
-    print(f"Excluded non-gene factors ({len(excluded)}): {excluded}")
-
     candidate_pairs = [(f, ALIAS_MAP.get(f, f)) for f in gene_factors]
-    candidate_symbols = {sym for _, sym in candidate_pairs}
 
-    print("Loading raw/HiSeqV2.gz...")
     expr_full = pd.read_csv(raw_dir / "HiSeqV2.gz", sep="\t")
     expr_full["sample"] = expr_full["sample"].astype(str).str.strip()
     available_genes = set(expr_full["sample"])
-
     matched_pairs = [(f, sym) for f, sym in candidate_pairs if sym in available_genes]
-    unmapped = [(f, sym) for f, sym in candidate_pairs if sym not in available_genes]
-    print(f"Matched {len(matched_pairs)} factors to HiSeqV2.gz.")
-    print(f"Unmapped factors ({len(unmapped)}): {unmapped}")
 
     matched_symbols = {sym for _, sym in matched_pairs}
     expr_sub = expr_full[expr_full["sample"].isin(matched_symbols)].drop_duplicates(subset=["sample"]).set_index("sample")
 
     tumor_cols = [c for c in expr_sub.columns if c.endswith("-01")]
     normal_cols = [c for c in expr_sub.columns if c.endswith("-11")]
-    print(f"TCGA-HNSC samples: {len(tumor_cols)} primary tumor (-01), {len(normal_cols)} normal (-11)")
 
     surv_df = pd.read_csv(raw_dir / "HNSC_survival.txt", sep="\t")
     surv_df["sample"] = surv_df["sample"].astype(str).str.strip()
@@ -114,25 +125,19 @@ def main() -> None:
 
     tumor_expr_t = expr_sub[tumor_cols].T
     tumor_expr_t.index.name = "sample"
-    tumor_expr_t = tumor_expr_t.reset_index()
-    merged_df = tumor_expr_t.merge(surv_df, on="sample", how="inner")
-    print(f"Merged primary tumor samples with survival: {len(merged_df)}")
+    merged_df = tumor_expr_t.reset_index().merge(surv_df, on="sample", how="inner")
 
     rows = []
     for factor, symbol in matched_pairs:
         t_vals = pd.to_numeric(expr_sub.loc[symbol, tumor_cols], errors="coerce").dropna()
         n_vals = pd.to_numeric(expr_sub.loc[symbol, normal_cols], errors="coerce").dropna()
+        mean_tumor = float(t_vals.mean())
+        mean_normal = float(n_vals.mean())
+        mw_p = float(mannwhitneyu(t_vals, n_vals, alternative="two-sided").pvalue)
 
-        mean_tumor = float(t_vals.mean()) if not t_vals.empty else np.nan
-        mean_normal = float(n_vals.mean()) if not n_vals.empty else np.nan
-        tumor_minus_normal = mean_tumor - mean_normal
-        mw_p = float(mannwhitneyu(t_vals, n_vals, alternative="two-sided").pvalue) if (not t_vals.empty and not n_vals.empty) else np.nan
-
-        os_n, os_lr_p, os_hr, os_cox_p = compute_survival_stats(merged_df, symbol, "OS", "OS.time")
-        pfi_n, pfi_lr_p, pfi_hr, pfi_cox_p = compute_survival_stats(merged_df, symbol, "PFI", "PFI.time")
-
-        surv_ps = [p for p in (os_lr_p, pfi_lr_p) if pd.notna(p)]
-        min_surv_p = min(surv_ps) if surv_ps else np.nan
+        os_res = compute_survival_stats(merged_df, symbol, "OS", "OS.time")
+        pfi_res = compute_survival_stats(merged_df, symbol, "PFI", "PFI.time")
+        surv_ps = [p for p in (os_res["lr_p"], pfi_res["lr_p"]) if pd.notna(p)]
 
         rows.append({
             "factor": factor,
@@ -141,25 +146,33 @@ def main() -> None:
             "n_normal": len(n_vals),
             "mean_tumor": mean_tumor,
             "mean_normal": mean_normal,
-            "tumor_minus_normal": tumor_minus_normal,
+            "tumor_minus_normal": mean_tumor - mean_normal,
             "mw_p": mw_p,
-            "os_n": os_n,
-            "os_logrank_p": os_lr_p,
-            "os_cox_hr": os_hr,
-            "os_cox_p": os_cox_p,
-            "pfi_n": pfi_n,
-            "pfi_logrank_p": pfi_lr_p,
-            "pfi_cox_hr": pfi_hr,
-            "pfi_cox_p": pfi_cox_p,
-            "min_surv_p": min_surv_p,
+            "os_n": os_res["n"],
+            "os_logrank_p": os_res["lr_p"],
+            "os_cox_hr": os_res["hr"],
+            "os_cox_p": os_res["cox_p"],
+            "os_cont_hr": os_res["cont_hr"],
+            "os_cont_p": os_res["cont_p"],
+            "os_ph_p": os_res["ph_p"],
+            "pfi_n": pfi_res["n"],
+            "pfi_logrank_p": pfi_res["lr_p"],
+            "pfi_cox_hr": pfi_res["hr"],
+            "pfi_cox_p": pfi_res["cox_p"],
+            "pfi_cont_hr": pfi_res["cont_hr"],
+            "pfi_cont_p": pfi_res["cont_p"],
+            "pfi_ph_p": pfi_res["ph_p"],
+            "min_surv_p": min(surv_ps) if surv_ps else np.nan,
         })
 
     out_df = pd.DataFrame(rows)
+    out_df["mw_q_bh"] = bh_adjust(out_df["mw_p"].tolist())
+    out_df["os_cox_q_bh"] = bh_adjust(out_df["os_cox_p"].tolist())
+    out_df["pfi_cox_q_bh"] = bh_adjust(out_df["pfi_cox_p"].tolist())
     out_df = out_df.sort_values(by=["min_surv_p", "tumor_minus_normal"], ascending=[True, False], na_position="last")
     out_path = processed_dir / "arm_a_validated_targets.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"\nSaved {len(out_df)} validated targets to {out_path}")
-    print(out_df.to_string(index=False))
+    print(f"Saved {len(out_df)} targets with BH-FDR, continuous Cox, and PH diagnostics to {out_path}")
 
 
 if __name__ == "__main__":

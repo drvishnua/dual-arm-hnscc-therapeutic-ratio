@@ -149,6 +149,9 @@ def main() -> None:
 
     text = qmd_path.read_text(encoding="utf-8")
     tags = list(dict.fromkeys(re.findall(r"\[CITE: ([^\]]+)\]", text)))
+    if not tags:
+        print("No [CITE: ...] tags found; preserving existing outputs/references.bib")
+        return
     print(f"Found {len(tags)} unique [CITE: ...] tags in {qmd_path.name}.")
 
     used_keys: set[str] = set()

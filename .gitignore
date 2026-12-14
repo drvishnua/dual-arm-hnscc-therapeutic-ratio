@@ -1,3 +1,13 @@
+# Private manuscript files (keep off public GitHub to prevent iThenticate/Turnitin false positives)
+outputs/manuscript_*.docx
+outputs/manuscript_*.qmd
+outputs/title_page_*.docx
+outputs/title_page_*.qmd
+outputs/cover_letter*.md
+outputs/highlights*.md
+outputs/references.bib
+outputs/vancouver.csl
+
 # Large raw data files (download separately — see README.md)
 raw/*.gz
 raw/primary-screen-*.csv

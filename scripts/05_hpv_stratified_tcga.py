@@ -1,15 +1,24 @@
-"""Upgrade 1: HPV-Stratified Arm A Survival in TCGA-HNSC."""
+"""Upgrade 1: HPV-Stratified Arm A Survival with BH-FDR & HPV-Missingness Sensitivity."""
 
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from lifelines import CoxPHFitter
 from lifelines.statistics import logrank_test
+from scipy.stats import false_discovery_control
+
+
+def bh_adjust(pvals: list[float]) -> list[float]:
+    arr = np.asarray(pvals, dtype=float)
+    valid = np.isfinite(arr)
+    out = np.full_like(arr, np.nan)
+    if valid.any():
+        out[valid] = false_discovery_control(arr[valid], method="bh")
+    return out.tolist()
 
 
 def compute_survival_stats(df: pd.DataFrame, symbol: str, event_col: str, time_col: str) -> tuple[int, float, float, float]:
-    """Compute within-cohort median-split log-rank p-value and univariate Cox HR (High vs Low)."""
-    sub = df[[symbol, event_col, time_col]].dropna().copy()
+    sub = df[[symbol, event_col, time_col]].copy()
     sub[symbol] = pd.to_numeric(sub[symbol], errors="coerce")
     sub[event_col] = pd.to_numeric(sub[event_col], errors="coerce")
     sub[time_col] = pd.to_numeric(sub[time_col], errors="coerce")
@@ -24,20 +33,11 @@ def compute_survival_stats(df: pd.DataFrame, symbol: str, event_col: str, time_c
     sub["high"] = (sub[symbol] >= med).astype(int)
     high = sub[sub["high"] == 1]
     low = sub[sub["high"] == 0]
-
     if high.empty or low.empty or sub["high"].nunique() < 2:
         return n_samples, np.nan, np.nan, np.nan
 
-    lr = logrank_test(
-        high[time_col],
-        low[time_col],
-        event_observed_A=high[event_col],
-        event_observed_B=low[event_col],
-    )
-    lr_p = float(lr.p_value)
-
-    cox_hr = np.nan
-    cox_p = np.nan
+    lr_p = float(logrank_test(high[time_col], low[time_col], event_observed_A=high[event_col], event_observed_B=low[event_col]).p_value)
+    cox_hr = cox_p = np.nan
     for penalizer in (0.0, 0.01):
         try:
             cph = CoxPHFitter(penalizer=penalizer)
@@ -47,7 +47,6 @@ def compute_survival_stats(df: pd.DataFrame, symbol: str, event_col: str, time_c
             break
         except Exception:
             continue
-
     return n_samples, lr_p, cox_hr, cox_p
 
 
@@ -84,17 +83,40 @@ def main() -> None:
     surv_df["sample"] = surv_df["sample"].astype(str).str.strip()
     surv_df = surv_df.drop_duplicates(subset=["sample"])
 
-    clin_df = pd.read_csv(raw_dir / "HNSC_clinicalMatrix.tsv", sep="\t")
-    clin_df = clin_df.rename(columns={"sampleID": "sample"})
+    clin_df = pd.read_csv(raw_dir / "HNSC_clinicalMatrix.tsv", sep="\t").rename(columns={"sampleID": "sample"})
     clin_df["sample"] = clin_df["sample"].astype(str).str.strip()
     clin_df = clin_df[clin_df["sample"].str.endswith("-01")].drop_duplicates(subset=["sample"])
     clin_df["hpv_status"] = clin_df.apply(classify_hpv, axis=1)
-    clin_df = clin_df[clin_df["hpv_status"].notna()][["sample", "hpv_status"]]
 
-    merged = expr_t.merge(surv_df, on="sample", how="inner").merge(clin_df, on="sample", how="inner")
-    cohort_counts = merged["hpv_status"].value_counts().to_dict()
-    print(f"Merged primary tumor (-01) HPV cohorts: {cohort_counts}")
+    bulk = expr_t.merge(surv_df, on="sample", how="inner").merge(clin_df[["sample", "hpv_status"]], on="sample", how="left")
+    bulk["hpv_annotated"] = bulk["hpv_status"].notna().astype(int)
 
+    # HPV missing-status sensitivity analysis (annotated n=121 vs unannotated n=398)
+    miss_rows = []
+    for ep_event, ep_time in [("OS", "OS.time"), ("PFI", "PFI.time")]:
+        sub = bulk[["hpv_annotated", ep_event, ep_time]].dropna()
+        sub = sub[sub[ep_time] > 0]
+        ann = sub[sub["hpv_annotated"] == 1]
+        unann = sub[sub["hpv_annotated"] == 0]
+        lr_p = float(logrank_test(ann[ep_time], unann[ep_time], event_observed_A=ann[ep_event], event_observed_B=unann[ep_event]).p_value)
+        cph = CoxPHFitter()
+        cph.fit(sub[[ep_time, ep_event, "hpv_annotated"]], duration_col=ep_time, event_col=ep_event)
+        miss_rows.append({
+            "endpoint": ep_event,
+            "n_annotated": len(ann),
+            "events_annotated": int(ann[ep_event].sum()),
+            "n_unannotated": len(unann),
+            "events_unannotated": int(unann[ep_event].sum()),
+            "logrank_p": lr_p,
+            "cox_hr_annotated_vs_unannotated": float(np.exp(cph.params_["hpv_annotated"])),
+            "cox_p": float(cph.summary.loc["hpv_annotated", "p"]),
+        })
+    miss_df = pd.DataFrame(miss_rows)
+    miss_path = processed_dir / "hpv_missingness_sensitivity.csv"
+    miss_df.to_csv(miss_path, index=False)
+    print(f"Saved HPV missingness sensitivity to {miss_path}")
+
+    merged = bulk[bulk["hpv_status"].notna()]
     neg_df = merged[merged["hpv_status"] == "HPV_Negative"]
     pos_df = merged[merged["hpv_status"] == "HPV_Positive"]
 
@@ -104,9 +126,7 @@ def main() -> None:
         neg_pfi_n, neg_pfi_lr, neg_pfi_hr, neg_pfi_cox_p = compute_survival_stats(neg_df, sym, "PFI", "PFI.time")
         pos_os_n, pos_os_lr, pos_os_hr, pos_os_cox_p = compute_survival_stats(pos_df, sym, "OS", "OS.time")
         pos_pfi_n, pos_pfi_lr, pos_pfi_hr, pos_pfi_cox_p = compute_survival_stats(pos_df, sym, "PFI", "PFI.time")
-
         neg_ps = [p for p in (neg_os_lr, neg_pfi_lr) if pd.notna(p)]
-        neg_min_p = min(neg_ps) if neg_ps else np.nan
 
         rows.append({
             "factor": factor_map.get(sym, sym),
@@ -119,7 +139,7 @@ def main() -> None:
             "hpv_neg_pfi_lr_p": neg_pfi_lr,
             "hpv_neg_pfi_hr": neg_pfi_hr,
             "hpv_neg_pfi_cox_p": neg_pfi_cox_p,
-            "hpv_neg_min_p": neg_min_p,
+            "hpv_neg_min_p": min(neg_ps) if neg_ps else np.nan,
             "hpv_pos_os_n": pos_os_n,
             "hpv_pos_os_lr_p": pos_os_lr,
             "hpv_pos_os_hr": pos_os_hr,
@@ -130,18 +150,15 @@ def main() -> None:
             "hpv_pos_pfi_cox_p": pos_pfi_cox_p,
         })
 
-    out_df = pd.DataFrame(rows).sort_values(by="hpv_neg_min_p", ascending=True, na_position="last")
+    out_df = pd.DataFrame(rows)
+    out_df["hpv_neg_os_q_bh"] = bh_adjust(out_df["hpv_neg_os_cox_p"].tolist())
+    out_df["hpv_neg_pfi_q_bh"] = bh_adjust(out_df["hpv_neg_pfi_cox_p"].tolist())
+    out_df["hpv_pos_os_q_bh"] = bh_adjust(out_df["hpv_pos_os_cox_p"].tolist())
+    out_df["hpv_pos_pfi_q_bh"] = bh_adjust(out_df["hpv_pos_pfi_cox_p"].tolist())
+    out_df = out_df.sort_values(by="hpv_neg_min_p", ascending=True, na_position="last")
     out_path = processed_dir / "arm_a_hpv_stratified.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"\nSaved {len(out_df)} genes to {out_path}")
-    print("\nTop 10 Radioresistance Genes in HPV-Negative HNSCC:")
-    cols = [
-        "factor", "symbol",
-        "hpv_neg_os_n", "hpv_neg_os_lr_p", "hpv_neg_os_hr",
-        "hpv_neg_pfi_n", "hpv_neg_pfi_lr_p", "hpv_neg_pfi_hr",
-        "hpv_neg_min_p",
-    ]
-    print(out_df.head(10)[cols].to_string(index=False))
+    print(f"Saved {len(out_df)} HPV-stratified targets with BH-FDR to {out_path}")
 
 
 if __name__ == "__main__":
