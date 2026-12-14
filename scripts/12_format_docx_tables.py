@@ -50,8 +50,14 @@ def insert_section_break_before_or_after(element, landscape: bool) -> None:
     element.addnext(p)
 
 
+def _unwrap_data_table(tbl):
+    if len(tbl.rows) == 1 and len(tbl.columns) == 1 and tbl.rows[0].cells[0].tables:
+        return tbl.rows[0].cells[0].tables[0]
+    return tbl
+
+
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v43.docx")
+    doc_path = Path("outputs/manuscript_blinded_v44.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata
@@ -70,24 +76,24 @@ def main() -> None:
         sec.left_margin = Inches(0.85)
         sec.right_margin = Inches(0.85)
 
-    # Format Table 1 (Portrait, 10 cols, ~6.75 in)
+    # Format Table 1 (Portrait, 7 cols, ~6.80 in)
     if len(doc.tables) >= 1:
-        set_table_formatting(doc.tables[0], [0.50, 0.62, 0.68, 0.68, 0.90, 0.72, 0.56, 0.88, 0.56, 0.65], font_pt=7.5)
+        t1_data = _unwrap_data_table(doc.tables[0])
+        set_table_formatting(t1_data, [1.05, 0.85, 0.70, 1.05, 1.05, 1.05, 1.05], font_pt=8.0)
 
     # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 3:
         t2_el = doc.tables[1]._tbl
         t3_el = doc.tables[2]._tbl
-        # Find paragraph right before Table 2 (its caption) to start landscape after the preceding paragraph
         prev_el = t2_el.getprevious()
-        if prev_el is not None and prev_el.getprevious() is not None:
-            # End portrait section right before Table 2's caption
-            insert_section_break_before_or_after(prev_el.getprevious(), landscape=False)
-        # End landscape section right after Table 3
+        if prev_el is not None:
+            insert_section_break_before_or_after(prev_el, landscape=False)
         insert_section_break_before_or_after(t3_el, landscape=True)
 
-        set_table_formatting(doc.tables[1], [1.15, 2.25, 1.35, 1.45, 1.45, 2.15], font_pt=8.5)
-        set_table_formatting(doc.tables[2], [0.48, 1.65, 1.25, 0.80, 1.05, 0.85, 0.85, 1.25, 1.12], font_pt=8.5)
+        t2_data = _unwrap_data_table(doc.tables[1])
+        t3_data = _unwrap_data_table(doc.tables[2])
+        set_table_formatting(t2_data, [0.95, 1.25, 0.65, 0.65, 0.85, 0.65, 0.75, 1.45, 2.70], font_pt=8.0)
+        set_table_formatting(t3_data, [0.42, 1.15, 0.90, 0.55, 0.95, 0.55, 0.65, 0.55, 0.65, 0.50, 0.70, 2.33], font_pt=7.8)
 
     doc.save(doc_path)
     print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")

@@ -1,0 +1,27 @@
+Analysis_Group,Scenario,Spearman_Rho,Rho_Range_Or_Note,Top5_Overlap,Top1_Pair,N_Shared_Pairs
+Monte_Carlo_25pct_1000draws,Median (Min-Max),0.9969,0.9731-1.0000,0.9898,CAPIVASERTIB + Benzydamine,40
+LODO_Domain_Drop,Drop_arm_a,0.9305,Dropped arm_a,1.0,AFATINIB + Benzydamine,40
+LODO_Domain_Drop,Drop_arm_b_evid,0.8822,Dropped arm_b_evid,0.8,CAPIVASERTIB + Benzydamine,40
+LODO_Domain_Drop,Drop_prism,0.9033,Dropped prism,1.0,CAPIVASERTIB + Benzydamine,40
+LODO_Domain_Drop,Drop_avail,0.9896,Dropped avail,1.0,CAPIVASERTIB + Benzydamine,40
+LODO_Domain_Drop,Drop_ddi,0.9947,Dropped ddi,0.8,CAPIVASERTIB + Benzydamine,40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.00,1.0,Binary non-pro-survival model,1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.10,1.0,Binary non-pro-survival model,1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.20,1.0,Binary non-pro-survival model,1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.30,1.0,Binary non-pro-survival model,1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.30, pos=+0.10",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.30, pos=+0.20",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.30, pos=+0.30",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.50, pos=+0.10",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.50, pos=+0.20",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.50, pos=+0.30",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.70, pos=+0.10",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.70, pos=+0.20",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+PRISM_Tiered_Viability_Grid,"neg=-0.70, pos=+0.30",0.9849,"10 pts if < neg_cut, else 6 pts",1.0,CAPIVASERTIB + Benzydamine,40
+Historical_Inclusion_Sensitivity,S_Include_Historical_Ethoxzolamide_48pairs,1.0,48-pair vs 40-pair shared-pair Spearman rho & true top-5 overlap,0.8,CAPIVASERTIB + Benzydamine,40
+Evidence_Assumption_Sensitivity,E1_DeOverlap_Benzydamine_NoTopicalDDI,0.9947,Set Benzydamine DDI bonus 7.0 -> 0.0,0.8,CAPIVASERTIB + Benzydamine,40
+Evidence_Assumption_Sensitivity,E2_HardPenalty_DDI_ProtocolExcl_Minus10,0.9332,Assign -10.0 penalty to Any_DDI_Caution_Flag pairs,1.0,CAPIVASERTIB + Benzydamine,40
+Evidence_Assumption_Sensitivity,E3_Pentoxifylline_CoIntervention_Zero,0.9897,Set Pentoxifylline clinical evidence -> 0.0 (Vit E co-intervention),1.0,CAPIVASERTIB + Benzydamine,40
+Evidence_Assumption_Sensitivity,E4_Indirect_NSCLC_Evidence_Exclude_Nitroglycerin,1.0,Exclude Nitroglycerin (32 pairs vs 40 baseline),0.8,CAPIVASERTIB + Benzydamine,32
+Evidence_Assumption_Sensitivity,E5_Penalize_PanTarget_ArmA,0.9293,Halve Arm A biology points for non-selective pan-inhibitors,1.0,CETUXIMAB + Benzydamine,40
+Evidence_Assumption_Sensitivity,E6_Strict_US_FDA_Only_All_Drugs,0.9475,Uniform US FDA-only availability across all 14 drugs (Benzydamine/Melatonin/Curcumin/Ethoxzolamide=0),0.8,CAPIVASERTIB + Benzydamine,40

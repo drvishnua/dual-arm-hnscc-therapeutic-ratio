@@ -180,7 +180,7 @@ def main() -> None:
         .rename_axis("ASCO_CAP_HPV_Category")
         .reset_index(name="Primary_Tumor_Count")
     )
-    asco_counts.to_csv(processed_dir / "hpv_subsite_ascocap_v43.csv", index=False)
+    asco_counts.to_csv(processed_dir / "hpv_subsite_ascocap_v44.csv", index=False)
     print("ASCO/CAP Subsite-Aware 7-Category Counts (n=520):")
     print(asco_counts.to_string(index=False))
 
@@ -240,8 +240,8 @@ def main() -> None:
         strat_rows.append(cdf_out)
 
     strat_df = pd.concat(strat_rows, ignore_index=True)
-    strat_df.to_csv(processed_dir / "arm_a_hpv_stratified_v43.csv", index=False)
-    print(f"Saved {len(strat_df)} stratified rows to {processed_dir / 'arm_a_hpv_stratified_v43.csv'}")
+    strat_df.to_csv(processed_dir / "arm_a_hpv_stratified_v44.csv", index=False)
+    print(f"Saved {len(strat_df)} stratified rows to {processed_dir / 'arm_a_hpv_stratified_v44.csv'}")
 
     # 3. Multivariable Cox OS model for HPV missingness
     mv = bulk.copy()
@@ -311,7 +311,7 @@ def main() -> None:
         })
 
     mv_df = pd.DataFrame(mv_rows)
-    mv_df.to_csv(processed_dir / "hpv_missingness_multivariable_v43.csv", index=False)
+    mv_df.to_csv(processed_dir / "hpv_missingness_multivariable_v44.csv", index=False)
     print("Multivariable HPV missingness Cox OS:")
     print(mv_df.to_string(index=False))
 

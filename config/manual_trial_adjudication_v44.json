@@ -1,0 +1,154 @@
+{
+  "version": "4.4",
+  "description": "Cloud Supervisor manual clinical-trial adjudication overrides and verified edge-case exclusions backed by synonym-expanded ClinicalTrials.gov v2 snapshot.",
+  "arm_b_manual_reviews": {
+    "NCT02397486": {
+      "agent": "Pentoxifylline",
+      "manually_reviewed": true,
+      "override_applied": true,
+      "verdict": "VERIFIED_ELIGIBLE_COINTERVENTION",
+      "rationale": "CT.gov briefTitle omits 'mucositis' ('The Impact of Pentoxifylline and Vitamin E on Radiotherapy-induced Toxicity in Head & Neck Cancer Patients'), but the published RCT (Sayed et al., Med Oncol 2019, PMID 31748905) evaluates pentoxifylline + vitamin E for HNSCC RT-induced oral mucositis and dysphagia.",
+      "source": "Sayed2019 (PMID 31748905)"
+    },
+    "NCT03689712": {
+      "agent": "Avasopasem",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "VERIFIED_UNIFORM_CRT_BACKBONE_SUPPORTIVE_CARE",
+      "rationale": "Phase III ROMAN trial of GC4419 (avasopasem manganese) 90 mg vs placebo in HNSCC patients undergoing uniform concurrent IMRT/chemoradiation.",
+      "source": "CT.gov v2 snapshot (2026-12-14); Anderson et al. JCO 2022"
+    },
+    "NCT06532279": {
+      "agent": "BMX-001",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "VERIFIED_EXPLICIT_IN_ARM_SUPPORTIVE_CARE",
+      "rationale": "NRG Phase II HNSCC CRT trial with explicit IMRT/IGRT + cisplatin + BMX-001 in Arm 2; primary mucosal HNSCC conditions present alongside cutaneous Stage 0 listing.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT02630004": {
+      "agent": "Melatonin",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "VERIFIED_UNIFORM_CRT_BACKBONE_SUPPORTIVE_CARE",
+      "rationale": "Melatonin oral gel 3% vs placebo for oral mucositis in HNSCC patients undergoing uniform chemoradiation.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    }
+  },
+  "pair_manual_reviews": {
+    "NCT02630004": {
+      "agent": "CETUXIMAB+Melatonin",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "Background_CRT_CoExposure_Not_Dedicated_Combination_Trial",
+      "rationale": "Randomised trial of melatonin oral gel versus placebo during HNSCC chemoradiotherapy where participants received background concurrent cisplatin or cetuximab; not a formally designed cetuximab-melatonin combination trial.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    }
+  },
+  "arm_a_manual_reviews": {
+    "NCT07217028": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_DIAGNOSTIC_PET_IMAGING_TRACER",
+      "rationale": "Diagnostic PET/radiolabelled imaging study (not therapeutic EBRT).",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01979211": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_CUTANEOUS_SCC",
+      "rationale": "Cutaneous squamous cell carcinoma rather than mucosal HNSCC.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT07882888": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_SEQUENTIAL_NON_CONCURRENT",
+      "rationale": "Sequential induction/neoadjuvant regimen without concurrent afatinib + RT.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT06306846": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_SEQUENTIAL_NON_CONCURRENT",
+      "rationale": "Sequential/non-concurrent regimen without concurrent afatinib + RT.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT06647563": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_SEQUENTIAL_NON_CONCURRENT",
+      "rationale": "Sequential/non-concurrent regimen without concurrent afatinib + RT.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT00301028": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_SEQUENTIAL_NON_CONCURRENT",
+      "rationale": "Sequential regimen without concurrent drug + therapeutic RT.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01732640": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_SEQUENTIAL_NON_CONCURRENT",
+      "rationale": "Sequential/non-concurrent regimen without concurrent afatinib + RT.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT04839471": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "rationale": "Oesophageal squamous cell carcinoma trial.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01034189": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "rationale": "Oesophageal cancer trial.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT04229459": {
+      "agent": "CETUXIMAB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ESOPHAGEAL_OR_NON_HNSCC",
+      "rationale": "Oesophageal cancer trial.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01427478": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "rationale": "Maintenance/adjuvant afatinib after chemoradiotherapy.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01345669": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "rationale": "LUX-Head & Neck 2 adjuvant/maintenance afatinib post-CRT.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    },
+    "NCT01824823": {
+      "agent": "AFATINIB",
+      "manually_reviewed": true,
+      "override_applied": false,
+      "verdict": "EXCLUDED_ADJUVANT_MAINTENANCE_NOT_CONCURRENT_RT",
+      "rationale": "Adjuvant afatinib after chemoradiation and surgery.",
+      "source": "CT.gov v2 snapshot (2026-12-14)"
+    }
+  }
+}

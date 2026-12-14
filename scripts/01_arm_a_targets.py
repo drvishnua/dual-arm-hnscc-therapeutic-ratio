@@ -222,9 +222,9 @@ def main() -> None:
     out_df["pfi_cont_q_bh"] = bh_adjust(out_df["pfi_cont_p"].tolist())
 
     out_df = out_df.sort_values(by=["os_cont_p", "paired_median_diff"], ascending=[True, False], na_position="last")
-    v43_path = processed_dir / "arm_a_validated_targets_v43.csv"
-    out_df.to_csv(v43_path, index=False)
-    print(f"Saved {len(out_df)} targets to {v43_path}")
+    v44_path = processed_dir / "arm_a_validated_targets_v44.csv"
+    out_df.to_csv(v44_path, index=False)
+    print(f"Saved {len(out_df)} targets to {v44_path}")
 
 
 if __name__ == "__main__":
