@@ -1,0 +1,30 @@
+Analysis_Group,Scenario,Spearman_Rho,Rho_Range_Or_Note,Top5_Overlap,Top1_Pair,N_Shared_Pairs
+Monte_Carlo_25pct_1000draws,Median (Min-Max),0.9873,0.9469-1.0000,0.9894,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+LODO_Domain_Drop,Drop_arm_a,0.9503,Dropped arm_a,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+LODO_Domain_Drop,Drop_arm_b_evid,0.8837,Dropped arm_b_evid,0.8,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+LODO_Domain_Drop,Drop_prism,0.9004,Dropped prism,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+LODO_Domain_Drop,Drop_avail,0.9581,Dropped avail,1.0,AFATINIB/CAPIVASERTIB/CETUXIMAB/NITROGLYCERIN + Benzydamine (4-way tie),40
+LODO_Domain_Drop,Drop_ddi,0.9874,Dropped ddi,0.8,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.00,1.0,Binary non-pro-survival model,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.10,1.0,Binary non-pro-survival model,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.20,1.0,Binary non-pro-survival model,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Binary_Cutoff_Sweep,pos_cutoff=+0.30,1.0,Binary non-pro-survival model,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.30, pos=+0.10",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.30, pos=+0.20",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.30, pos=+0.30",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.50, pos=+0.10",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.50, pos=+0.20",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.50, pos=+0.30",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.70, pos=+0.10",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.70, pos=+0.20",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+PRISM_Tiered_Viability_Grid,"neg=-0.70, pos=+0.30",0.9752,"10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Historical_Inclusion_Sensitivity,S_Include_Historical_Ethoxzolamide_48pairs,1.0,48-pair vs 40-pair shared-pair Spearman rho & true top-5 overlap,0.8,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Evidence_Validity_Sensitivity,E0_Allow_Nominal_OS_3pt,0.9855,Award +3.0 pts for nominal unadjusted OS p<0.05 (vs 0.0 default),1.0,CAPIVASERTIB + Benzydamine,40
+Evidence_Validity_Sensitivity,E1_Zero_Benzydamine_Topical_DDI,0.9874,Set Benzydamine topical DDI bonus 7.0 -> 0.0,0.8,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Evidence_Validity_Sensitivity,E2_Downgrade_Benzydamine_HistologyUnspecified,0.9896,Downgrade Benzydamine clinical evidence 20.0 -> 14.0 if histology-unspecified trials discounted,0.8,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Evidence_Validity_Sensitivity,E3_Strict_Published_Outcomes_Only,0.9916,"Set BMX-001 (2.0->0.0, unpublished) & Pentoxifylline (4.0->0.0, Vit E co-intervention)",1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Evidence_Validity_Sensitivity,E4_Indirect_NSCLC_Evidence_Exclude_Nitroglycerin,1.0,Exclude Nitroglycerin (32 pairs vs 40 baseline),0.8,AFATINIB/CAPIVASERTIB + Benzydamine (2-way tie),32
+Evidence_Validity_Sensitivity,E5_Penalize_PanTarget_ArmA,0.9164,Halve Arm A biology points for non-selective pan-inhibitors,1.0,CETUXIMAB + Benzydamine,40
+Evidence_Validity_Sensitivity,E6_Strict_US_FDA_Only_All_Drugs,0.9285,Uniform US FDA-only availability across all 14 drugs (Benzydamine/Melatonin/Curcumin/Ethoxzolamide=0),0.8,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Evidence_Validity_Sensitivity,E7_HardPenalty_DDI_ProtocolExcl_Minus10,0.9225,Assign -10.0 penalty to Any_DDI_Caution_Flag pairs,1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40
+Evidence_Validity_Sensitivity,E8_Exclude_Conditional_Concurrent_ArmA_Registry,1.0,Standard_Concurrent only vs including Conditional/Response_Selected (Arm A scoring independent of registry counts),1.0,AFATINIB/CAPIVASERTIB/NITROGLYCERIN + Benzydamine (3-way tie),40

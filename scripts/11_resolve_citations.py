@@ -81,7 +81,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify-only", action="store_true", default=True, help="Verify cited keys and author metadata (default)")
     parser.add_argument("--live-resolve", action="store_true", help="Check for unresolved [CITE: ...] tags")
-    parser.add_argument("--qmd", default="outputs/manuscript_blinded_v44.qmd")
+    parser.add_argument("--qmd", default="outputs/manuscript_blinded_v45.qmd")
     parser.add_argument("--bib", default="outputs/references.bib")
     args = parser.parse_args()
 

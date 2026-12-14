@@ -1,0 +1,190 @@
+{
+  "version": "4.5",
+  "description": "Cloud Supervisor binding manual clinical-trial adjudication decisions backed by synonym-expanded ClinicalTrials.gov v2 snapshot (2026-12-14).",
+  "entries": [
+    {
+      "nct_id": "NCT07882888",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Neoadjuvant iparomlimab + tuvonralimab + cetuximab prior to surgery without concurrent cetuximab+RT overlap."
+    },
+    {
+      "nct_id": "NCT06978829",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Conversion therapy stage (TP + cetuximab + tislelizumab) followed by surgery or radical RT."
+    },
+    {
+      "nct_id": "NCT01154920",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "PCC/C-TPF induction regimen followed by radiotherapy without confirmed concurrent cetuximab+RT."
+    },
+    {
+      "nct_id": "NCT06306846",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Neoadjuvant SBRT in experimental arm; cetuximab+immunochemotherapy is in a separate non-SBRT comparator arm."
+    },
+    {
+      "nct_id": "NCT06647563",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Neoadjuvant toripalimab + chemotherapy +/- cetuximab prior to standard-of-care radiotherapy."
+    },
+    {
+      "nct_id": "NCT00301028",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Cetuximab, carboplatin, and paclitaxel followed by radiation therapy (sequential induction)."
+    },
+    {
+      "nct_id": "NCT01566435",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Conditional_Concurrent",
+      "rationale": "ACF induction followed by chemoradiotherapy where cetuximab is administered concurrently with IMRT only for cisplatin-ineligible/conditional patients."
+    },
+    {
+      "nct_id": "NCT07441681",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Conditional_Concurrent",
+      "rationale": "Radiation plus cetuximab evaluated in patients unable to receive standard cisplatin."
+    },
+    {
+      "nct_id": "NCT03349710",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Conditional_Concurrent",
+      "rationale": "Cisplatin-ineligible HNSCC cohort."
+    },
+    {
+      "nct_id": "NCT00599131",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Response_Selected_Concurrent",
+      "rationale": "Cetuximab and RT restricted to laryngeal cancer patients who responded to one cycle of induction chemotherapy."
+    },
+    {
+      "nct_id": "NCT00508664",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Response_Selected_Concurrent",
+      "rationale": "Larynx preservation trial stratifying concurrent RT +/- cetuximab by induction chemotherapy responder status."
+    },
+    {
+      "nct_id": "NCT00906360",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "NonMucosal_Salivary",
+      "rationale": "Salivary gland cancer rather than mucosal HNSCC."
+    },
+    {
+      "nct_id": "NCT07217028",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "NonMucosal_or_Diagnostic",
+      "rationale": "Diagnostic [18F]NOTA-ABY030 PET/CT dosimetry imaging study without therapeutic RT."
+    },
+    {
+      "nct_id": "NCT01979211",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "NonMucosal_Cutaneous",
+      "rationale": "Cutaneous squamous cell carcinoma of the head and neck rather than mucosal HNSCC."
+    },
+    {
+      "nct_id": "NCT01732640",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Afatinib/carboplatin/paclitaxel induction chemotherapy prior to RT."
+    },
+    {
+      "nct_id": "NCT01427478",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Post-chemoradiotherapy adjuvant/maintenance afatinib."
+    },
+    {
+      "nct_id": "NCT01345669",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Post-chemoradiotherapy maintenance afatinib."
+    },
+    {
+      "nct_id": "NCT01824823",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "rationale": "Post-chemoradiotherapy adjuvant afatinib."
+    },
+    {
+      "nct_id": "NCT02397486",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Pentoxifylline",
+      "binding_decision": "INCLUDE",
+      "assigned_temporal_category": "Uniform_RT_Backbone_CoIntervention",
+      "rationale": "CT.gov briefTitle omits 'mucositis', but published RCT (Sayed et al., Med Oncol 2019, PMID 31748905) evaluates pentoxifylline + vitamin E for HNSCC RT-induced oral mucositis."
+    },
+    {
+      "nct_id": "NCT02630004",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Melatonin",
+      "binding_decision": "NOTE_ONLY",
+      "assigned_temporal_category": "Confirmed_Mucosal_HNSCC",
+      "rationale": "Eligibility criteria confirm stage III-IV squamous cell carcinoma of head and neck undergoing chemoradiation."
+    },
+    {
+      "nct_id": "NCT03689712",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Avasopasem",
+      "binding_decision": "NOTE_ONLY",
+      "assigned_temporal_category": "Uniform_CRT_Backbone_Supportive_Care",
+      "rationale": "Phase III ROMAN trial of avasopasem vs placebo on uniform IMRT/chemoradiation backbone."
+    },
+    {
+      "nct_id": "NCT06532279",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "BMX-001",
+      "binding_decision": "NOTE_ONLY",
+      "assigned_temporal_category": "Explicit_In_Arm_RT",
+      "rationale": "NRG Phase II HNSCC CRT trial with explicit IMRT/IGRT + cisplatin + BMX-001 in Arm 2."
+    },
+    {
+      "nct_id": "NCT02630004",
+      "query_type": "Dual_Pair_HNSCC",
+      "query_agent": "CETUXIMAB+Melatonin",
+      "binding_decision": "NOTE_ONLY",
+      "assigned_temporal_category": "Background_CRT_CoExposure_Not_Dedicated_Combination_Trial",
+      "rationale": "Randomised melatonin gel vs placebo during HNSCC CRT where participants received background cisplatin or cetuximab; not a dedicated cetuximab-melatonin combination trial."
+    }
+  ]
+}

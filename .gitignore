@@ -9,10 +9,15 @@ outputs/references.bib
 outputs/vancouver.csl
 outputs/archive_v1_v42/
 outputs/archive_v1_v43/
+outputs/archive_v1_v44/
 processed/archive_v1_v3/
 submission_v43/
 submission_v44/
+submission_v45/
 column_shapes_summary.md
+~$*
+.quarto/
+outputs/.quarto/
 
 # Large raw data files (download separately — see README.md)
 raw/*.gz

@@ -1,4 +1,4 @@
-"""v4.4 Recomputed Structural + Evidence-Assumption Sensitivity Suite."""
+"""v4.5 Recomputed Structural + Evidence-Validity Sensitivity Suite (E0-E8)."""
 
 import importlib.util
 from pathlib import Path
@@ -7,13 +7,13 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 _MOD_PATH = Path(__file__).resolve().parent / "09_tighten_depmap_and_score.py"
-_SPEC = importlib.util.spec_from_file_location("score_v44", _MOD_PATH)
+_SPEC = importlib.util.spec_from_file_location("score_v45", _MOD_PATH)
 _SCORE_MOD = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_SCORE_MOD)
 
 DEFAULT_WEIGHTS = _SCORE_MOD.DEFAULT_WEIGHTS
-load_v44_inputs = _SCORE_MOD.load_v44_inputs
-compute_v44_scores = _SCORE_MOD.compute_v44_scores
+load_v45_inputs = _SCORE_MOD.load_v45_inputs
+compute_v45_scores = _SCORE_MOD.compute_v45_scores
 
 
 def _pair_key(df: pd.DataFrame) -> pd.Series:
@@ -25,14 +25,23 @@ def compare_to_baseline(base_df: pd.DataFrame, alt_df: pd.DataFrame) -> tuple[fl
     a = alt_df.copy()
     b["pair"] = _pair_key(b)
     a["pair"] = _pair_key(a)
-    m = b[["pair", "Exploratory_Prioritization_Index_v44"]].merge(
-        a[["pair", "Exploratory_Prioritization_Index_v44"]], on="pair", suffixes=("_base", "_alt")
+    m = b[["pair", "Exploratory_Prioritization_Index_v45"]].merge(
+        a[["pair", "Exploratory_Prioritization_Index_v45"]], on="pair", suffixes=("_base", "_alt")
     )
-    rho = float(spearmanr(m["Exploratory_Prioritization_Index_v44_base"], m["Exploratory_Prioritization_Index_v44_alt"]).statistic)
+    rho = float(spearmanr(m["Exploratory_Prioritization_Index_v45_base"], m["Exploratory_Prioritization_Index_v45_alt"]).statistic)
     top5_base = set(b.head(5)["pair"])
     top5_alt = set(a.head(5)["pair"])
     top5_overlap = len(top5_base & top5_alt) / 5.0
-    top1_alt = str(a.iloc[0]["pair"])
+    t1_pairs = a[a["Rank"] == 1]["pair"].tolist()
+    if len(t1_pairs) > 1:
+        prots = list(dict.fromkeys(p.split(" + ")[1] for p in t1_pairs))
+        if len(prots) == 1:
+            sens_str = "/".join(p.split(" + ")[0] for p in t1_pairs)
+            top1_alt = f"{sens_str} + {prots[0]} ({len(t1_pairs)}-way tie)"
+        else:
+            top1_alt = "; ".join(t1_pairs) + f" ({len(t1_pairs)}-way tie)"
+    else:
+        top1_alt = str(t1_pairs[0])
     return round(rho, 4), round(top5_overlap, 4), top1_alt, len(m)
 
 
@@ -41,9 +50,9 @@ def main() -> None:
     processed_dir = root / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    df_all = load_v44_inputs(root)
+    df_all = load_v45_inputs(root)
     df_prim = df_all[df_all["Cohort_Tier"] == "Primary_Active_Market"].copy()
-    base_prim = compute_v44_scores(df_prim)
+    base_prim = compute_v45_scores(df_prim)
 
     rows = []
 
@@ -52,7 +61,7 @@ def main() -> None:
     mc_rhos, mc_top5, mc_top1 = [], [], []
     for _ in range(1000):
         w_mc = {k: float(v * rng.uniform(0.75, 1.25)) for k, v in DEFAULT_WEIGHTS.items()}
-        alt = compute_v44_scores(df_prim, weights=w_mc)
+        alt = compute_v45_scores(df_prim, weights=w_mc)
         rho, t5, t1, _ = compare_to_baseline(base_prim, alt)
         mc_rhos.append(rho)
         mc_top5.append(t5)
@@ -71,7 +80,7 @@ def main() -> None:
     for dom in DEFAULT_WEIGHTS:
         w_lodo = dict(DEFAULT_WEIGHTS)
         w_lodo[dom] = 0.0
-        alt = compute_v44_scores(df_prim, weights=w_lodo)
+        alt = compute_v45_scores(df_prim, weights=w_lodo)
         rho, t5, t1, n_sh = compare_to_baseline(base_prim, alt)
         rows.append({
             "Analysis_Group": "LODO_Domain_Drop",
@@ -85,7 +94,7 @@ def main() -> None:
 
     # 3a. Primary binary PRISM pos-cutoff sweep
     for p_cut in (0.00, 0.10, 0.20, 0.30):
-        alt = compute_v44_scores(df_prim, prism_pos_cutoff=p_cut, prism_neg_bonus=False)
+        alt = compute_v45_scores(df_prim, prism_pos_cutoff=p_cut, prism_neg_bonus=False)
         rho, t5, t1, n_sh = compare_to_baseline(base_prim, alt)
         rows.append({
             "Analysis_Group": "PRISM_Binary_Cutoff_Sweep",
@@ -97,23 +106,23 @@ def main() -> None:
             "N_Shared_Pairs": n_sh,
         })
 
-    # 3b. Alternative tiered PRISM viability model (3x3 grid)
+    # 3b. Alternative tiered PRISM viability model (3x3 grid separating cytotoxic vs neutral)
     for n_cut in (-0.30, -0.50, -0.70):
         for p_cut in (0.10, 0.20, 0.30):
-            alt = compute_v44_scores(df_prim, prism_pos_cutoff=p_cut, prism_neg_bonus=True, prism_neg_cutoff=n_cut)
+            alt = compute_v45_scores(df_prim, prism_pos_cutoff=p_cut, prism_neg_bonus=True, prism_neg_cutoff=n_cut)
             rho, t5, t1, n_sh = compare_to_baseline(base_prim, alt)
             rows.append({
                 "Analysis_Group": "PRISM_Tiered_Viability_Grid",
                 "Scenario": f"neg={n_cut:+.2f}, pos={p_cut:+.2f}",
                 "Spearman_Rho": rho,
-                "Rho_Range_Or_Note": "10 pts if < neg_cut, else 6 pts",
+                "Rho_Range_Or_Note": "10 pts if <= neg_cut (cytotoxic), else 6 pts (neutral)",
                 "Top5_Overlap": t5,
                 "Top1_Pair": t1,
                 "N_Shared_Pairs": n_sh,
             })
 
     # 4. Historical Ethoxzolamide inclusion (48 vs 40)
-    ext_48 = compute_v44_scores(df_all)
+    ext_48 = compute_v45_scores(df_all)
     rho_48, t5_48, t1_48, n_sh_48 = compare_to_baseline(base_prim, ext_48)
     rows.append({
         "Analysis_Group": "Historical_Inclusion_Sensitivity",
@@ -125,20 +134,22 @@ def main() -> None:
         "N_Shared_Pairs": n_sh_48,
     })
 
-    # 5. Evidence-Assumption Perturbation Scenarios (E1-E6)
+    # 5. Evidence-Validity Perturbation Scenarios (E0-E8)
     evid_specs = [
-        ("E1_DeOverlap_Benzydamine_NoTopicalDDI", df_prim, dict(benzydamine_ddi_override=0.0), "Set Benzydamine DDI bonus 7.0 -> 0.0"),
-        ("E2_HardPenalty_DDI_ProtocolExcl_Minus10", df_prim, dict(hard_ddi_penalty_pts=-10.0), "Assign -10.0 penalty to Any_DDI_Caution_Flag pairs"),
-        ("E3_Pentoxifylline_CoIntervention_Zero", df_prim, dict(pentoxifylline_evid_pts=0.0), "Set Pentoxifylline clinical evidence -> 0.0 (Vit E co-intervention)"),
+        ("E0_Allow_Nominal_OS_3pt", df_prim, dict(nominal_os_pts=3.0), "Award +3.0 pts for nominal unadjusted OS p<0.05 (vs 0.0 default)"),
+        ("E1_Zero_Benzydamine_Topical_DDI", df_prim, dict(benzydamine_ddi_override=0.0), "Set Benzydamine topical DDI bonus 7.0 -> 0.0"),
+        ("E2_Downgrade_Benzydamine_HistologyUnspecified", df_prim, dict(benzydamine_evid_override=14.0), "Downgrade Benzydamine clinical evidence 20.0 -> 14.0 if histology-unspecified trials discounted"),
+        ("E3_Strict_Published_Outcomes_Only", df_prim, dict(strict_published_outcomes_only=True), "Set BMX-001 (2.0->0.0, unpublished) & Pentoxifylline (4.0->0.0, Vit E co-intervention)"),
         ("E4_Indirect_NSCLC_Evidence_Exclude_Nitroglycerin", df_prim[df_prim["Sensitizer_Drug"] != "NITROGLYCERIN"].copy(), dict(), "Exclude Nitroglycerin (32 pairs vs 40 baseline)"),
         ("E5_Penalize_PanTarget_ArmA", df_prim, dict(penalize_pan_target_arma=True), "Halve Arm A biology points for non-selective pan-inhibitors"),
         ("E6_Strict_US_FDA_Only_All_Drugs", df_prim, dict(us_fda_only_avail=True), "Uniform US FDA-only availability across all 14 drugs (Benzydamine/Melatonin/Curcumin/Ethoxzolamide=0)"),
+        ("E7_HardPenalty_DDI_ProtocolExcl_Minus10", df_prim, dict(hard_ddi_penalty_pts=-10.0), "Assign -10.0 penalty to Any_DDI_Caution_Flag pairs"),
     ]
     for name, sub_df, kw, note in evid_specs:
-        alt = compute_v44_scores(sub_df, **kw)
+        alt = compute_v45_scores(sub_df, **kw)
         rho, t5, t1, n_sh = compare_to_baseline(base_prim, alt)
         rows.append({
-            "Analysis_Group": "Evidence_Assumption_Sensitivity",
+            "Analysis_Group": "Evidence_Validity_Sensitivity",
             "Scenario": name,
             "Spearman_Rho": rho,
             "Rho_Range_Or_Note": note,
@@ -147,10 +158,26 @@ def main() -> None:
             "N_Shared_Pairs": n_sh,
         })
 
+    # E8: Exclude Conditional/Response-Selected Arm A registry counts (verify zero rank perturbation since Arm A scoring is registry-independent)
+    arm_a_sum = pd.read_csv(processed_dir / "arm_a_ctgov_summary_v45.csv").set_index("Sensitizer_Drug")
+    df_e8 = df_prim.copy()
+    df_e8["ArmA_Adjudicated_Trials_HN_RT"] = df_e8["Sensitizer_Drug"].map(arm_a_sum["Standard_Concurrent"].to_dict())
+    alt_e8 = compute_v45_scores(df_e8)
+    rho_e8, t5_e8, t1_e8, n_sh_e8 = compare_to_baseline(base_prim, alt_e8)
+    rows.append({
+        "Analysis_Group": "Evidence_Validity_Sensitivity",
+        "Scenario": "E8_Exclude_Conditional_Concurrent_ArmA_Registry",
+        "Spearman_Rho": rho_e8,
+        "Rho_Range_Or_Note": "Standard_Concurrent only vs including Conditional/Response_Selected (Arm A scoring independent of registry counts)",
+        "Top5_Overlap": t5_e8,
+        "Top1_Pair": t1_e8,
+        "N_Shared_Pairs": n_sh_e8,
+    })
+
     out_df = pd.DataFrame(rows)
-    out_path = processed_dir / "sensitivity_suite_v44.csv"
+    out_path = processed_dir / "sensitivity_suite_v45.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"Saved {len(out_df)} computed v4.4 sensitivity rows to {out_path}")
+    print(f"Saved {len(out_df)} computed v4.5 sensitivity rows to {out_path}")
 
 
 if __name__ == "__main__":

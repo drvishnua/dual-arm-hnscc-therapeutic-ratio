@@ -57,7 +57,7 @@ def _unwrap_data_table(tbl):
 
 
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v44.docx")
+    doc_path = Path("outputs/manuscript_blinded_v45.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata
@@ -76,10 +76,10 @@ def main() -> None:
         sec.left_margin = Inches(0.85)
         sec.right_margin = Inches(0.85)
 
-    # Format Table 1 (Portrait, 7 cols, ~6.80 in)
+    # Format Table 1 (Portrait, 10 cols, ~6.80 in)
     if len(doc.tables) >= 1:
         t1_data = _unwrap_data_table(doc.tables[0])
-        set_table_formatting(t1_data, [1.05, 0.85, 0.70, 1.05, 1.05, 1.05, 1.05], font_pt=8.0)
+        set_table_formatting(t1_data, [0.78, 0.55, 0.42, 0.65, 0.65, 0.72, 0.68, 0.62, 0.65, 1.08], font_pt=7.5)
 
     # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 3:
@@ -92,8 +92,8 @@ def main() -> None:
 
         t2_data = _unwrap_data_table(doc.tables[1])
         t3_data = _unwrap_data_table(doc.tables[2])
-        set_table_formatting(t2_data, [0.95, 1.25, 0.65, 0.65, 0.85, 0.65, 0.75, 1.45, 2.70], font_pt=8.0)
-        set_table_formatting(t3_data, [0.42, 1.15, 0.90, 0.55, 0.95, 0.55, 0.65, 0.55, 0.65, 0.50, 0.70, 2.33], font_pt=7.8)
+        set_table_formatting(t2_data, [0.95, 1.75, 1.30, 1.75, 1.35, 2.80], font_pt=8.0)
+        set_table_formatting(t3_data, [0.42, 1.05, 0.85, 0.50, 0.90, 0.50, 0.60, 0.50, 0.60, 0.45, 0.63, 0.85, 2.05], font_pt=7.5)
 
     doc.save(doc_path)
     print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")
