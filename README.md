@@ -1,8 +1,8 @@
-# Dual-Arm HNSCC Therapeutic Ratio Screen (v4)
+# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.1)
 
-A reproducible, offline-replayable computational prioritization pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitization targets (Arm A) with oral mucositis protectors/mitigators (Arm B).
+A reproducible, 100% offline-replayable computational prioritization pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitization targets (Arm A) with oral mucositis protectors/mitigators (Arm B).
 
-## Offline-Replayable v4 Pipeline
+## Complete Offline-Replayable v4.1 Pipeline & Rendering
 
 ```bash
 python -m venv .venv
@@ -12,15 +12,20 @@ pip install -r requirements.txt
 python scripts/00_inspect_raw.py
 python scripts/01_arm_a_targets.py
 python scripts/02_arm_a_drugs.py --offline
-python scripts/03_arm_b_filter.py
+python scripts/03_arm_b_filter.py --offline
 python scripts/05_hpv_stratified_tcga.py
 python scripts/06_expand_arm_b_depmap.py
 python scripts/07_ddi_and_ctri.py --offline
 python scripts/09_tighten_depmap_and_score.py
 python scripts/09b_sensitivity_analysis.py
+python scripts/10d_plot_v41_figures.py
+python scripts/11_resolve_citations.py --verify-only
+quarto render outputs/manuscript_blinded_v41.qmd --to docx
+quarto render outputs/title_page_v41.qmd --to docx
+python scripts/12_format_docx_tables.py
 ```
 
-*(Omit `--offline` on `02_arm_a_drugs.py` or `07_ddi_and_ctri.py` to refresh frozen JSON snapshots in `raw/api_snapshots/`. Legacy pilot/v2 scripts are archived in `scripts/legacy/`.)*
+*(Omit `--offline` on `02_arm_a_drugs.py`, `03_arm_b_filter.py`, or `07_ddi_and_ctri.py` to refresh frozen JSON snapshots in `raw/api_snapshots/`. Legacy pilot/v2/v3/v4 plotters and scripts are archived in `scripts/legacy/`.)*
 
 ## External Dependencies & Raw Datasets
 
@@ -32,6 +37,6 @@ python scripts/09b_sensitivity_analysis.py
 
 ## Documentation
 
-- Pipeline evolution and v1–v4 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
-- Canonical regulatory/formulation registry: `config/arm_a_b_regulatory_registry_v4.json`
+- Pipeline evolution and v1–v4.1 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
+- Canonical regulatory, PK/DDI & formulation registry: `config/arm_a_b_regulatory_registry_v41.json`
 - Data provenance & SHA-256 manifest: `docs/DATA_PROVENANCE_MANIFEST.json`

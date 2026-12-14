@@ -1,0 +1,1259 @@
+{
+  "queried_at_utc": "20261214T090042Z",
+  "url": "https://dgidb.org/api/graphql",
+  "query": "\nquery($names: [String!]!) {\n  drugs(names: $names) {\n    nodes {\n      name\n      approved\n      interactions {\n        gene {\n          name\n        }\n        interactionTypes {\n          type\n          directionality\n        }\n      }\n    }\n  }\n}\n",
+  "variables": {
+    "names": [
+      "Benzydamine",
+      "Pentoxifylline",
+      "Avasopasem",
+      "BMX-001",
+      "Melatonin",
+      "Curcumin",
+      "Amifostine",
+      "Palifermin",
+      "ATM",
+      "DNA-PK/PRKDC",
+      "NRF2/NFE2L2",
+      "SOD2",
+      "TP53/p53",
+      "p21/CDKN1A"
+    ]
+  },
+  "response": {
+    "data": {
+      "drugs": {
+        "nodes": [
+          {
+            "name": "BENZYDAMINE HYDROCHLORIDE",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "PTGS1"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PTGS2"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CURCUMIN",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "PTGS2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA6"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA12"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "MMP13"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA9"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "HPGD"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA4"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "BCL2L1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "MAPT"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "APP"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "SMAD2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "MMP9"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CCND1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PSMA3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB8"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA3E"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CHRM3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "USP2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ERBB4"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA3C"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "XDH"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA1A"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "DNMT1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "HSD17B3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "DNMT3B"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "GMNN"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "NOS2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA1C"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PTGER2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ERBB2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "IAPP"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "G6PC1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TOP1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB6"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PTGES"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA3D"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "COPA"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ATP2C1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB4A"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "SMAD3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB2A"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "EGFR"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "KDM4E"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CFTR"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CYP3A4"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CAMK2A"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "NFE2L2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ALPI"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA4A"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "GLS"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "EP300"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB4B"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBB2B"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CA14"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ALPG"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TUBA1B"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "VDR"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "USP1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PTGS1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "KIAA1549L"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "UGT1A10"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ERBB3"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "AMIFOSTINE ANHYDROUS",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "ALPG"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "MYC"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TGFB1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "GSR"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ENPP1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "SMAD2"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "CURCUMIN",
+            "approved": false,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "ANPEP"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "DFFB"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "GSTM1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "DDIT3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "THBD"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ABCB1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CCN2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "SLC2A4"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "UGT1A7"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "WT1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "BDNF"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "GSTP1"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "ATM-3507",
+            "approved": false,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "TPM3"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "PALIFERMIN",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "FGFR3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "HSPG2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "SFTPA1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "FGFR2"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "agonist",
+                    "directionality": "ACTIVATING"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "FGFR1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "FGFR4"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "NRP1"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "ATM INHIBITOR M 3541",
+            "approved": false,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "ATM"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "AVASOPASEM MANGANESE",
+            "approved": false,
+            "interactions": []
+          },
+          {
+            "name": "BMX-001",
+            "approved": false,
+            "interactions": []
+          },
+          {
+            "name": "CURCUMIN PYRAZOLE",
+            "approved": false,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "PTGS1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PTGS2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PTGES"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "MMP9"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "CURCUMIN SULFATE",
+            "approved": false,
+            "interactions": []
+          },
+          {
+            "name": "MELATONIN",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "MTNR1B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "agonist",
+                    "directionality": "ACTIVATING"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "ASMT"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "NQO2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ESR1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CALM1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CYP3A4"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "RORB"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CYP1A2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "EPX"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CALR"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "MTNR1A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "agonist",
+                    "directionality": "ACTIVATING"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "HTR2B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "MPO"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "TH"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "CURCUMIN/DOXORUBICIN-ENCAPSULATING NANOPARTICLE IMX-110",
+            "approved": false,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "STAT3"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "BENZYDAMINE",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "PTGS2"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "CYP2D6"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PTGS1"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "SMPD3"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "CYP1A2"
+                },
+                "interactionTypes": []
+              }
+            ]
+          },
+          {
+            "name": "CURCUMIN",
+            "approved": false,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "TRPV4"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "activator",
+                    "directionality": "ACTIVATING"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "EP300"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "PENTOXIFYLLINE",
+            "approved": true,
+            "interactions": [
+              {
+                "gene": {
+                  "name": "GFAP"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE8A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE1C"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE7A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PCNA"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE4D"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "TNF"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE1B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "IL1B"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE6B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE6A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE6G"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE7B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE3A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE1A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE4A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "ITGB2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "VWF"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE6C"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE6D"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE6H"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "ADORA2B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "LINC00473"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "ADRA2B"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE8B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "ADORA1"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "BCL2"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE2A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE3B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "CHIA"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "NT5E"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "PDE4C"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE9A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE4B"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "CXCL8"
+                },
+                "interactionTypes": []
+              },
+              {
+                "gene": {
+                  "name": "ADORA2A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "PDE5A"
+                },
+                "interactionTypes": [
+                  {
+                    "type": "inhibitor",
+                    "directionality": "INHIBITORY"
+                  }
+                ]
+              },
+              {
+                "gene": {
+                  "name": "ACHE"
+                },
+                "interactionTypes": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

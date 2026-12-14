@@ -1,4 +1,4 @@
-"""v4 Arm A Drug Mapping via DGIdb 5.0 with --offline frozen-snapshot replay."""
+"""v4.1 Arm A Drug Mapping via DGIdb 5.0 with --offline frozen-snapshot replay."""
 
 import argparse
 from datetime import datetime, timezone
@@ -42,9 +42,10 @@ def main() -> None:
     processed_dir = root / "processed"
     snap_dir = root / "raw" / "api_snapshots"
     snap_dir.mkdir(parents=True, exist_ok=True)
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v41.json").read_text(encoding="utf-8"))
 
-    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v4.csv")
-    priority_df = df[(df["os_cox_hr"] > 1.0) | ((df["unmatched_median_diff"] > 0.5) & (df["unmatched_mw_p"] < 0.01))]
+    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v41.csv")
+    priority_df = df[(df["os_med_hr"] > 1.0) | ((df["unmatched_median_diff"] > 0.5) & (df["unmatched_mw_p"] < 0.01))]
     priority_genes = set(priority_df["symbol"].dropna().astype(str).tolist())
     priority_genes.update(["AKT1", "EGFR", "IL6", "CA9", "PRKDC", "HIF1A", "ATM", "ATR", "CHEK1"])
     priority_list = sorted(priority_genes)
@@ -110,7 +111,47 @@ def main() -> None:
     )
     out_path = processed_dir / "arm_a_sensitizer_drugs.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"Saved {len(out_df)} unique inhibitory interactions ({int(out_df['approved'].sum())} approved) to {out_path}")
+
+    # Programmatically match and retain the 6 curated Arm A candidates from canonical registry
+    vetted_rows = []
+    for drug_key, meta in reg["arm_a_candidates"].items():
+        t_gene = meta["target_gene"]
+        match = out_df[(out_df["gene"] == t_gene) & (out_df["drug_name"].str.upper() == drug_key.upper())]
+        if not match.empty:
+            r0 = match.iloc[0]
+            dgidb_matched = True
+            iscore = r0["interaction_score"]
+            isources = r0["sources"]
+            itypes = r0["interaction_types"]
+            concept_id = r0["concept_id"]
+        else:
+            dgidb_matched = False
+            iscore = None
+            isources = "Not matched in inhibitory DGIdb query"
+            itypes = ""
+            concept_id = ""
+        vetted_rows.append({
+            "drug_key": drug_key,
+            "inn": meta["inn"],
+            "target_gene": t_gene,
+            "cohort_tier": meta["cohort_tier"],
+            "dgidb_matched": dgidb_matched,
+            "concept_id": concept_id,
+            "interaction_score": iscore,
+            "interaction_types": itypes,
+            "dgidb_sources": isources,
+            "market_status": meta["market_status"],
+            "regulatory_status": meta["regulatory_status"],
+            "availability_pts": meta["availability_pts"],
+            "jurisdiction": meta["jurisdiction"],
+            "source_url_or_setid": meta["source_url_or_setid"],
+            "date_verified": meta["date_verified"],
+        })
+
+    vetted_df = pd.DataFrame(vetted_rows)
+    vetted_path = processed_dir / "arm_a_drugs_vetted_v41.csv"
+    vetted_df.to_csv(vetted_path, index=False)
+    print(f"Saved {len(out_df)} DGIdb interactions and {len(vetted_df)} vetted Arm A candidates to {vetted_path}")
 
 
 if __name__ == "__main__":

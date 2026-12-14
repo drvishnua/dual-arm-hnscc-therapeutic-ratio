@@ -1,113 +1,168 @@
 {
-  "generated_utc": "2026-12-14",
-  "files": [
-    {
-      "file": "raw\\api_snapshots\\ctgov_v2_full_20261214T081620Z.json",
-      "bytes": 18188358,
-      "sha256": "ee71a998f6628527cf3d33f9d0b29f67a5f33d96efe01785751a4b22ed37cb7d",
-      "shape": null
-    },
-    {
-      "file": "raw\\api_snapshots\\ctgov_v2_queries_20261214T073324Z.json",
-      "bytes": 2792293,
-      "sha256": "1926cdd1feea017fa4cf09a368e6de918d62c4a07f62be6a0e7a650549f9610a",
-      "shape": null
-    },
-    {
-      "file": "raw\\api_snapshots\\dgidb_arm_a_genes_20261214T073225Z.json",
-      "bytes": 658959,
-      "sha256": "c5f1914be400d159ecc9279f207a7f9edfa6eae23ccdc2bf1ae0399d573e517c",
-      "shape": null
-    },
-    {
-      "file": "raw\\HiSeqV2.gz",
+  "generated_at_utc": "2026-12-14T09:15:27Z",
+  "pipeline_version": "v4.1",
+  "upstream_sources": {
+    "RadBioNet": "RadBioNet curated radiation response database (CSV exports in raw/)",
+    "TCGA_HNSC": "UCSC Xena TCGA Head and Neck Cancer (HNSC) HiSeqV2, survival, clinicalMatrix",
+    "DepMap_PRISM": "DepMap PRISM Repurposing Primary Screen (2.5 uM, Model.csv, PortalCompounds.csv)",
+    "DGIdb_5_0": "https://dgidb.org/api/graphql (frozen snapshots in raw/api_snapshots/)",
+    "ClinicalTrials_gov_v2": "https://clinicaltrials.gov/api/v2/studies (frozen paginated snapshot 2026-12-14)"
+  },
+  "raw_files": {
+    "HiSeqV2.gz": {
       "bytes": 30432155,
-      "sha256": "ed2b083b327cc1ccb1274b017a9eb1b40ac28fc63b7942b31448e4a6885a596a",
-      "shape": [
-        20530,
-        567
-      ]
+      "sha256": "ed2b083b327cc1ccb1274b017a9eb1b40ac28fc63b7942b31448e4a6885a596a"
     },
-    {
-      "file": "raw\\HNSC_clinicalMatrix.tsv",
+    "HNSC_clinicalMatrix.tsv": {
       "bytes": 684094,
-      "sha256": "d054a6727060d4d42077352772e1d7778908d2e134fa035ef399e464a9e52bf2",
-      "shape": [
-        604,
-        132
-      ]
+      "sha256": "d054a6727060d4d42077352772e1d7778908d2e134fa035ef399e464a9e52bf2"
     },
-    {
-      "file": "raw\\HNSC_survival.txt",
+    "HNSC_survival.txt": {
       "bytes": 31329,
-      "sha256": "78309dc75a56a1e5c781ad3305806f971a330e174049a58be8527a0f24251d49",
-      "shape": [
-        604,
-        11
-      ]
+      "sha256": "78309dc75a56a1e5c781ad3305806f971a330e174049a58be8527a0f24251d49"
     },
-    {
-      "file": "raw\\Model.csv",
+    "Model.csv": {
       "bytes": 789805,
-      "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7",
-      "shape": [
-        2554,
-        48
-      ]
+      "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7"
     },
-    {
-      "file": "raw\\PortalCompounds.csv",
+    "PortalCompounds.csv": {
       "bytes": 772558,
-      "sha256": "a5fdcf7774da39b6f7af187a599051713bb9fb492061ff23945692a6a1e27b88",
-      "shape": [
-        7129,
-        12
-      ]
+      "sha256": "a5fdcf7774da39b6f7af187a599051713bb9fb492061ff23945692a6a1e27b88"
     },
-    {
-      "file": "raw\\primary-screen-replicate-collapsed-logfold-change.csv",
+    "primary-screen-replicate-collapsed-logfold-change.csv": {
       "bytes": 41254209,
-      "sha256": "25efc741b372b30d38629cb139a388e989663fba597e55fff5f6c2bb7cdeb75a",
-      "shape": [
-        578,
-        4687
-      ]
+      "sha256": "25efc741b372b30d38629cb139a388e989663fba597e55fff5f6c2bb7cdeb75a"
     },
-    {
-      "file": "raw\\radbionet_hnscc_radioresistance.csv",
+    "radbionet_hnscc_radioresistance.csv": {
       "bytes": 23769,
-      "sha256": "f2fb8f69b3fd03a5fc71156495582197a7d9bf8db56036cd3c0a1a55600d965d",
-      "shape": [
-        40,
-        19
-      ]
+      "sha256": "f2fb8f69b3fd03a5fc71156495582197a7d9bf8db56036cd3c0a1a55600d965d"
     },
-    {
-      "file": "raw\\radbionet_mucositis.csv",
+    "radbionet_mucositis.csv": {
       "bytes": 6579,
-      "sha256": "edbb4559dbfc2e5aba38a26cd0cfaf476f2f00c16fe478dddcfb0af647487aea",
-      "shape": [
-        10,
-        19
-      ]
+      "sha256": "edbb4559dbfc2e5aba38a26cd0cfaf476f2f00c16fe478dddcfb0af647487aea"
     },
-    {
-      "file": "raw\\radbionet_protectors.csv",
+    "radbionet_protectors.csv": {
       "bytes": 5832,
-      "sha256": "98195786541d5a899052b2f8c80ec14966028eb9bfa1825182d7d8cb857309f4",
-      "shape": [
-        10,
-        19
-      ]
+      "sha256": "98195786541d5a899052b2f8c80ec14966028eb9bfa1825182d7d8cb857309f4"
     },
-    {
-      "file": "raw\\radioprotectors_org.csv",
+    "radioprotectors_org.csv": {
       "bytes": 79,
-      "sha256": "9dadae208bb6eb08cc25498fed6319455fbfef595a54ab64d7da88588ab42798",
-      "shape": [
-        0,
-        5
-      ]
+      "sha256": "9dadae208bb6eb08cc25498fed6319455fbfef595a54ab64d7da88588ab42798"
     }
-  ]
+  },
+  "api_snapshots": {
+    "ctgov_v2_full_20261214T081620Z.json": {
+      "bytes": 18188358,
+      "sha256": "ee71a998f6628527cf3d33f9d0b29f67a5f33d96efe01785751a4b22ed37cb7d"
+    },
+    "ctgov_v2_queries_20261214T073324Z.json": {
+      "bytes": 2792293,
+      "sha256": "1926cdd1feea017fa4cf09a368e6de918d62c4a07f62be6a0e7a650549f9610a"
+    },
+    "dgidb_arm_a_genes_20261214T073225Z.json": {
+      "bytes": 658959,
+      "sha256": "c5f1914be400d159ecc9279f207a7f9edfa6eae23ccdc2bf1ae0399d573e517c"
+    },
+    "dgidb_arm_b_protectors_20261214T090042Z.json": {
+      "bytes": 33549,
+      "sha256": "a3cdfb8f942ceccbcc2361cef3ff13e310a014805934be9425274ff6cf1027dd"
+    }
+  },
+  "active_scripts": {
+    "00_inspect_raw.py": {
+      "sha256": "513a1cdddeacd2fc087454dbcb89b60594a79850f9dd62de224c7ab2366c8bd7"
+    },
+    "01_arm_a_targets.py": {
+      "sha256": "669da185b16fecc7a0723c7eb1451a0d849ba90e32bec62b9af584017ec5f29c"
+    },
+    "02_arm_a_drugs.py": {
+      "sha256": "afba0549025c16d2427170fc2fec30f14750b145925e5fb2eb88c8a8e29ee779"
+    },
+    "03_arm_b_filter.py": {
+      "sha256": "0f1b3139a5bd93d0066159f345ea49c45a5f516fb4803b23220d89436d87bdf3"
+    },
+    "05_hpv_stratified_tcga.py": {
+      "sha256": "9f80b00161c475992306d2463fd880e6c0ae82308941b09066c6e3c8111dcda9"
+    },
+    "06_expand_arm_b_depmap.py": {
+      "sha256": "848a906af87652d47baf1f93539238e17a0b1550ad1353ecc4230ba04be56994"
+    },
+    "07_ddi_and_ctri.py": {
+      "sha256": "43d6c19e7b88fb165b5d4ad1f4c0dc2aabae81d4d39208944e5f93403f49099c"
+    },
+    "09_tighten_depmap_and_score.py": {
+      "sha256": "a955ab265ba10d92e14d3004a1fee9461cbb886a06e161f27eeafe1d01f0e11c"
+    },
+    "09b_sensitivity_analysis.py": {
+      "sha256": "6c23f4dff64da7cb8433e9670f115424d872a6602808d05a9a365341c84bf3b9"
+    },
+    "10d_plot_v41_figures.py": {
+      "sha256": "6179f832895806c5a0eeb37baf3fa23a4b62146c254803045bd898f5ed1af813"
+    },
+    "11_resolve_citations.py": {
+      "sha256": "bd2ed670776dde6a271bc4af584337f9c663dde052adb7f388f79a3be8a38abf"
+    },
+    "12_format_docx_tables.py": {
+      "sha256": "7183ce68622391922fc6cccdd93b0a4d35277fd4bd22dd0e849225c924cfcbfb"
+    }
+  },
+  "v41_outputs": {
+    "extended_matrix_with_historical_v41.csv": {
+      "sha256": "d83b3f03d7d8023d21e4903a6d44c1693743f9c1aa1624488a02a5278bdf5f45"
+    },
+    "fig1_exploratory_prioritization_heatmap_v41.png": {
+      "sha256": "100964f67f3cdb2e122fe17a889d28b74e049278f3c3ee2383b0a6e613754c36"
+    },
+    "fig2_exploratory_evidence_summary_v41.png": {
+      "sha256": "66883f1225a79a1525ef46f688ff670590cb9e825d7a13e4e4183c426c43a052"
+    },
+    "manuscript_therapeutic_ratio_matrix_v41.csv": {
+      "sha256": "d058ddfa064b316166b3e26db5ec571050f26a3be971df33ed21e10811025c48"
+    },
+    "primary_active_matrix_v41.csv": {
+      "sha256": "4c0681004c40bdfc76c9869da5c79746380bb96acc7bdd434511966485c93776"
+    },
+    "supplementary_table_s1_v41.csv": {
+      "sha256": "b9c1e40b8da41c11cd7020685dd6fbf6f6dbb3b45e91344b72dda380519acbba"
+    },
+    "arm_a_drugs_vetted_v41.csv": {
+      "sha256": "c427c0ed3f6c0314a523a8d814d679c7da3d1420ce7db1c0670e4030cdf7efcc"
+    },
+    "arm_a_hpv_stratified_v41.csv": {
+      "sha256": "018ef2281cbe6fd57da2207cc2375c8c823ba0af77e0f7553f3ef10748348b69"
+    },
+    "arm_a_validated_targets_v41.csv": {
+      "sha256": "736bb9c1f5f6fc6a848200fd97def05652e913bd0bf5107c402c1be56764ee74"
+    },
+    "arm_b_ctgov_summary_v41.csv": {
+      "sha256": "93640de7f142ad9e0502e92eb5fb03aa21fee8030feeb56db6ce1afb85f8362d"
+    },
+    "arm_b_expanded_vetted_v41.csv": {
+      "sha256": "dd32e1fb16c8b0b51abeb0fce51fc227c602b8292ccc070ddf4cb2db2879f0d8"
+    },
+    "arm_b_prism_missingness_v41.csv": {
+      "sha256": "104c45c283298f0a2de711f96c3a9a25fd95e3c514dd777dbf02ae93e1688c5c"
+    },
+    "arm_b_protectors_excluded_log_v41.csv": {
+      "sha256": "8868885c3e0f9e07aba3c773effcaffdcd2e5d5b90859fbbe6d97f221b5a5a63"
+    },
+    "arm_b_protectors_vetted_v41.csv": {
+      "sha256": "9f2f91432f5c5f30c8aa2abfc15245bd36b965b7a2f2a94216e5546f3b14be3c"
+    },
+    "ddi_pairwise_v41.csv": {
+      "sha256": "ef72ac218aa93f36d81a5f7f0e3793434ce473773ab9486689fe905a20538b54"
+    },
+    "hpv_missingness_multivariable_v41.csv": {
+      "sha256": "2469e1d9e6401394c39b214508bf79844364b7cfd3ebc050410f5ab357396def"
+    },
+    "hpv_subsite_concordance_v41.csv": {
+      "sha256": "cd970567db7c3cb6e7709cadd1ba49bb9c9f6fd333db1568c8991a7dae5e90ec"
+    },
+    "sensitivity_suite_v41.csv": {
+      "sha256": "546160db4fbcd4b456082016a8c2f80d92894e11052280ee0ca881f150bd571c"
+    },
+    "trial_adjudication_ctgov_v41.csv": {
+      "sha256": "37aa8b0b52a3e54df8c8c3a02b930646969b0f181bb716c8e1ed24859ead993a"
+    }
+  }
 }

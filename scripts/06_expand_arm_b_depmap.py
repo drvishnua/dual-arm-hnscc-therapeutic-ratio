@@ -1,54 +1,174 @@
-"""v4 Unified Arm B Expansion consuming 03_arm_b_filter.py + canonical regulatory registry."""
+"""v4.1 Unified Arm B Expansion & DepMap PRISM HNSCC Viability Audit."""
 
 import json
 from pathlib import Path
+import re
+import numpy as np
 import pandas as pd
+
+
+def split_tokens(val: object) -> list[str]:
+    if pd.isna(val):
+        return []
+    return [t.strip() for t in re.split(r"[;,|]", str(val)) if t.strip()]
+
+
+def run_prism_hnscc_audit(raw_dir: Path, prot_names: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    model_df = pd.read_csv(raw_dir / "Model.csv")
+    hnsc_mask = (
+        model_df["OncotreeLineage"].astype(str).str.contains("Head and Neck", case=False, na=False)
+        | model_df["OncotreePrimaryDisease"].astype(str).str.contains("Head and Neck", case=False, na=False)
+    )
+    hnsc_model_ids = set(model_df.loc[hnsc_mask, "ModelID"].dropna().astype(str).str.strip())
+
+    portal_df = pd.read_csv(raw_dir / "PortalCompounds.csv")
+    portal_df["_cname_low"] = portal_df["CompoundName"].astype(str).str.strip().str.lower()
+    portal_df["_syn_list"] = portal_df["Synonyms"].apply(lambda x: [t.lower() for t in split_tokens(x)])
+
+    prism_df = pd.read_csv(raw_dir / "primary-screen-replicate-collapsed-logfold-change.csv", index_col=0)
+    prism_hnsc = prism_df.loc[prism_df.index.isin(hnsc_model_ids)]
+    n_total_hnsc = len(prism_hnsc)
+    col_prefixes = {col: str(col).split("::")[0].strip() for col in prism_hnsc.columns}
+
+    rows = []
+    miss_rows = []
+    for drug in prot_names:
+        dlow = drug.lower()
+        match_mask = (portal_df["_cname_low"] == dlow) | portal_df["_syn_list"].apply(lambda syns: dlow in syns)
+        sids = set()
+        for raw_sids in portal_df.loc[match_mask, "SampleIDs"]:
+            for tok in split_tokens(raw_sids):
+                sids.add(tok.split(":", 1)[1].strip() if ":" in tok else tok)
+
+        matched_cols = [col for col, pref in col_prefixes.items() if pref in sids] if sids else []
+        if not matched_cols:
+            rows.append({
+                "Protector_Drug": drug,
+                "n_HNSCC_lines": 0,
+                "median_LFC": np.nan,
+                "iqr_LFC": np.nan,
+                "PRISM_Evaluable": False,
+                "PRISM_Result_Label": "No_Evaluable_Matched_HNSCC_PRISM_Result",
+            })
+            miss_rows.append({
+                "Protector_Drug": drug,
+                "Matched_PRISM_Cols": 0,
+                "Total_PRISM_HNSCC_Lines": n_total_hnsc,
+                "n_non_missing": 0,
+                "n_missing": n_total_hnsc,
+                "completeness_pct": 0.0,
+            })
+            continue
+
+        line_medians = prism_hnsc[matched_cols].median(axis=1, skipna=True)
+        non_miss = line_medians.dropna()
+        n_non_miss = int(len(non_miss))
+        med_lfc = float(non_miss.median())
+        iqr_lfc = float(non_miss.quantile(0.75) - non_miss.quantile(0.25))
+
+        if med_lfc > 0.20:
+            label = "Pro_Survival_Signal_2.5uM"
+        elif med_lfc < -0.50:
+            label = "No_Single_Agent_Pro_Survival_Signal_Cytotoxic"
+        else:
+            label = "No_Single_Agent_Pro_Survival_Signal_Neutral"
+
+        rows.append({
+            "Protector_Drug": drug,
+            "n_HNSCC_lines": n_non_miss,
+            "median_LFC": round(med_lfc, 4),
+            "iqr_LFC": round(iqr_lfc, 4),
+            "PRISM_Evaluable": True,
+            "PRISM_Result_Label": label,
+        })
+        miss_rows.append({
+            "Protector_Drug": drug,
+            "Matched_PRISM_Cols": len(matched_cols),
+            "Total_PRISM_HNSCC_Lines": n_total_hnsc,
+            "n_non_missing": n_non_miss,
+            "n_missing": n_total_hnsc - n_non_miss,
+            "completeness_pct": round(100.0 * n_non_miss / n_total_hnsc, 2),
+        })
+
+    return pd.DataFrame(rows), pd.DataFrame(miss_rows)
 
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     raw_dir = root / "raw"
     processed_dir = root / "processed"
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v4.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v41.json").read_text(encoding="utf-8"))
+    reg_prot = reg["arm_b_protectors"]
 
-    vetted_03 = pd.read_csv(processed_dir / "arm_b_protectors_vetted.csv")
-    excl_03 = pd.read_csv(processed_dir / "arm_b_protectors_excluded_log.csv")
-    has_prism = (raw_dir / "primary-screen-replicate-collapsed-logfold-change.csv").exists()
+    vetted_03 = pd.read_csv(processed_dir / "arm_b_protectors_vetted_v41.csv")
+    clin_03 = vetted_03[vetted_03["in_clinical_pool"] == True].copy()
+    clin_names = clin_03["factor"].astype(str).str.strip().tolist()
+
+    prism_df, miss_df = run_prism_hnscc_audit(raw_dir, clin_names)
+    miss_df.to_csv(processed_dir / "arm_b_prism_missingness_v41.csv", index=False)
+
+    prism_map = prism_df.set_index("Protector_Drug").to_dict(orient="index")
 
     rows = []
-    for name, meta in reg["arm_b_protectors"].items():
-        rows.append({
-            "Drug_Name": name,
-            "Entity_Type": "Drug / Compound",
-            "Clinical_Evidence_Label": meta["clinical_evidence_label"],
-            "Safety_Class": meta["safety_class"],
-            "Formulation_Route": meta["formulation_route"],
-            "Mechanism_Class": meta["mechanism_class"],
-            "PRISM_Summary_Note": meta["prism_summary"],
-            "Source": "Canonical_Registry_v4" + ("; RadBioNet" if name in set(vetted_03["factor"]) else ""),
-            "DepMap_PRISM_File_Present": has_prism,
-        })
-
-    # Include non-excluded RadBioNet gene/protein entries as reference-only rows
     for _, r in vetted_03.iterrows():
         fac = str(r["factor"]).strip()
-        if fac not in reg["arm_b_protectors"]:
+        if bool(r["in_clinical_pool"]) and fac in reg_prot:
+            meta = reg_prot[fac]
+            pm = prism_map.get(fac, {})
             rows.append({
                 "Drug_Name": fac,
+                "In_Clinical_Pool": True,
+                "Entity_Type": "Drug / Compound",
+                "Mechanism_Class": meta["mechanism_class"],
+                "Clinical_Evidence_Label": meta["clinical_evidence_label"],
+                "Evidence_Pts": meta["evidence_pts"],
+                "Automated_Pathway_Filter_Status": r["Automated_Pathway_Filter_Status"],
+                "Regulatory_Triage_Status": meta["regulatory_triage_status"],
+                "Inclusion_Disposition": meta["inclusion_disposition"],
+                "Safety_Tier_v41_Pts": meta["safety_tier_v41_pts"],
+                "Independent_Safety_Evidence": meta["independent_safety_evidence_citation"],
+                "Market_Status": meta["market_status"],
+                "Formulation_Route": meta["formulation_route"],
+                "Availability_Pts": meta["availability_pts"],
+                "Jurisdiction": meta["jurisdiction"],
+                "Source_URL_Or_SetID": meta["source_url_or_setid"],
+                "Date_Verified": meta["date_verified"],
+                "n_HNSCC_lines": pm.get("n_HNSCC_lines", 0),
+                "median_LFC": pm.get("median_LFC", np.nan),
+                "iqr_LFC": pm.get("iqr_LFC", np.nan),
+                "PRISM_Evaluable": pm.get("PRISM_Evaluable", False),
+                "PRISM_Result_Label": pm.get("PRISM_Result_Label", "No_Evaluable_Matched_HNSCC_PRISM_Result"),
+            })
+        else:
+            rows.append({
+                "Drug_Name": fac,
+                "In_Clinical_Pool": False,
                 "Entity_Type": str(r["factor_type"]),
-                "Clinical_Evidence_Label": "RadBioNet_Gene_Protein_Reference_Only",
-                "Safety_Class": str(r["filter_status"]),
-                "Formulation_Route": "Non-drug biological factor",
                 "Mechanism_Class": str(r["toxicity_endpoint"]),
-                "PRISM_Summary_Note": "Not applicable (gene/protein factor)",
-                "Source": "03_arm_b_filter_vetted",
-                "DepMap_PRISM_File_Present": has_prism,
+                "Clinical_Evidence_Label": "RadBioNet_Reference_Only",
+                "Evidence_Pts": np.nan,
+                "Automated_Pathway_Filter_Status": r["Automated_Pathway_Filter_Status"],
+                "Regulatory_Triage_Status": r["Regulatory_Triage_Status"],
+                "Inclusion_Disposition": r["Inclusion_Disposition"],
+                "Safety_Tier_v41_Pts": np.nan,
+                "Independent_Safety_Evidence": "",
+                "Market_Status": "Non_Drug_Or_Reference_Only",
+                "Formulation_Route": "Non-drug biological factor",
+                "Availability_Pts": np.nan,
+                "Jurisdiction": "",
+                "Source_URL_Or_SetID": "",
+                "Date_Verified": "",
+                "n_HNSCC_lines": np.nan,
+                "median_LFC": np.nan,
+                "iqr_LFC": np.nan,
+                "PRISM_Evaluable": False,
+                "PRISM_Result_Label": "Not_Applicable",
             })
 
     out_df = pd.DataFrame(rows)
-    out_path = processed_dir / "arm_b_expanded_vetted_v4.csv"
+    out_path = processed_dir / "arm_b_expanded_vetted_v41.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"Unified 03->06: {len(excl_03[excl_03['filter_status']=='EXCLUDED'])} excluded in 03; saved {len(out_df)} rows to {out_path}")
+    print(f"Unified 03->06 v4.1: saved {len(out_df)} rows ({int(out_df['In_Clinical_Pool'].sum())} clinical pool) to {out_path}")
 
 
 if __name__ == "__main__":

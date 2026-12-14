@@ -1,4 +1,4 @@
-"""v4 Arm A Target Validation: Paired (n=43) Wilcoxon, Unmatched (477 vs 44), BH-FDR, Continuous Cox & PH Diagnostics."""
+"""v4.1 Arm A Target Validation: Paired (n=43) Wilcoxon, Unmatched (477 vs 44), BH-FDR, and 4-Model PH Diagnostics."""
 
 from pathlib import Path
 import numpy as np
@@ -38,6 +38,23 @@ def bh_adjust(pvals: list[float]) -> list[float]:
     return out.tolist()
 
 
+def _fit_cox_with_ph(sub: pd.DataFrame, col: str, event_col: str, time_col: str) -> tuple[float, float, float, float, float]:
+    for penalizer in (0.0, 0.01):
+        try:
+            cph = CoxPHFitter(penalizer=penalizer)
+            cph.fit(sub[[time_col, event_col, col]], duration_col=time_col, event_col=event_col)
+            hr = float(np.exp(cph.params_[col]))
+            ci_low = float(np.exp(cph.confidence_intervals_.iloc[0, 0]))
+            ci_high = float(np.exp(cph.confidence_intervals_.iloc[0, 1]))
+            p_val = float(cph.summary.loc[col, "p"])
+            ph_res = proportional_hazard_test(cph, sub[[time_col, event_col, col]], time_transform="rank")
+            ph_p = float(ph_res.p_value[0])
+            return hr, ci_low, ci_high, p_val, ph_p
+        except Exception:
+            continue
+    return np.nan, np.nan, np.nan, np.nan, np.nan
+
+
 def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str, time_col: str) -> dict:
     sub = merged_df[[symbol, event_col, time_col]].copy()
     sub[symbol] = pd.to_numeric(sub[symbol], errors="coerce")
@@ -47,11 +64,13 @@ def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str,
     sub = sub[sub[time_col] > 0]
 
     n_samples = len(sub)
+    n_events = int(sub[event_col].sum()) if n_samples > 0 else 0
     empty = {
-        "n": n_samples, "lr_p": np.nan, "hr": np.nan, "cox_p": np.nan,
-        "cont_hr": np.nan, "cont_p": np.nan, "ph_p": np.nan, "ph_violated": False,
+        "n": n_samples, "events": n_events, "lr_p": np.nan,
+        "med_hr": np.nan, "med_ci_low": np.nan, "med_ci_high": np.nan, "med_p": np.nan, "med_ph_p": np.nan, "med_ph_violated": False,
+        "cont_hr": np.nan, "cont_ci_low": np.nan, "cont_ci_high": np.nan, "cont_p": np.nan, "cont_ph_p": np.nan, "cont_ph_violated": False,
     }
-    if n_samples < 4:
+    if n_samples < 4 or n_events < 1:
         return empty
 
     median_val = sub[symbol].median()
@@ -62,35 +81,25 @@ def compute_survival_stats(merged_df: pd.DataFrame, symbol: str, event_col: str,
         return empty
 
     lr_p = float(logrank_test(high[time_col], low[time_col], event_observed_A=high[event_col], event_observed_B=low[event_col]).p_value)
-
-    cox_hr = cox_p = ph_p = np.nan
-    for penalizer in (0.0, 0.01):
-        try:
-            cph = CoxPHFitter(penalizer=penalizer)
-            cph.fit(sub[[time_col, event_col, "high"]], duration_col=time_col, event_col=event_col)
-            cox_hr = float(np.exp(cph.params_["high"]))
-            cox_p = float(cph.summary.loc["high", "p"])
-            ph_res = proportional_hazard_test(cph, sub[[time_col, event_col, "high"]], time_transform="rank")
-            ph_p = float(ph_res.p_value[0])
-            break
-        except Exception:
-            continue
-
-    cont_hr = cont_p = np.nan
-    for penalizer in (0.0, 0.01):
-        try:
-            cph_c = CoxPHFitter(penalizer=penalizer)
-            cph_c.fit(sub[[time_col, event_col, symbol]], duration_col=time_col, event_col=event_col)
-            cont_hr = float(np.exp(cph_c.params_[symbol]))
-            cont_p = float(cph_c.summary.loc[symbol, "p"])
-            break
-        except Exception:
-            continue
+    med_hr, med_ci_low, med_ci_high, med_p, med_ph_p = _fit_cox_with_ph(sub, "high", event_col, time_col)
+    cont_hr, cont_ci_low, cont_ci_high, cont_p, cont_ph_p = _fit_cox_with_ph(sub, symbol, event_col, time_col)
 
     return {
-        "n": n_samples, "lr_p": lr_p, "hr": cox_hr, "cox_p": cox_p,
-        "cont_hr": cont_hr, "cont_p": cont_p, "ph_p": ph_p,
-        "ph_violated": bool(pd.notna(ph_p) and ph_p < 0.05),
+        "n": n_samples,
+        "events": n_events,
+        "lr_p": lr_p,
+        "med_hr": med_hr,
+        "med_ci_low": med_ci_low,
+        "med_ci_high": med_ci_high,
+        "med_p": med_p,
+        "med_ph_p": med_ph_p,
+        "med_ph_violated": bool(pd.notna(med_ph_p) and med_ph_p < 0.05),
+        "cont_hr": cont_hr,
+        "cont_ci_low": cont_ci_low,
+        "cont_ci_high": cont_ci_high,
+        "cont_p": cont_p,
+        "cont_ph_p": cont_ph_p,
+        "cont_ph_violated": bool(pd.notna(cont_ph_p) and cont_ph_p < 0.05),
     }
 
 
@@ -110,6 +119,8 @@ def main() -> None:
     expr_full["sample"] = expr_full["sample"].astype(str).str.strip()
     available_genes = set(expr_full["sample"])
     matched_pairs = [(f, sym) for f, sym in candidate_pairs if sym in available_genes]
+    unmapped = [(f, sym) for f, sym in candidate_pairs if sym not in available_genes]
+    print(f"Matched Arm A genes: {len(matched_pairs)} | Unmapped: {unmapped}")
 
     matched_symbols = {sym for _, sym in matched_pairs}
     expr_sub = expr_full[expr_full["sample"].isin(matched_symbols)].drop_duplicates(subset=["sample"]).set_index("sample")
@@ -117,7 +128,6 @@ def main() -> None:
     tumor_cols = [c for c in expr_sub.columns if c.endswith("-01")]
     normal_cols = [c for c in expr_sub.columns if c.endswith("-11")]
 
-    # Map by 12-char patient barcode for paired (n=43) vs unmatched (n=477) split
     tumor_by_pt = {c[:12]: c for c in tumor_cols}
     normal_by_pt = {c[:12]: c for c in normal_cols}
     paired_pts = sorted(set(tumor_by_pt) & set(normal_by_pt))
@@ -155,7 +165,6 @@ def main() -> None:
 
         os_res = compute_survival_stats(merged_df, symbol, "OS", "OS.time")
         pfi_res = compute_survival_stats(merged_df, symbol, "PFI", "PFI.time")
-        surv_ps = [p for p in (os_res["lr_p"], pfi_res["lr_p"]) if pd.notna(p)]
 
         rows.append({
             "factor": factor,
@@ -172,37 +181,50 @@ def main() -> None:
             "legacy_unpaired_ref_mean_normal": leg_mn,
             "legacy_unpaired_ref_diff": leg_mt - leg_mn,
             "legacy_unpaired_ref_mw_p": leg_mw_p,
-            "os_n": os_res["n"],
-            "os_logrank_p": os_res["lr_p"],
-            "os_cox_hr": os_res["hr"],
-            "os_cox_p": os_res["cox_p"],
+            "os_med_n": os_res["n"],
+            "os_med_events": os_res["events"],
+            "os_med_logrank_p": os_res["lr_p"],
+            "os_med_hr": os_res["med_hr"],
+            "os_med_hr_ci_low": os_res["med_ci_low"],
+            "os_med_hr_ci_high": os_res["med_ci_high"],
+            "os_med_p": os_res["med_p"],
+            "os_med_ph_p": os_res["med_ph_p"],
+            "os_med_ph_violated": os_res["med_ph_violated"],
             "os_cont_hr": os_res["cont_hr"],
+            "os_cont_hr_ci_low": os_res["cont_ci_low"],
+            "os_cont_hr_ci_high": os_res["cont_ci_high"],
             "os_cont_p": os_res["cont_p"],
-            "os_ph_p": os_res["ph_p"],
-            "os_ph_violated": os_res["ph_violated"],
-            "pfi_n": pfi_res["n"],
-            "pfi_logrank_p": pfi_res["lr_p"],
-            "pfi_cox_hr": pfi_res["hr"],
-            "pfi_cox_p": pfi_res["cox_p"],
+            "os_cont_ph_p": os_res["cont_ph_p"],
+            "os_cont_ph_violated": os_res["cont_ph_violated"],
+            "pfi_med_n": pfi_res["n"],
+            "pfi_med_events": pfi_res["events"],
+            "pfi_med_logrank_p": pfi_res["lr_p"],
+            "pfi_med_hr": pfi_res["med_hr"],
+            "pfi_med_hr_ci_low": pfi_res["med_ci_low"],
+            "pfi_med_hr_ci_high": pfi_res["med_ci_high"],
+            "pfi_med_p": pfi_res["med_p"],
+            "pfi_med_ph_p": pfi_res["med_ph_p"],
+            "pfi_med_ph_violated": pfi_res["med_ph_violated"],
             "pfi_cont_hr": pfi_res["cont_hr"],
+            "pfi_cont_hr_ci_low": pfi_res["cont_ci_low"],
+            "pfi_cont_hr_ci_high": pfi_res["cont_ci_high"],
             "pfi_cont_p": pfi_res["cont_p"],
-            "pfi_ph_p": pfi_res["ph_p"],
-            "pfi_ph_violated": pfi_res["ph_violated"],
-            "min_surv_p": min(surv_ps) if surv_ps else np.nan,
+            "pfi_cont_ph_p": pfi_res["cont_ph_p"],
+            "pfi_cont_ph_violated": pfi_res["cont_ph_violated"],
         })
 
     out_df = pd.DataFrame(rows)
     out_df["paired_wilcoxon_q_bh"] = bh_adjust(out_df["paired_wilcoxon_p"].tolist())
     out_df["unmatched_mw_q_bh"] = bh_adjust(out_df["unmatched_mw_p"].tolist())
-    out_df["os_cox_q_bh"] = bh_adjust(out_df["os_cox_p"].tolist())
+    out_df["os_med_q_bh"] = bh_adjust(out_df["os_med_p"].tolist())
     out_df["os_cont_q_bh"] = bh_adjust(out_df["os_cont_p"].tolist())
-    out_df["pfi_cox_q_bh"] = bh_adjust(out_df["pfi_cox_p"].tolist())
+    out_df["pfi_med_q_bh"] = bh_adjust(out_df["pfi_med_p"].tolist())
     out_df["pfi_cont_q_bh"] = bh_adjust(out_df["pfi_cont_p"].tolist())
 
-    out_df = out_df.sort_values(by=["min_surv_p", "paired_median_diff"], ascending=[True, False], na_position="last")
-    v4_path = processed_dir / "arm_a_validated_targets_v4.csv"
-    out_df.to_csv(v4_path, index=False)
-    print(f"Saved {len(out_df)} targets to {v4_path}")
+    out_df = out_df.sort_values(by=["os_cont_p", "paired_median_diff"], ascending=[True, False], na_position="last")
+    v41_path = processed_dir / "arm_a_validated_targets_v41.csv"
+    out_df.to_csv(v41_path, index=False)
+    print(f"Saved {len(out_df)} targets to {v41_path}")
 
 
 if __name__ == "__main__":

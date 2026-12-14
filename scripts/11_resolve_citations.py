@@ -10,10 +10,12 @@ def verify_only(qmd_path: Path, bib_path: Path) -> int:
     qmd_txt = qmd_path.read_text(encoding="utf-8")
     bib_txt = bib_path.read_text(encoding="utf-8")
     cites = sorted(set(re.findall(r"@([A-Za-z0-9_]+)", qmd_txt)))
-    missing = [c for c in cites if f"{{{c}," not in bib_txt]
-    print(f"Verified {len(cites)} cited keys in {qmd_path.name} against {bib_path.name}. Missing: {missing}")
-    if missing:
-        print("ERROR: Missing BibTeX keys:", missing, file=sys.stderr)
+    bib_keys = sorted(set(re.findall(r"@\w+\{([^,]+),", bib_txt)))
+    missing = [c for c in cites if c not in bib_keys]
+    unused = [b for b in bib_keys if b not in cites]
+    print(f"Verified {len(cites)} cited keys in {qmd_path.name} against {bib_path.name}. Missing: {missing} | Unused: {unused}")
+    if missing or unused:
+        print(f"ERROR: Missing={missing}, Unused={unused}", file=sys.stderr)
         return 1
     return 0
 
@@ -22,7 +24,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify-only", action="store_true", default=True, help="Verify cited keys without modifying references.bib (default)")
     parser.add_argument("--live-resolve", action="store_true", help="Check for unresolved [CITE: ...] tags")
-    parser.add_argument("--qmd", default="outputs/manuscript_blinded_v4.qmd")
+    parser.add_argument("--qmd", default="outputs/manuscript_blinded_v41.qmd")
     parser.add_argument("--bib", default="outputs/references.bib")
     args = parser.parse_args()
 

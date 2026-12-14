@@ -49,7 +49,7 @@ def insert_section_break_before_or_after(element, landscape: bool) -> None:
 
 
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v4.docx")
+    doc_path = Path("outputs/manuscript_blinded_v41.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata
@@ -61,14 +61,16 @@ def main() -> None:
     for para in doc.paragraphs:
         for run in para.runs:
             run.font.name = "Calibri"
+        if para.paragraph_format.space_after and para.paragraph_format.space_after > Pt(6):
+            para.paragraph_format.space_after = Pt(4)
 
     for sec in doc.sections:
         sec.left_margin = Inches(0.85)
         sec.right_margin = Inches(0.85)
 
-    # Format Table 1 (Portrait, 9 cols, ~6.8 in)
+    # Format Table 1 (Portrait, 10 cols, ~6.75 in)
     if len(doc.tables) >= 1:
-        set_table_formatting(doc.tables[0], [0.55, 0.70, 0.75, 0.75, 1.00, 0.60, 0.65, 0.85, 0.95], font_pt=8.0)
+        set_table_formatting(doc.tables[0], [0.50, 0.62, 0.68, 0.68, 0.90, 0.72, 0.56, 0.88, 0.56, 0.65], font_pt=7.5)
 
     # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 3:
@@ -82,8 +84,8 @@ def main() -> None:
         # End landscape section right after Table 3
         insert_section_break_before_or_after(t3_el, landscape=True)
 
-        set_table_formatting(doc.tables[1], [1.15, 2.25, 1.05, 1.55, 2.15, 1.75], font_pt=9.0)
-        set_table_formatting(doc.tables[2], [0.50, 1.65, 1.25, 0.80, 1.05, 0.85, 0.85, 1.25, 1.10], font_pt=9.0)
+        set_table_formatting(doc.tables[1], [1.15, 2.25, 1.35, 1.45, 1.45, 2.15], font_pt=9.0)
+        set_table_formatting(doc.tables[2], [0.48, 1.65, 1.25, 0.80, 1.05, 0.85, 0.85, 1.25, 1.12], font_pt=9.0)
 
     doc.save(doc_path)
     print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")
