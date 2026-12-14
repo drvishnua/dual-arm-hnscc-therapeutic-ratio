@@ -1,53 +1,37 @@
-# Dual-Arm Therapeutic Ratio Drug Screen in HNSCC
+# Dual-Arm HNSCC Therapeutic Ratio Screen (v4)
 
-A reproducible computational prioritization pipeline coupling **Arm A (tumor radiosensitization)** with **Arm B (normal-tissue oral mucositis protection)** in head and neck squamous cell carcinoma (HNSCC).
+A reproducible, offline-replayable computational prioritization pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitization targets (Arm A) with oral mucositis protectors/mitigators (Arm B).
 
-## Pipeline Overview
-
-| Script | Stage | Key Output(s) |
-|---|---|---|
-| `scripts/00_inspect_raw.py` | Raw data schema inspection | Terminal preview |
-| `scripts/01_arm_a_targets.py` | TCGA-HNSC bulk differential expression & OS/PFI survival validation ($n=520$ tumor, $n=44$ normal) | `processed/arm_a_validated_targets.csv` |
-| `scripts/02_arm_a_drugs.py` | DGIdb 5.0 inhibitory drug–gene mapping | `processed/arm_a_sensitizer_drugs.csv` |
-| `scripts/03_arm_b_filter.py` | Initial Arm B anti-tumor-shielding filter (RadBioNet + DGIdb + ROS guardrails) | `processed/arm_b_protectors_vetted.csv`, `processed/arm_b_protectors_excluded_log.csv` |
-| `scripts/04_trial_check_and_matrix.py` | Pilot ClinicalTrials.gov v2 gap check ($5 \times 8$ matrix) | `outputs/pilot_therapeutic_ratio_matrix.csv` |
-| `scripts/05_hpv_stratified_tcga.py` | HPV-stratified TCGA-HNSC survival ($n=80$ HPV-negative, $n=41$ HPV-positive) | `processed/arm_a_hpv_stratified.csv` |
-| `scripts/06_expand_arm_b_depmap.py` | Arm B Tier 1/Tier 2 expansion & DepMap check | `processed/arm_b_expanded_vetted.csv` |
-| `scripts/07_ddi_and_ctri.py` | Regulatory audit (excluding withdrawn mobocertinib), PK/CYP450 DDI screen & CTRI check ($6 \times 8$ matrix) | `outputs/manuscript_therapeutic_ratio_matrix.csv` |
-| `scripts/08_score_and_plot.py` | Initial 0–100 composite score & heatmap | `outputs/final_scored_matrix.csv`, `outputs/fig1_therapeutic_ratio_heatmap.png` |
-| `scripts/09_tighten_depmap_and_score.py` | DepMap PRISM HNSCC viability screen ($n=28$ lines) + tightened 0–100 score & Heatmap v2 | `outputs/final_scored_matrix_v2.csv`, `outputs/fig1_therapeutic_ratio_heatmap_v2.png` |
-| `scripts/10_plot_fig2_validation.py` | Dual-arm validation Figure 2 (Arm A OS forest plot + Arm B PRISM boxplots) | `processed/fig2a_arm_a_forest_data.csv`, `outputs/fig2_dual_arm_validation.png` |
-| `scripts/11_resolve_citations.py` | Automated PubMed E-utilities + Crossref BibTeX citation resolver | `outputs/references.bib`, `processed/citation_resolution_map.csv` |
-
-## Raw Data Sources (Download Separately)
-
-Large raw files are excluded in `.gitignore`. Place the following free public datasets in `raw/` before running:
-
-1. **RadBioNet** (`radbionet_hnscc_radioresistance.csv`, `radbionet_mucositis.csv`, `radbionet_protectors.csv`) — included in `raw/`.
-2. **TCGA-HNSC (UCSC Xena)**: `HiSeqV2.gz`, `HNSC_survival.txt`, `HNSC_clinicalMatrix.tsv` from [UCSC Xena TCGA-HNSC](https://xenabrowser.net/datapages/?cohort=TCGA%20Head%20and%20Neck%20Cancer%20(HNSC)).
-3. **DepMap PRISM Repurposing Primary Screen**: `Model.csv`, `PortalCompounds.csv`, `primary-screen-replicate-collapsed-logfold-change.csv` from [DepMap Portal](https://depmap.org/portal/download/all/).
-
-## Reproduction
+## Offline-Replayable v4 Pipeline
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+.venv\Scripts\activate  # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
+python scripts/00_inspect_raw.py
 python scripts/01_arm_a_targets.py
-python scripts/02_arm_a_drugs.py
+python scripts/02_arm_a_drugs.py --offline
 python scripts/03_arm_b_filter.py
-python scripts/04_trial_check_and_matrix.py
 python scripts/05_hpv_stratified_tcga.py
 python scripts/06_expand_arm_b_depmap.py
-python scripts/07_ddi_and_ctri.py
+python scripts/07_ddi_and_ctri.py --offline
 python scripts/09_tighten_depmap_and_score.py
-python scripts/10_plot_fig2_validation.py
-python scripts/11_resolve_citations.py
+python scripts/09b_sensitivity_analysis.py
 ```
 
-To render the manuscript (`outputs/manuscript_draft.qmd`) to Word (`.docx`) using Quarto:
+*(Omit `--offline` on `02_arm_a_drugs.py` or `07_ddi_and_ctri.py` to refresh frozen JSON snapshots in `raw/api_snapshots/`. Legacy pilot/v2 scripts are archived in `scripts/legacy/`.)*
 
-```bash
-quarto render outputs/manuscript_draft.qmd --to docx
-```
+## External Dependencies & Raw Datasets
+
+- **Quarto CLI:** `1.11.9` (external dependency for rendering `.qmd` manuscripts to `.docx`/`.pdf`).
+- **Raw Datasets** (large files excluded via `.gitignore`; checksums recorded in `docs/DATA_PROVENANCE_MANIFEST.json`):
+  - RadBioNet (`radbionet_hnscc_radioresistance.csv`, `radbionet_mucositis.csv`, `radbionet_protectors.csv`)
+  - TCGA-HNSC via UCSC Xena (`HiSeqV2.gz`, `HNSC_survival.txt`, `HNSC_clinicalMatrix.tsv`)
+  - DepMap PRISM Repurposing (`Model.csv`, `PortalCompounds.csv`, `primary-screen-replicate-collapsed-logfold-change.csv`)
+
+## Documentation
+
+- Pipeline evolution and v1–v4 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
+- Canonical regulatory/formulation registry: `config/arm_a_b_regulatory_registry_v4.json`
+- Data provenance & SHA-256 manifest: `docs/DATA_PROVENANCE_MANIFEST.json`

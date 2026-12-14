@@ -5,3 +5,4 @@ lifelines==0.30.3
 requests==2.34.2
 matplotlib==3.11.2
 seaborn==0.13.2
+python-docx==1.2.0

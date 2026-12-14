@@ -1,5 +1,6 @@
-"""Map priority Arm A HNSCC targets to repurposable inhibitors via DGIdb 5.0 with frozen API snapshot."""
+"""v4 Arm A Drug Mapping via DGIdb 5.0 with --offline frozen-snapshot replay."""
 
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -33,31 +34,42 @@ QUERY = """query($names: [String!]!) {
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true", help="Replay latest frozen DGIdb snapshot from raw/api_snapshots/")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parent.parent
     processed_dir = root / "processed"
     snap_dir = root / "raw" / "api_snapshots"
     snap_dir.mkdir(parents=True, exist_ok=True)
 
-    df = pd.read_csv(processed_dir / "arm_a_validated_targets.csv")
-    priority_df = df[(df["os_cox_hr"] > 1.0) | ((df["tumor_minus_normal"] > 0.5) & (df["mw_p"] < 0.01))]
+    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v4.csv")
+    priority_df = df[(df["os_cox_hr"] > 1.0) | ((df["unmatched_median_diff"] > 0.5) & (df["unmatched_mw_p"] < 0.01))]
     priority_genes = set(priority_df["symbol"].dropna().astype(str).tolist())
     priority_genes.update(["AKT1", "EGFR", "IL6", "CA9", "PRKDC", "HIF1A", "ATM", "ATR", "CHEK1"])
     priority_list = sorted(priority_genes)
 
-    variables = {"names": priority_list}
-    resp = requests.post(DGIDB_URL, json={"query": QUERY, "variables": variables}, timeout=30)
-    resp.raise_for_status()
-    data = resp.json()
-    if data.get("errors"):
-        raise RuntimeError(f"DGIdb GraphQL errors: {data['errors']}")
-
-    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    snap_path = snap_dir / f"dgidb_arm_a_genes_{ts}.json"
-    snap_path.write_text(
-        json.dumps({"queried_at_utc": ts, "url": DGIDB_URL, "query": QUERY, "variables": variables, "response": data}, indent=2),
-        encoding="utf-8",
-    )
-    print(f"Saved DGIdb 5.0 snapshot to {snap_path}")
+    if args.offline:
+        snaps = sorted(snap_dir.glob("dgidb_arm_a_genes_*.json"))
+        if not snaps:
+            raise FileNotFoundError("No frozen DGIdb snapshot found in raw/api_snapshots/ for --offline mode.")
+        snap_path = snaps[-1]
+        data = json.loads(snap_path.read_text(encoding="utf-8"))["response"]
+        print(f"Offline replay: loaded {snap_path.name}")
+    else:
+        variables = {"names": priority_list}
+        resp = requests.post(DGIDB_URL, json={"query": QUERY, "variables": variables}, timeout=30)
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("errors"):
+            raise RuntimeError(f"DGIdb GraphQL errors: {data['errors']}")
+        ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        snap_path = snap_dir / f"dgidb_arm_a_genes_{ts}.json"
+        snap_path.write_text(
+            json.dumps({"queried_at_utc": ts, "url": DGIDB_URL, "query": QUERY, "variables": variables, "response": data}, indent=2),
+            encoding="utf-8",
+        )
+        print(f"Saved DGIdb 5.0 snapshot to {snap_path}")
 
     interactions = []
     for node in (data.get("data") or {}).get("genes", {}).get("nodes", []):

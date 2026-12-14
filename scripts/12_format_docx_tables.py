@@ -1,42 +1,92 @@
-"""Post-process outputs/manuscript_blinded_v3.docx for clean table widths and 9pt font."""
+"""Post-process outputs/manuscript_blinded_v4.docx: Calibri font, true landscape Tables 2-3, cantSplit/tblHeader, blank author metadata."""
 
 from pathlib import Path
 from docx import Document
+from docx.enum.section import WD_ORIENT, WD_SECTION
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 
-def set_col_widths(table, widths_in: list[float], font_pt: float = 8.5) -> None:
+def set_table_formatting(table, widths_in: list[float], font_pt: float = 8.5) -> None:
     table.autofit = False
-    for row in table.rows:
-        for idx, cell in enumerate(row.cells):
-            if idx < len(widths_in):
-                cell.width = Inches(widths_in[idx])
+    for r_idx, row in enumerate(table.rows):
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+        if r_idx == 0:
+            trPr.append(OxmlElement("w:tblHeader"))
+        for c_idx, cell in enumerate(row.cells):
+            if c_idx < len(widths_in):
+                cell.width = Inches(widths_in[c_idx])
             for para in cell.paragraphs:
                 for run in para.runs:
+                    run.font.name = "Calibri"
                     run.font.size = Pt(font_pt)
 
 
+def insert_section_break_before_or_after(element, landscape: bool) -> None:
+    p = OxmlElement("w:p")
+    pPr = OxmlElement("w:pPr")
+    sectPr = OxmlElement("w:sectPr")
+    pgSz = OxmlElement("w:pgSz")
+    if landscape:
+        pgSz.set(qn("w:w"), str(int(11.0 * 1440)))
+        pgSz.set(qn("w:h"), str(int(8.5 * 1440)))
+        pgSz.set(qn("w:orient"), "landscape")
+    else:
+        pgSz.set(qn("w:w"), str(int(8.5 * 1440)))
+        pgSz.set(qn("w:h"), str(int(11.0 * 1440)))
+        pgSz.set(qn("w:orient"), "portrait")
+    pgMar = OxmlElement("w:pgMar")
+    margin_twips = str(int(0.55 * 1440)) if landscape else str(int(0.85 * 1440))
+    for side in ("top", "bottom", "left", "right"):
+        pgMar.set(qn(f"w:{side}"), margin_twips)
+    sectPr.append(pgSz)
+    sectPr.append(pgMar)
+    pPr.append(sectPr)
+    p.append(pPr)
+    element.addnext(p)
+
+
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v3.docx")
+    doc_path = Path("outputs/manuscript_blinded_v4.docx")
     doc = Document(doc_path)
 
-    # Widen page margins slightly (0.65 in) so 6.5 -> 7.2 in usable width
-    for sec in doc.sections:
-        sec.left_margin = Inches(0.65)
-        sec.right_margin = Inches(0.65)
+    # Clear blinding metadata
+    doc.core_properties.author = ""
+    doc.core_properties.last_modified_by = ""
+    doc.core_properties.comments = ""
 
-    # Table 1 (8 cols, total ~7.2 in)
+    # Standardize font to Calibri on all body paragraphs
+    for para in doc.paragraphs:
+        for run in para.runs:
+            run.font.name = "Calibri"
+
+    for sec in doc.sections:
+        sec.left_margin = Inches(0.85)
+        sec.right_margin = Inches(0.85)
+
+    # Format Table 1 (Portrait, 9 cols, ~6.8 in)
     if len(doc.tables) >= 1:
-        set_col_widths(doc.tables[0], [0.65, 0.75, 0.85, 1.15, 0.65, 1.05, 0.95, 1.15], font_pt=8.5)
-    # Table 2 (7 cols, total ~7.2 in)
-    if len(doc.tables) >= 2:
-        set_col_widths(doc.tables[1], [0.95, 1.75, 0.55, 1.35, 0.65, 0.95, 1.00], font_pt=8.0)
-    # Table 3 (8 cols, total ~7.2 in)
+        set_table_formatting(doc.tables[0], [0.55, 0.70, 0.75, 0.75, 1.00, 0.60, 0.65, 0.85, 0.95], font_pt=8.0)
+
+    # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 3:
-        set_col_widths(doc.tables[2], [0.40, 1.15, 0.95, 1.45, 0.60, 0.60, 1.15, 0.90], font_pt=8.0)
+        t2_el = doc.tables[1]._tbl
+        t3_el = doc.tables[2]._tbl
+        # Find paragraph right before Table 2 (its caption) to start landscape after the preceding paragraph
+        prev_el = t2_el.getprevious()
+        if prev_el is not None and prev_el.getprevious() is not None:
+            # End portrait section right before Table 2's caption
+            insert_section_break_before_or_after(prev_el.getprevious(), landscape=False)
+        # End landscape section right after Table 3
+        insert_section_break_before_or_after(t3_el, landscape=True)
+
+        set_table_formatting(doc.tables[1], [1.15, 2.25, 1.05, 1.55, 2.15, 1.75], font_pt=9.0)
+        set_table_formatting(doc.tables[2], [0.50, 1.65, 1.25, 0.80, 1.05, 0.85, 0.85, 1.25, 1.10], font_pt=9.0)
 
     doc.save(doc_path)
-    print(f"Formatted {len(doc.tables)} tables in {doc_path}")
+    print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")
 
 
 if __name__ == "__main__":

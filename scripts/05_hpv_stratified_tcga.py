@@ -1,10 +1,10 @@
-"""Upgrade 1: HPV-Stratified Arm A Survival with BH-FDR & HPV-Missingness Sensitivity."""
+"""v4 HPV Concordance Stratification & Missingness Sensitivity."""
 
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from lifelines import CoxPHFitter
-from lifelines.statistics import logrank_test
+from lifelines.statistics import logrank_test, proportional_hazard_test
 from scipy.stats import false_discovery_control
 
 
@@ -17,7 +17,7 @@ def bh_adjust(pvals: list[float]) -> list[float]:
     return out.tolist()
 
 
-def compute_survival_stats(df: pd.DataFrame, symbol: str, event_col: str, time_col: str) -> tuple[int, float, float, float]:
+def compute_survival_stats(df: pd.DataFrame, symbol: str, event_col: str, time_col: str) -> dict:
     sub = df[[symbol, event_col, time_col]].copy()
     sub[symbol] = pd.to_numeric(sub[symbol], errors="coerce")
     sub[event_col] = pd.to_numeric(sub[event_col], errors="coerce")
@@ -26,31 +26,51 @@ def compute_survival_stats(df: pd.DataFrame, symbol: str, event_col: str, time_c
     sub = sub[sub[time_col] > 0]
 
     n_samples = len(sub)
+    empty = {"n": n_samples, "lr_p": np.nan, "hr": np.nan, "cox_p": np.nan, "ph_p": np.nan, "ph_violated": False}
     if n_samples < 6:
-        return n_samples, np.nan, np.nan, np.nan
+        return empty
 
     med = sub[symbol].median()
     sub["high"] = (sub[symbol] >= med).astype(int)
     high = sub[sub["high"] == 1]
     low = sub[sub["high"] == 0]
     if high.empty or low.empty or sub["high"].nunique() < 2:
-        return n_samples, np.nan, np.nan, np.nan
+        return empty
 
     lr_p = float(logrank_test(high[time_col], low[time_col], event_observed_A=high[event_col], event_observed_B=low[event_col]).p_value)
-    cox_hr = cox_p = np.nan
+    cox_hr = cox_p = ph_p = np.nan
     for penalizer in (0.0, 0.01):
         try:
             cph = CoxPHFitter(penalizer=penalizer)
             cph.fit(sub[[time_col, event_col, "high"]], duration_col=time_col, event_col=event_col)
             cox_hr = float(np.exp(cph.params_["high"]))
             cox_p = float(cph.summary.loc["high", "p"])
+            ph_res = proportional_hazard_test(cph, sub[[time_col, event_col, "high"]], time_transform="rank")
+            ph_p = float(ph_res.p_value[0])
             break
         except Exception:
             continue
-    return n_samples, lr_p, cox_hr, cox_p
+    return {
+        "n": n_samples, "lr_p": lr_p, "hr": cox_hr, "cox_p": cox_p,
+        "ph_p": ph_p, "ph_violated": bool(pd.notna(ph_p) and ph_p < 0.05),
+    }
 
 
-def classify_hpv(row: pd.Series) -> str | None:
+def classify_hpv_concordance(row: pd.Series) -> str | None:
+    p16 = str(row.get("hpv_status_by_p16_testing") or "").strip()
+    ish = str(row.get("hpv_status_by_ish_testing") or "").strip()
+    p16_pos, p16_neg = p16 == "Positive", p16 == "Negative"
+    ish_pos, ish_neg = ish == "Positive", ish == "Negative"
+    if (p16_pos and ish_neg) or (p16_neg and ish_pos):
+        return "Discordant_p16_ISH"
+    if p16_pos or ish_pos:
+        return "Concordant_HPV_Positive"
+    if p16_neg or ish_neg:
+        return "Concordant_HPV_Negative"
+    return None
+
+
+def classify_hpv_legacy_or(row: pd.Series) -> str | None:
     p16 = str(row.get("hpv_status_by_p16_testing") or "").strip()
     ish = str(row.get("hpv_status_by_ish_testing") or "").strip()
     if p16 == "Positive" or ish == "Positive":
@@ -66,7 +86,7 @@ def main() -> None:
     processed_dir = root / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
 
-    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets.csv")
+    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v4.csv")
     symbols = targets_df["symbol"].dropna().astype(str).str.strip().tolist()
     factor_map = dict(zip(targets_df["symbol"], targets_df["factor"]))
 
@@ -86,79 +106,95 @@ def main() -> None:
     clin_df = pd.read_csv(raw_dir / "HNSC_clinicalMatrix.tsv", sep="\t").rename(columns={"sampleID": "sample"})
     clin_df["sample"] = clin_df["sample"].astype(str).str.strip()
     clin_df = clin_df[clin_df["sample"].str.endswith("-01")].drop_duplicates(subset=["sample"])
-    clin_df["hpv_status"] = clin_df.apply(classify_hpv, axis=1)
+    clin_df["hpv_concordance"] = clin_df.apply(classify_hpv_concordance, axis=1)
+    clin_df["hpv_legacy_or"] = clin_df.apply(classify_hpv_legacy_or, axis=1)
 
-    bulk = expr_t.merge(surv_df, on="sample", how="inner").merge(clin_df[["sample", "hpv_status"]], on="sample", how="left")
-    bulk["hpv_annotated"] = bulk["hpv_status"].notna().astype(int)
+    bulk = expr_t.merge(surv_df, on="sample", how="inner").merge(
+        clin_df[["sample", "hpv_concordance", "hpv_legacy_or"]], on="sample", how="left"
+    )
+    print("HPV Concordance Counts (all primary -01 merged):", bulk["hpv_concordance"].value_counts(dropna=False).to_dict())
 
-    # HPV missing-status sensitivity analysis (annotated n=121 vs unannotated n=398)
+    # Missingness sensitivity (annotated n=121 vs unannotated n=398)
+    bulk["hpv_annotated"] = bulk["hpv_concordance"].notna().astype(int)
     miss_rows = []
     for ep_event, ep_time in [("OS", "OS.time"), ("PFI", "PFI.time")]:
         sub = bulk[["hpv_annotated", ep_event, ep_time]].dropna()
         sub = sub[sub[ep_time] > 0]
-        ann = sub[sub["hpv_annotated"] == 1]
-        unann = sub[sub["hpv_annotated"] == 0]
+        ann, unann = sub[sub["hpv_annotated"] == 1], sub[sub["hpv_annotated"] == 0]
         lr_p = float(logrank_test(ann[ep_time], unann[ep_time], event_observed_A=ann[ep_event], event_observed_B=unann[ep_event]).p_value)
         cph = CoxPHFitter()
         cph.fit(sub[[ep_time, ep_event, "hpv_annotated"]], duration_col=ep_time, event_col=ep_event)
         miss_rows.append({
             "endpoint": ep_event,
-            "n_annotated": len(ann),
-            "events_annotated": int(ann[ep_event].sum()),
-            "n_unannotated": len(unann),
-            "events_unannotated": int(unann[ep_event].sum()),
+            "n_annotated": len(ann), "events_annotated": int(ann[ep_event].sum()),
+            "n_unannotated": len(unann), "events_unannotated": int(unann[ep_event].sum()),
             "logrank_p": lr_p,
             "cox_hr_annotated_vs_unannotated": float(np.exp(cph.params_["hpv_annotated"])),
             "cox_p": float(cph.summary.loc["hpv_annotated", "p"]),
         })
-    miss_df = pd.DataFrame(miss_rows)
-    miss_path = processed_dir / "hpv_missingness_sensitivity.csv"
-    miss_df.to_csv(miss_path, index=False)
-    print(f"Saved HPV missingness sensitivity to {miss_path}")
+    pd.DataFrame(miss_rows).to_csv(processed_dir / "hpv_missingness_sensitivity.csv", index=False)
 
-    merged = bulk[bulk["hpv_status"].notna()]
-    neg_df = merged[merged["hpv_status"] == "HPV_Negative"]
-    pos_df = merged[merged["hpv_status"] == "HPV_Positive"]
+    neg_conc = bulk[bulk["hpv_concordance"] == "Concordant_HPV_Negative"]
+    pos_conc = bulk[bulk["hpv_concordance"] == "Concordant_HPV_Positive"]
+    neg_leg = bulk[bulk["hpv_legacy_or"] == "HPV_Negative"]
+    pos_leg = bulk[bulk["hpv_legacy_or"] == "HPV_Positive"]
 
     rows = []
+    sens_rows = []
     for sym in symbols:
-        neg_os_n, neg_os_lr, neg_os_hr, neg_os_cox_p = compute_survival_stats(neg_df, sym, "OS", "OS.time")
-        neg_pfi_n, neg_pfi_lr, neg_pfi_hr, neg_pfi_cox_p = compute_survival_stats(neg_df, sym, "PFI", "PFI.time")
-        pos_os_n, pos_os_lr, pos_os_hr, pos_os_cox_p = compute_survival_stats(pos_df, sym, "OS", "OS.time")
-        pos_pfi_n, pos_pfi_lr, pos_pfi_hr, pos_pfi_cox_p = compute_survival_stats(pos_df, sym, "PFI", "PFI.time")
-        neg_ps = [p for p in (neg_os_lr, neg_pfi_lr) if pd.notna(p)]
+        nc_os = compute_survival_stats(neg_conc, sym, "OS", "OS.time")
+        nc_pfi = compute_survival_stats(neg_conc, sym, "PFI", "PFI.time")
+        pc_os = compute_survival_stats(pos_conc, sym, "OS", "OS.time")
+        pc_pfi = compute_survival_stats(pos_conc, sym, "PFI", "PFI.time")
+
+        nl_os = compute_survival_stats(neg_leg, sym, "OS", "OS.time")
+        nl_pfi = compute_survival_stats(neg_leg, sym, "PFI", "PFI.time")
 
         rows.append({
             "factor": factor_map.get(sym, sym),
             "symbol": sym,
-            "hpv_neg_os_n": neg_os_n,
-            "hpv_neg_os_lr_p": neg_os_lr,
-            "hpv_neg_os_hr": neg_os_hr,
-            "hpv_neg_os_cox_p": neg_os_cox_p,
-            "hpv_neg_pfi_n": neg_pfi_n,
-            "hpv_neg_pfi_lr_p": neg_pfi_lr,
-            "hpv_neg_pfi_hr": neg_pfi_hr,
-            "hpv_neg_pfi_cox_p": neg_pfi_cox_p,
-            "hpv_neg_min_p": min(neg_ps) if neg_ps else np.nan,
-            "hpv_pos_os_n": pos_os_n,
-            "hpv_pos_os_lr_p": pos_os_lr,
-            "hpv_pos_os_hr": pos_os_hr,
-            "hpv_pos_os_cox_p": pos_os_cox_p,
-            "hpv_pos_pfi_n": pos_pfi_n,
-            "hpv_pos_pfi_lr_p": pos_pfi_lr,
-            "hpv_pos_pfi_hr": pos_pfi_hr,
-            "hpv_pos_pfi_cox_p": pos_pfi_cox_p,
+            "hpv_neg_concordant_os_n": nc_os["n"],
+            "hpv_neg_concordant_os_lr_p": nc_os["lr_p"],
+            "hpv_neg_concordant_os_hr": nc_os["hr"],
+            "hpv_neg_concordant_os_cox_p": nc_os["cox_p"],
+            "hpv_neg_concordant_os_ph_p": nc_os["ph_p"],
+            "hpv_neg_concordant_os_ph_violated": nc_os["ph_violated"],
+            "hpv_neg_concordant_pfi_n": nc_pfi["n"],
+            "hpv_neg_concordant_pfi_lr_p": nc_pfi["lr_p"],
+            "hpv_neg_concordant_pfi_hr": nc_pfi["hr"],
+            "hpv_neg_concordant_pfi_cox_p": nc_pfi["cox_p"],
+            "hpv_neg_concordant_pfi_ph_p": nc_pfi["ph_p"],
+            "hpv_neg_concordant_pfi_ph_violated": nc_pfi["ph_violated"],
+            "hpv_pos_concordant_os_n": pc_os["n"],
+            "hpv_pos_concordant_os_hr": pc_os["hr"],
+            "hpv_pos_concordant_os_cox_p": pc_os["cox_p"],
+            "hpv_pos_concordant_pfi_n": pc_pfi["n"],
+            "hpv_pos_concordant_pfi_hr": pc_pfi["hr"],
+            "hpv_pos_concordant_pfi_cox_p": pc_pfi["cox_p"],
+        })
+        sens_rows.append({
+            "symbol": sym,
+            "concordant_neg_os_n": nc_os["n"],
+            "concordant_neg_os_hr": nc_os["hr"],
+            "concordant_neg_os_p": nc_os["cox_p"],
+            "legacy_or_neg_os_n": nl_os["n"],
+            "legacy_or_neg_os_hr": nl_os["hr"],
+            "legacy_or_neg_os_p": nl_os["cox_p"],
+            "concordant_neg_pfi_hr": nc_pfi["hr"],
+            "legacy_or_neg_pfi_hr": nl_pfi["hr"],
         })
 
     out_df = pd.DataFrame(rows)
-    out_df["hpv_neg_os_q_bh"] = bh_adjust(out_df["hpv_neg_os_cox_p"].tolist())
-    out_df["hpv_neg_pfi_q_bh"] = bh_adjust(out_df["hpv_neg_pfi_cox_p"].tolist())
-    out_df["hpv_pos_os_q_bh"] = bh_adjust(out_df["hpv_pos_os_cox_p"].tolist())
-    out_df["hpv_pos_pfi_q_bh"] = bh_adjust(out_df["hpv_pos_pfi_cox_p"].tolist())
-    out_df = out_df.sort_values(by="hpv_neg_min_p", ascending=True, na_position="last")
-    out_path = processed_dir / "arm_a_hpv_stratified.csv"
-    out_df.to_csv(out_path, index=False)
-    print(f"Saved {len(out_df)} HPV-stratified targets with BH-FDR to {out_path}")
+    out_df["hpv_neg_concordant_os_q_bh"] = bh_adjust(out_df["hpv_neg_concordant_os_cox_p"].tolist())
+    out_df["hpv_neg_concordant_pfi_q_bh"] = bh_adjust(out_df["hpv_neg_concordant_pfi_cox_p"].tolist())
+    out_df["hpv_pos_concordant_os_q_bh"] = bh_adjust(out_df["hpv_pos_concordant_os_cox_p"].tolist())
+    out_df["hpv_pos_concordant_pfi_q_bh"] = bh_adjust(out_df["hpv_pos_concordant_pfi_cox_p"].tolist())
+    out_df.to_csv(processed_dir / "arm_a_hpv_stratified_v4.csv", index=False)
+
+    sens_df = pd.DataFrame(sens_rows)
+    sens_df["concordant_neg_os_q_bh"] = out_df["hpv_neg_concordant_os_q_bh"]
+    sens_df.to_csv(processed_dir / "hpv_concordance_sensitivity_v4.csv", index=False)
+    print(f"Saved arm_a_hpv_stratified_v4.csv and hpv_concordance_sensitivity_v4.csv")
 
 
 if __name__ == "__main__":

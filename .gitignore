@@ -7,6 +7,8 @@ outputs/cover_letter*.md
 outputs/highlights*.md
 outputs/references.bib
 outputs/vancouver.csl
+outputs/archive_v1_v3/
+processed/archive_v1_v3/
 
 # Large raw data files (download separately — see README.md)
 raw/*.gz

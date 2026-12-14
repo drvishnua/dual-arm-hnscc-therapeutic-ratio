@@ -63,7 +63,7 @@ def main() -> None:
     prot_df = pd.read_csv(raw_dir / "radbionet_protectors.csv")
     muc_df = pd.read_csv(raw_dir / "radbionet_mucositis.csv")
     rr_df = pd.read_csv(raw_dir / "radbionet_hnscc_radioresistance.csv")
-    arm_a_df = pd.read_csv(processed_dir / "arm_a_validated_targets.csv")
+    arm_a_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v4.csv")
 
     print("Unique Factor types in radbionet_protectors.csv:", prot_df["Factor type"].dropna().unique().tolist())
     print("Unique Factor types in radbionet_mucositis.csv:", muc_df["Factor type"].dropna().unique().tolist())

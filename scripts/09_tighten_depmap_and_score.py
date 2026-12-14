@@ -1,44 +1,10 @@
-"""Remediated v3 Scoring: DepMap/PRISM HNSCC Check, Regulatory Reclassification & Exploratory Prioritization Index."""
+"""v4 Exploratory Prioritization Index (0-100) + PRISM HNSCC Missingness Audit."""
 
+import json
 from pathlib import Path
 import re
 import numpy as np
 import pandas as pd
-
-ARM_B_DRUGS = [
-    "Benzydamine",
-    "Melatonin",
-    "Pentoxifylline",
-    "Amifostine",
-    "Palifermin",
-    "Avasopasem",
-    "BMX-001",
-    "Curcumin",
-]
-
-# Verified regulatory & mechanistic classifications
-ARM_B_REGULATORY_CLASS = {
-    "Benzydamine": ("PASS_PRISM_SCREENED", 25),
-    "Pentoxifylline": ("PASS_PRISM_SCREENED", 25),
-    "Avasopasem": ("PASS_UNSCREENED_PRISM", 15),
-    "BMX-001": ("PASS_UNSCREENED_PRISM", 15),
-    "Melatonin": ("CAUTION_ANTIOXIDANT_ROS", 12),
-    "Curcumin": ("CAUTION_ROS_SCAVENGER", 12),
-    "Amifostine": ("REGULATORY_CONTRAINDICATED_DEF_RT", 0),
-    "Palifermin": ("REGULATORY_OFFLABEL_HIGH_RISK", 0),
-}
-
-# Clinical Evidence Quality Tiers (replacing raw ClinicalTrials.gov counts)
-ARM_B_EVIDENCE_TIER = {
-    "Benzydamine": ("MASCC/ISOO_Guideline_Recommended", 15),
-    "Avasopasem": ("Phase_II_III_HNSCC_RCT", 10),
-    "Amifostine": ("Phase_II_III_HNSCC_RCT", 10),
-    "Palifermin": ("Phase_II_III_HNSCC_RCT", 10),
-    "BMX-001": ("Early_Phase_Small_RCT", 6),
-    "Melatonin": ("Early_Phase_Small_RCT", 6),
-    "Curcumin": ("Early_Phase_Small_RCT", 6),
-    "Pentoxifylline": ("Early_Phase_Small_RCT", 6),
-}
 
 
 def split_tokens(val: object) -> list[str]:
@@ -47,7 +13,7 @@ def split_tokens(val: object) -> list[str]:
     return [t.strip() for t in re.split(r"[;,|]", str(val)) if t.strip()]
 
 
-def run_prism_hnscc_check(raw_dir: Path) -> pd.DataFrame:
+def run_prism_hnscc_audit(raw_dir: Path, prot_names: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
     model_df = pd.read_csv(raw_dir / "Model.csv")
     hnsc_mask = (
         model_df["OncotreeLineage"].astype(str).str.contains("Head and Neck", case=False, na=False)
@@ -59,116 +25,90 @@ def run_prism_hnscc_check(raw_dir: Path) -> pd.DataFrame:
     portal_df["_cname_low"] = portal_df["CompoundName"].astype(str).str.strip().str.lower()
     portal_df["_syn_list"] = portal_df["Synonyms"].apply(lambda x: [t.lower() for t in split_tokens(x)])
 
-    drug_sample_ids: dict[str, set[str]] = {}
-    for drug in ARM_B_DRUGS:
-        dlow = drug.lower()
-        match_mask = (portal_df["_cname_low"] == dlow) | portal_df["_syn_list"].apply(lambda syns: dlow in syns)
-        sids: set[str] = set()
-        for raw_sids in portal_df.loc[match_mask, "SampleIDs"]:
-            for tok in split_tokens(raw_sids):
-                clean_tok = tok.split(":", 1)[1].strip() if ":" in tok else tok
-                sids.add(clean_tok)
-        drug_sample_ids[drug] = sids
-
     prism_df = pd.read_csv(raw_dir / "primary-screen-replicate-collapsed-logfold-change.csv", index_col=0)
     prism_hnsc = prism_df.loc[prism_df.index.isin(hnsc_model_ids)]
+    n_total_hnsc = len(prism_hnsc)
     col_prefixes = {col: str(col).split("::")[0].strip() for col in prism_hnsc.columns}
 
     rows = []
-    for drug in ARM_B_DRUGS:
-        sids = drug_sample_ids[drug]
+    miss_rows = []
+    for drug in prot_names:
+        dlow = drug.lower()
+        match_mask = (portal_df["_cname_low"] == dlow) | portal_df["_syn_list"].apply(lambda syns: dlow in syns)
+        sids = set()
+        for raw_sids in portal_df.loc[match_mask, "SampleIDs"]:
+            for tok in split_tokens(raw_sids):
+                sids.add(tok.split(":", 1)[1].strip() if ":" in tok else tok)
+
         matched_cols = [col for col, pref in col_prefixes.items() if pref in sids] if sids else []
         if not matched_cols:
             rows.append({
-                "Protector_Drug": drug,
-                "n_HNSCC_lines": 0,
-                "median_LFC": np.nan,
-                "iqr_LFC": np.nan,
-                "PRISM_Flag": "NOT_IN_PRISM",
+                "Protector_Drug": drug, "n_HNSCC_lines": 0, "median_LFC": np.nan, "iqr_LFC": np.nan,
+                "PRISM_Evaluable": False, "PRISM_Result_Label": "No_Evaluable_Matched_HNSCC_PRISM_Result",
+            })
+            miss_rows.append({
+                "Protector_Drug": drug, "Matched_PRISM_Cols": 0, "Total_PRISM_HNSCC_Lines": n_total_hnsc,
+                "n_non_missing": 0, "n_missing": n_total_hnsc, "completeness_pct": 0.0,
             })
             continue
 
-        line_medians = prism_hnsc[matched_cols].median(axis=1, skipna=True).dropna()
-        n_lines = int(len(line_medians))
-        med_lfc = float(line_medians.median()) if n_lines > 0 else np.nan
-        iqr_lfc = float(line_medians.quantile(0.75) - line_medians.quantile(0.25)) if n_lines > 0 else np.nan
+        line_medians = prism_hnsc[matched_cols].median(axis=1, skipna=True)
+        non_miss = line_medians.dropna()
+        n_non_miss = int(len(non_miss))
+        med_lfc = float(non_miss.median())
+        iqr_lfc = float(non_miss.quantile(0.75) - non_miss.quantile(0.25))
 
-        if np.isnan(med_lfc):
-            flag = "NOT_IN_PRISM"
-        elif med_lfc > 0.20:
-            flag = "PRO_SURVIVAL_RISK"
+        if med_lfc > 0.20:
+            label = "Pro_Survival_Signal_2.5uM"
         elif med_lfc < -0.50:
-            flag = "CYTOTOXIC_BENEFICIAL"
+            label = "No_Single_Agent_Pro_Survival_Signal_Cytotoxic"
         else:
-            flag = "NEUTRAL_SAFE"
+            label = "No_Single_Agent_Pro_Survival_Signal_Neutral"
 
         rows.append({
-            "Protector_Drug": drug,
-            "n_HNSCC_lines": n_lines,
-            "median_LFC": round(med_lfc, 4),
-            "iqr_LFC": round(iqr_lfc, 4),
-            "PRISM_Flag": flag,
+            "Protector_Drug": drug, "n_HNSCC_lines": n_non_miss,
+            "median_LFC": round(med_lfc, 4), "iqr_LFC": round(iqr_lfc, 4),
+            "PRISM_Evaluable": True, "PRISM_Result_Label": label,
+        })
+        miss_rows.append({
+            "Protector_Drug": drug, "Matched_PRISM_Cols": len(matched_cols), "Total_PRISM_HNSCC_Lines": n_total_hnsc,
+            "n_non_missing": n_non_miss, "n_missing": n_total_hnsc - n_non_miss,
+            "completeness_pct": round(100.0 * n_non_miss / n_total_hnsc, 2),
         })
 
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows), pd.DataFrame(miss_rows)
 
 
-def score_arm_a(row: pd.Series) -> int:
+def score_arm_a_v4(row: pd.Series) -> tuple[int, str]:
     pts = 0
-    bulk_sig = (
-        (pd.notna(row["os_logrank_p"]) and row["os_logrank_p"] < 0.05 and pd.notna(row["os_cox_hr"]) and row["os_cox_hr"] > 1.0)
-        or (pd.notna(row["pfi_logrank_p"]) and row["pfi_logrank_p"] < 0.05 and pd.notna(row["pfi_cox_hr"]) and row["pfi_cox_hr"] > 1.0)
-    )
-    bulk_dir = (
-        (pd.notna(row["os_cox_hr"]) and row["os_cox_hr"] > 1.0)
-        or (pd.notna(row["pfi_cox_hr"]) and row["pfi_cox_hr"] > 1.0)
-    )
-    if bulk_sig:
+    # 1. Paired Tumor vs Normal (10 pts)
+    if pd.notna(row["paired_wilcoxon_q_bh"]) and row["paired_wilcoxon_q_bh"] < 0.05 and pd.notna(row["paired_median_diff"]) and row["paired_median_diff"] > 0.25:
         pts += 10
-    elif bulk_dir:
-        pts += 5
 
-    hpv_sig = (
-        (pd.notna(row["hpv_neg_os_lr_p"]) and row["hpv_neg_os_lr_p"] < 0.05 and pd.notna(row["hpv_neg_os_hr"]) and row["hpv_neg_os_hr"] > 1.0)
-        or (pd.notna(row["hpv_neg_pfi_lr_p"]) and row["hpv_neg_pfi_lr_p"] < 0.05 and pd.notna(row["hpv_neg_pfi_hr"]) and row["hpv_neg_pfi_hr"] > 1.0)
-    )
-    hpv_dir = (
-        (pd.notna(row["hpv_neg_os_hr"]) and row["hpv_neg_os_hr"] > 1.0)
-        or (pd.notna(row["hpv_neg_pfi_hr"]) and row["hpv_neg_pfi_hr"] > 1.0)
-    )
-    if hpv_sig:
+    # 2. FDR-Adjusted Bulk Survival (10 pts) or Nominal without PH violation (3 pts)
+    ph_ok = not bool(row["os_ph_violated"])
+    hr_pos = pd.notna(row["os_cox_hr"]) and row["os_cox_hr"] > 1.0
+    fdr_sig = (pd.notna(row["os_cox_q_bh"]) and row["os_cox_q_bh"] < 0.05) or (pd.notna(row["os_cont_q_bh"]) and row["os_cont_q_bh"] < 0.05)
+    nom_sig = (pd.notna(row["os_cox_p"]) and row["os_cox_p"] < 0.05) or (pd.notna(row["os_cont_p"]) and row["os_cont_p"] < 0.05)
+    if fdr_sig and ph_ok and hr_pos:
         pts += 10
-    elif hpv_dir:
-        pts += 5
-
-    if pd.notna(row["tumor_minus_normal"]) and row["tumor_minus_normal"] > 0.25 and pd.notna(row["mw_p"]) and row["mw_p"] < 0.05:
-        pts += 5
-
-    return pts
-
-
-def score_who_nlem_access(row: pd.Series) -> int:
-    """WHO EML / NLEM India / Oral-Topical Generic Accessibility rubric (max 15 pts)."""
-    oral_generic_arm_a = {"AFATINIB", "ETHOXZOLAMIDE", "NITROGLYCERIN", "CAPIVASERTIB"}
-    oral_topical_arm_b = {"Benzydamine", "Pentoxifylline", "Melatonin", "Curcumin"}
-
-    arm_a_pts = 7.5 if str(row["Sensitizer_Drug"]).strip().upper() in oral_generic_arm_a else 5.0
-    if str(row["Protector_Drug"]).strip() in oral_topical_arm_b:
-        arm_b_pts = 7.5
-    elif str(row["ArmB_Tier"]).startswith("Tier 1"):
-        arm_b_pts = 5.0
+        surv_tag = "FDR_Significant"
+    elif nom_sig and ph_ok and hr_pos:
+        pts += 3
+        surv_tag = "Exploratory_Nominal_Only"
     else:
-        arm_b_pts = 4.0
-    return int(round(arm_a_pts + arm_b_pts))
+        surv_tag = "PH_Violated_Or_NS"
 
+    # 3. Concordant HPV-Negative Survival (5 pts / 2 pts)
+    hpv_ph_ok = not bool(row["hpv_neg_concordant_os_ph_violated"])
+    hpv_hr_pos = pd.notna(row["hpv_neg_concordant_os_hr"]) and row["hpv_neg_concordant_os_hr"] > 1.0
+    hpv_fdr = pd.notna(row["hpv_neg_concordant_os_q_bh"]) and row["hpv_neg_concordant_os_q_bh"] < 0.05
+    if hpv_fdr and hpv_ph_ok and hpv_hr_pos:
+        pts += 5
+    elif hpv_hr_pos and hpv_ph_ok:
+        pts += 2
 
-def score_ddi(risk: str) -> int:
-    r = str(risk)
-    if r == "Low DDI Risk":
-        return 10
-    if "High" in r:
-        return 0
-    return 5
+    return pts, surv_tag
 
 
 def main() -> None:
@@ -176,53 +116,59 @@ def main() -> None:
     raw_dir = root / "raw"
     processed_dir = root / "processed"
     outputs_dir = root / "outputs"
-    outputs_dir.mkdir(parents=True, exist_ok=True)
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v4.json").read_text(encoding="utf-8"))
 
-    prism_table = run_prism_hnscc_check(raw_dir)
-    matrix_df = pd.read_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix.csv")
-    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets.csv")[
-        ["symbol", "tumor_minus_normal", "mw_p", "os_logrank_p", "os_cox_hr", "pfi_logrank_p", "pfi_cox_hr"]
-    ]
-    hpv_df = pd.read_csv(processed_dir / "arm_a_hpv_stratified.csv")[
-        ["symbol", "hpv_neg_os_lr_p", "hpv_neg_os_hr", "hpv_neg_pfi_lr_p", "hpv_neg_pfi_hr"]
-    ]
+    prot_names = list(reg["arm_b_protectors"].keys())
+    prism_df, miss_df = run_prism_hnscc_audit(raw_dir, prot_names)
+    miss_df.to_csv(processed_dir / "arm_b_prism_missingness_v4.csv", index=False)
+
+    matrix_df = pd.read_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v4.csv")
+    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v4.csv")
+    hpv_df = pd.read_csv(processed_dir / "arm_a_hpv_stratified_v4.csv")
 
     df = (
         matrix_df
         .merge(targets_df, left_on="Target_Gene", right_on="symbol", how="left")
         .merge(hpv_df, left_on="Target_Gene", right_on="symbol", how="left", suffixes=("", "_hpv"))
-        .merge(prism_table, on="Protector_Drug", how="left")
+        .merge(prism_df, on="Protector_Drug", how="left")
     )
 
-    df["ArmB_Regulatory_Class"] = df["Protector_Drug"].map(lambda d: ARM_B_REGULATORY_CLASS[d][0])
-    df["Score_Shielding_Safety"] = df.apply(
-        lambda r: 0 if r["PRISM_Flag"] == "PRO_SURVIVAL_RISK" else ARM_B_REGULATORY_CLASS[r["Protector_Drug"]][1],
+    arm_a_res = df.apply(score_arm_a_v4, axis=1)
+    df["Score_ArmA_Evidence"] = [r[0] for r in arm_a_res]
+    df["ArmA_Survival_Evidence_Tag"] = [r[1] for r in arm_a_res]
+
+    df["Score_ArmB_Evidence"] = df["Protector_Drug"].map(lambda p: reg["arm_b_protectors"][p]["evidence_pts"])
+    df["Score_Safety_Gating"] = df["Protector_Drug"].map(lambda p: reg["arm_b_protectors"][p]["safety_tier_v4_pts"])
+    df["Score_PRISM_Viability"] = df.apply(
+        lambda r: 0 if not r["PRISM_Evaluable"] else (-10 if r["median_LFC"] > 0.20 else 10),
         axis=1,
     )
-    df["ArmB_Evidence_Quality_Tier"] = df["Protector_Drug"].map(lambda d: ARM_B_EVIDENCE_TIER[d][0])
-    df["Score_ArmB_Evidence"] = df["Protector_Drug"].map(lambda d: ARM_B_EVIDENCE_TIER[d][1])
-    df["Score_ArmA_Evidence"] = df.apply(score_arm_a, axis=1)
-    df["Score_LMIC_Access"] = df.apply(score_who_nlem_access, axis=1)
-    df["Score_DDI_Compat"] = df["PK_CYP450_DDI_Risk"].apply(score_ddi)
-    df["Score_Trial_Novelty"] = df["Novel_Pair_CTgov_Flag"].astype(int) * 10
+    df["Score_Regulatory_Availability"] = df.apply(
+        lambda r: int(round(
+            reg["arm_a_candidates"][r["Sensitizer_Drug"]]["availability_pts"]
+            + reg["arm_b_protectors"][r["Protector_Drug"]]["availability_pts"]
+        )),
+        axis=1,
+    )
+    df["Score_DDI_Compat"] = df["DDI_Pts_v4"]
 
-    df["Exploratory_Prioritization_Index"] = (
+    df["Exploratory_Prioritization_Index_v4"] = (
         df["Score_ArmA_Evidence"]
         + df["Score_ArmB_Evidence"]
-        + df["Score_Shielding_Safety"]
-        + df["Score_LMIC_Access"]
+        + df["Score_Safety_Gating"]
+        + df["Score_PRISM_Viability"]
+        + df["Score_Regulatory_Availability"]
         + df["Score_DDI_Compat"]
-        + df["Score_Trial_Novelty"]
     )
 
     df = df.sort_values(
-        by=["Exploratory_Prioritization_Index", "Score_Shielding_Safety", "ArmA_Trials_HN_RT", "ArmB_Trials_Mucositis_RT"],
+        by=["Exploratory_Prioritization_Index_v4", "Score_Safety_Gating", "Score_ArmB_Evidence", "Score_PRISM_Viability"],
         ascending=[False, False, False, False],
     ).reset_index(drop=True)
 
-    out_csv = outputs_dir / "final_scored_matrix_v3.csv"
-    df.to_csv(out_csv, index=False)
-    print(f"Saved {len(df)} rows to {out_csv}")
+    out_path = outputs_dir / "final_scored_matrix_v4.csv"
+    df.to_csv(out_path, index=False)
+    print(f"Saved {len(df)} rows to {out_path}")
 
 
 if __name__ == "__main__":

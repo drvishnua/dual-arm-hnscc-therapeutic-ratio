@@ -1,0 +1,158 @@
+{
+  "version": "4.0",
+  "description": "Canonical master regulatory, clinical evidence, and formulation registry for Arm A and Arm B candidates.",
+  "arm_a_candidates": {
+    "AFATINIB": {
+      "inn": "Afatinib",
+      "target_gene": "EGFR",
+      "mechanism": "Irreversible ErbB/EGFR tyrosine kinase inhibitor",
+      "regulatory_status": "Approved_Systemic_NSCLC_Oral_Not_HNSCC_RT",
+      "formulation_route": "Oral tablet (active marketed)",
+      "availability_pts": 7.5,
+      "dailymed_ref": "FDA DailyMed Gilotrif (afatinib) PI"
+    },
+    "CETUXIMAB": {
+      "inn": "Cetuximab",
+      "target_gene": "EGFR",
+      "mechanism": "Anti-EGFR monoclonal antibody",
+      "regulatory_status": "Approved_HNSCC_RT_Labeled_Mucosal_Toxicity",
+      "formulation_route": "IV infusion (active marketed biologic)",
+      "availability_pts": 5.0,
+      "dailymed_ref": "FDA DailyMed Erbitux (cetuximab) PI"
+    },
+    "CAPIVASERTIB": {
+      "inn": "Capivasertib",
+      "target_gene": "AKT1",
+      "mechanism": "Pan-AKT kinase inhibitor",
+      "regulatory_status": "Approved_Breast_Cancer_Oral_Not_HNSCC_RT",
+      "formulation_route": "Oral tablet (active marketed)",
+      "availability_pts": 7.5,
+      "dailymed_ref": "FDA DailyMed Truqap (capivasertib) PI"
+    },
+    "SILTUXIMAB": {
+      "inn": "Siltuximab",
+      "target_gene": "IL6",
+      "mechanism": "Anti-IL-6 monoclonal antibody",
+      "regulatory_status": "Approved_MCD_IV_Biologic_Not_HNSCC_RT",
+      "formulation_route": "IV infusion (active marketed biologic)",
+      "availability_pts": 5.0,
+      "dailymed_ref": "FDA DailyMed Sylvant (siltuximab) PI"
+    },
+    "NITROGLYCERIN": {
+      "inn": "Nitroglycerin",
+      "target_gene": "HIF1A",
+      "mechanism": "Hypoxia/perfusion modifier (mapped via HIF1A pathway; negative Phase II NSCLC trials)",
+      "regulatory_status": "Approved_NonOncology_Hypoxia_Modifier",
+      "formulation_route": "Transdermal/sublingual/oral (active marketed)",
+      "availability_pts": 7.5,
+      "dailymed_ref": "FDA DailyMed Nitroglycerin PI; Reymen et al. 2020"
+    },
+    "ETHOXZOLAMIDE": {
+      "inn": "Ethoxzolamide",
+      "target_gene": "CA9",
+      "mechanism": "Non-selective pan-isoform carbonic anhydrase inhibitor (mapped via CA9)",
+      "regulatory_status": "Historical_Discontinued_US_No_Verified_Commercial_Supply",
+      "formulation_route": "Discontinued US oral tablet (no verified current commercial supply)",
+      "availability_pts": 0.0,
+      "dailymed_ref": "Supuran 2026; FDA Orange Book discontinued status"
+    }
+  },
+  "arm_b_protectors": {
+    "Benzydamine": {
+      "inn": "Benzydamine",
+      "mechanism_class": "Topical anti-inflammatory oral rinse",
+      "clinical_evidence_label": "MASCC_ISOO_Recommended_ModRT_Suggested_CRT",
+      "evidence_pts": 20,
+      "safety_class": "PASS_PRISM_SCREENED",
+      "safety_pts": 25,
+      "safety_tier_v4_pts": 20,
+      "formulation_route": "Topical oral rinse (active marketed)",
+      "availability_pts": 7.5,
+      "prism_summary": "No single-agent pro-survival signal (2.5 uM PRISM)"
+    },
+    "Pentoxifylline": {
+      "inn": "Pentoxifylline",
+      "mechanism_class": "Anti-fibrotic / TNF-alpha modulator",
+      "clinical_evidence_label": "Small_Early_Phase_RCT_Limited_Evidence",
+      "evidence_pts": 6,
+      "safety_class": "PASS_PRISM_SCREENED",
+      "safety_pts": 25,
+      "safety_tier_v4_pts": 20,
+      "formulation_route": "Oral extended-release tablet (active marketed)",
+      "availability_pts": 7.5,
+      "prism_summary": "No single-agent pro-survival signal (2.5 uM PRISM)"
+    },
+    "Avasopasem": {
+      "inn": "Avasopasem",
+      "mechanism_class": "SOD mimetic",
+      "clinical_evidence_label": "Mixed_Qualified_Phase_III_ROMAN_FDA_Confirmatory_Requested",
+      "evidence_pts": 12,
+      "safety_class": "PASS_UNSCREENED_PRISM",
+      "safety_pts": 15,
+      "safety_tier_v4_pts": 20,
+      "formulation_route": "IV infusion (investigational; not FDA-approved)",
+      "availability_pts": 3.0,
+      "prism_summary": "No evaluable matched HNSCC PRISM result"
+    },
+    "BMX-001": {
+      "inn": "BMX-001",
+      "mechanism_class": "SOD mimetic",
+      "clinical_evidence_label": "Randomized_Phase_II_HNSCC_CRT_NCT06532279",
+      "evidence_pts": 10,
+      "safety_class": "PASS_UNSCREENED_PRISM",
+      "safety_pts": 15,
+      "safety_tier_v4_pts": 20,
+      "formulation_route": "Subcutaneous injection (investigational; not FDA-approved)",
+      "availability_pts": 3.0,
+      "prism_summary": "No evaluable matched HNSCC PRISM result"
+    },
+    "Melatonin": {
+      "inn": "Melatonin",
+      "mechanism_class": "Mitigator / antioxidant",
+      "clinical_evidence_label": "Antioxidant_ROS_Caution_Insufficient_Xerostomia_Evidence",
+      "evidence_pts": 6,
+      "safety_class": "CAUTION_ANTIOXIDANT_ROS",
+      "safety_pts": 12,
+      "safety_tier_v4_pts": 10,
+      "formulation_route": "Oral tablet/capsule (active marketed)",
+      "availability_pts": 7.5,
+      "prism_summary": "No single-agent pro-survival signal (2.5 uM PRISM)"
+    },
+    "Curcumin": {
+      "inn": "Curcumin",
+      "mechanism_class": "Natural polyphenol / ROS scavenger",
+      "clinical_evidence_label": "ROS_Scavenger_Caution_CYP3A4_Pgp_DDI_Risk",
+      "evidence_pts": 6,
+      "safety_class": "CAUTION_ROS_SCAVENGER",
+      "safety_pts": 12,
+      "safety_tier_v4_pts": 10,
+      "formulation_route": "Oral supplement / topical rinse (active marketed)",
+      "availability_pts": 7.5,
+      "prism_summary": "No single-agent pro-survival signal (2.5 uM PRISM)"
+    },
+    "Amifostine": {
+      "inn": "Amifostine",
+      "mechanism_class": "Systemic free-radical scavenger",
+      "clinical_evidence_label": "Postop_Xerostomia_Only_Avoid_Definitive_RT_DailyMed",
+      "evidence_pts": 0,
+      "safety_class": "REGULATORY_CONTRAINDICATED_DEF_RT",
+      "safety_pts": 0,
+      "safety_tier_v4_pts": 0,
+      "formulation_route": "IV infusion (active marketed; avoided in definitive RT)",
+      "availability_pts": 5.0,
+      "prism_summary": "No evaluable matched HNSCC PRISM result"
+    },
+    "Palifermin": {
+      "inn": "Palifermin",
+      "mechanism_class": "KGF epithelial growth factor",
+      "clinical_evidence_label": "Hematologic_ASCT_Only_Unestablished_Solid_Tumor_Growth_Warning",
+      "evidence_pts": 0,
+      "safety_class": "REGULATORY_OFFLABEL_HIGH_RISK",
+      "safety_pts": 0,
+      "safety_tier_v4_pts": 0,
+      "formulation_route": "IV infusion (active marketed biologic; hematologic-only)",
+      "availability_pts": 5.0,
+      "prism_summary": "No evaluable matched HNSCC PRISM result"
+    }
+  }
+}
