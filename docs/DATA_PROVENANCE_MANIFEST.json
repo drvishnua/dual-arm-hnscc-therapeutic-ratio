@@ -1,369 +1,369 @@
 {
   "manifest_version": "v4.8",
-  "generated_utc": "2026-12-15T17:41:18Z",
+  "generated_utc": "2026-12-15T17:56:28Z",
   "raw_datasets_and_api_snapshots": [
     {
       "path": "raw/HNSC_clinicalMatrix.tsv",
-      "bytes": 684094,
+      "size_bytes": 684094,
       "sha256": "d054a6727060d4d42077352772e1d7778908d2e134fa035ef399e464a9e52bf2"
     },
     {
       "path": "raw/HNSC_survival.txt",
-      "bytes": 31329,
+      "size_bytes": 31329,
       "sha256": "78309dc75a56a1e5c781ad3305806f971a330e174049a58be8527a0f24251d49"
     },
     {
       "path": "raw/HiSeqV2.gz",
-      "bytes": 30432155,
+      "size_bytes": 30432155,
       "sha256": "ed2b083b327cc1ccb1274b017a9eb1b40ac28fc63b7942b31448e4a6885a596a"
     },
     {
       "path": "raw/Model.csv",
-      "bytes": 789805,
+      "size_bytes": 789805,
       "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7"
     },
     {
       "path": "raw/PortalCompounds.csv",
-      "bytes": 772558,
+      "size_bytes": 772558,
       "sha256": "a5fdcf7774da39b6f7af187a599051713bb9fb492061ff23945692a6a1e27b88"
     },
     {
       "path": "raw/api_snapshots/ctgov_v2_full_20261214T081620Z.json",
-      "bytes": 17764712,
+      "size_bytes": 17764712,
       "sha256": "69ebd92824b2bbe9d7e0b5e3af0807638b1d4a18c52c3087bc31399a7e2d55a5"
     },
     {
       "path": "raw/api_snapshots/ctgov_v2_queries_20261214T073324Z.json",
-      "bytes": 2727360,
+      "size_bytes": 2727360,
       "sha256": "d61cbc73eb60f64973a5beb09e28a0063ed57f49f1d02343982147d642587056"
     },
     {
       "path": "raw/api_snapshots/ctgov_v2_synonym_full_20261214T112520Z.json",
-      "bytes": 17767626,
+      "size_bytes": 17767626,
       "sha256": "d87598b3e34dafdade1b985c2391a9b4116a289985d1cbd91cd5df1a6f367392"
     },
     {
       "path": "raw/api_snapshots/dgidb_arm_a_genes_20261214T073225Z.json",
-      "bytes": 638790,
+      "size_bytes": 638790,
       "sha256": "d3ac28b91ad8ade1d14e30993554ce8bd962ee21de9cff41dcecb7ae4dfd880e"
     },
     {
       "path": "raw/api_snapshots/dgidb_arm_b_protectors_20261214T090042Z.json",
-      "bytes": 32291,
+      "size_bytes": 32291,
       "sha256": "6b3b12de56e20b5198876cab03553499d6547b9565250a571b6c177c466d0f05"
     },
     {
       "path": "raw/primary-screen-replicate-collapsed-logfold-change.csv",
-      "bytes": 41253630,
+      "size_bytes": 41253630,
       "sha256": "627db7482cdf0998bae9c1062f19705d579d017399d67011533bf73e9796f633"
     },
     {
       "path": "raw/radbionet_hnscc_radioresistance.csv",
-      "bytes": 23729,
+      "size_bytes": 23729,
       "sha256": "81eab89d8c5bc34b3aa2dc7dcf43a0fd0b896b7dc0a7d2cf4bdae7f18a223f59"
     },
     {
       "path": "raw/radbionet_mucositis.csv",
-      "bytes": 6569,
+      "size_bytes": 6569,
       "sha256": "dbeada244dfc0f8cf91350d62436d96dd5627ed22d298ed7eb0185067d532a9d"
     },
     {
       "path": "raw/radbionet_protectors.csv",
-      "bytes": 5822,
+      "size_bytes": 5822,
       "sha256": "6441d5aaeb68a820d58f9a334f5088e1edf5e54a2e10948cbe6268e79d342723"
     },
     {
       "path": "raw/radioprotectors_org.csv",
-      "bytes": 78,
+      "size_bytes": 78,
       "sha256": "a058b596247e15e4a9e80aaefc5fed2df2d702a58876848dd72f9c5e421ea65f"
     }
   ],
   "repo_tracked_code_config_outputs": [
     {
-      "path": "scripts/00_inspect_raw.py",
-      "bytes": 1780,
-      "sha256": "70b5654e3e2a61e5e2c6b821383c883e2e67c7b2007327b5a90e6dd440af1b42"
-    },
-    {
-      "path": "scripts/01_arm_a_targets.py",
-      "bytes": 10659,
-      "sha256": "d3b801e1f68712786bc29c9ea4b6f7e235acf747ec220b773aa49847251adbe4"
-    },
-    {
-      "path": "scripts/02_arm_a_drugs.py",
-      "bytes": 6967,
-      "sha256": "ccc5be684b4a6ca55d23e5e24000c6a9b4d6984d98386a46c4b348ea5cb70b4e"
-    },
-    {
-      "path": "scripts/03_arm_b_filter.py",
-      "bytes": 9513,
-      "sha256": "a20b82fc6667f5ff5ae006ce12dcc575839fd4313e8b99cf9a411d08b6a5b5b3"
-    },
-    {
-      "path": "scripts/05_hpv_stratified_tcga.py",
-      "bytes": 14969,
-      "sha256": "1f76849c6d5fe4684958e35231bbe15febba14e306b2e33f96e5a7c9a320af60"
-    },
-    {
-      "path": "scripts/06_expand_arm_b_depmap.py",
-      "bytes": 8706,
-      "sha256": "b1701075d93e4b6b8519a254ab58ddf485427615fc9269a3a55535ff98578ae9"
-    },
-    {
-      "path": "scripts/07_ddi_and_ctri.py",
-      "bytes": 60538,
-      "sha256": "4a2e8e3650a80c24f79be9c294cfa7e7251ada2a1a61651fbfe6877082d3ff88"
-    },
-    {
-      "path": "scripts/09_tighten_depmap_and_score.py",
-      "bytes": 12901,
-      "sha256": "5357b0f42c76d5820e32a393ee05f3122053fa2c143fd28ec625dcae84958218"
-    },
-    {
-      "path": "scripts/09b_sensitivity_analysis.py",
-      "bytes": 14111,
-      "sha256": "5d9ea21385b82a20de49e00f2a26072384e42230c1c728ac78108abe4f67c3a9"
-    },
-    {
-      "path": "scripts/10k_plot_v48_figures.py",
-      "bytes": 13459,
-      "sha256": "98d66967e9eac77ead8670f14a65f23cb7ab13e3cd3e4c45f8dab2cbbe19521f"
-    },
-    {
-      "path": "scripts/11_resolve_citations.py",
-      "bytes": 3974,
-      "sha256": "56f76409a881fd4704dbe3f17c1d77954d70ec89acc28cd9dbd788492ef0ae63"
-    },
-    {
-      "path": "scripts/12_format_docx_tables.py",
-      "bytes": 5355,
-      "sha256": "096272d0fe9fcc98aef8e45e7a3ab21e23713c29b7b35f987723fb4d5b944391"
-    },
-    {
-      "path": "tests/test_v48_pipeline_integrity.py",
-      "bytes": 8011,
-      "sha256": "2cd71d79a4b2815e146ee00d300b439c3f0edf424a8551d02c1bf776f946f963"
-    },
-    {
       "path": ".gitattributes",
-      "bytes": 84,
+      "size_bytes": 84,
       "sha256": "9a787ef5dead742f5db9912e66ac26c539b5aa86ad6b7b86719c3d71e5980878"
     },
     {
-      "path": "config/arm_a_b_regulatory_registry_v48.json",
-      "bytes": 29228,
-      "sha256": "422c272ba26035370b87c660d63c341a5fc5f4bad929ee6d08043b2a60524c3b"
-    },
-    {
-      "path": "config/manual_trial_adjudication_v48.json",
-      "bytes": 19937,
-      "sha256": "50d9dfd3832c6030978e62233b0568263e1f04b8dcca9cd479af12e6b9d1faf0"
-    },
-    {
       "path": "README.md",
-      "bytes": 4517,
+      "size_bytes": 4517,
       "sha256": "3d2206d4cdc71a67d8cab6ffb03782785de38fb0bedef6db65a46e52a5f1b8ac"
     },
     {
       "path": "requirements.txt",
-      "bytes": 130,
+      "size_bytes": 130,
       "sha256": "e6553bdf61069e3eb1d17dc78a552265ef3bde6f3d5b47691eea9b29c0202061"
     },
     {
       "path": "requirements-lock.txt",
-      "bytes": 658,
+      "size_bytes": 658,
       "sha256": "c01283e88905bbc110c5e5dc210c158a90b505e5149186ad52975a5e61a73ccd"
     },
     {
       "path": "docs/PIPELINE_CHANGELOG.md",
-      "bytes": 17510,
+      "size_bytes": 17510,
       "sha256": "11a3b63a4a01fd1bc21d1366a5d7d7297fa17f2581eb2154ccc30c42d6f42a53"
     },
     {
+      "path": "tests/test_v48_pipeline_integrity.py",
+      "size_bytes": 8011,
+      "sha256": "2cd71d79a4b2815e146ee00d300b439c3f0edf424a8551d02c1bf776f946f963"
+    },
+    {
+      "path": "scripts/00_inspect_raw.py",
+      "size_bytes": 1780,
+      "sha256": "70b5654e3e2a61e5e2c6b821383c883e2e67c7b2007327b5a90e6dd440af1b42"
+    },
+    {
+      "path": "scripts/01_arm_a_targets.py",
+      "size_bytes": 10659,
+      "sha256": "d3b801e1f68712786bc29c9ea4b6f7e235acf747ec220b773aa49847251adbe4"
+    },
+    {
+      "path": "scripts/02_arm_a_drugs.py",
+      "size_bytes": 6967,
+      "sha256": "ccc5be684b4a6ca55d23e5e24000c6a9b4d6984d98386a46c4b348ea5cb70b4e"
+    },
+    {
+      "path": "scripts/03_arm_b_filter.py",
+      "size_bytes": 9513,
+      "sha256": "a20b82fc6667f5ff5ae006ce12dcc575839fd4313e8b99cf9a411d08b6a5b5b3"
+    },
+    {
+      "path": "scripts/05_hpv_stratified_tcga.py",
+      "size_bytes": 14969,
+      "sha256": "1f76849c6d5fe4684958e35231bbe15febba14e306b2e33f96e5a7c9a320af60"
+    },
+    {
+      "path": "scripts/06_expand_arm_b_depmap.py",
+      "size_bytes": 8706,
+      "sha256": "b1701075d93e4b6b8519a254ab58ddf485427615fc9269a3a55535ff98578ae9"
+    },
+    {
+      "path": "scripts/07_ddi_and_ctri.py",
+      "size_bytes": 60538,
+      "sha256": "4a2e8e3650a80c24f79be9c294cfa7e7251ada2a1a61651fbfe6877082d3ff88"
+    },
+    {
+      "path": "scripts/09_tighten_depmap_and_score.py",
+      "size_bytes": 12901,
+      "sha256": "5357b0f42c76d5820e32a393ee05f3122053fa2c143fd28ec625dcae84958218"
+    },
+    {
+      "path": "scripts/09b_sensitivity_analysis.py",
+      "size_bytes": 14111,
+      "sha256": "5d9ea21385b82a20de49e00f2a26072384e42230c1c728ac78108abe4f67c3a9"
+    },
+    {
+      "path": "scripts/10k_plot_v48_figures.py",
+      "size_bytes": 13459,
+      "sha256": "98d66967e9eac77ead8670f14a65f23cb7ab13e3cd3e4c45f8dab2cbbe19521f"
+    },
+    {
+      "path": "scripts/11_resolve_citations.py",
+      "size_bytes": 3974,
+      "sha256": "56f76409a881fd4704dbe3f17c1d77954d70ec89acc28cd9dbd788492ef0ae63"
+    },
+    {
+      "path": "scripts/12_format_docx_tables.py",
+      "size_bytes": 5355,
+      "sha256": "096272d0fe9fcc98aef8e45e7a3ab21e23713c29b7b35f987723fb4d5b944391"
+    },
+    {
+      "path": "config/arm_a_b_regulatory_registry_v48.json",
+      "size_bytes": 29228,
+      "sha256": "422c272ba26035370b87c660d63c341a5fc5f4bad929ee6d08043b2a60524c3b"
+    },
+    {
+      "path": "config/manual_trial_adjudication_v48.json",
+      "size_bytes": 19937,
+      "sha256": "50d9dfd3832c6030978e62233b0568263e1f04b8dcca9cd479af12e6b9d1faf0"
+    },
+    {
       "path": "processed/arm_a_ctgov_summary_v48.csv",
-      "bytes": 2023,
+      "size_bytes": 2023,
       "sha256": "2fb1f9b18e534f5cc3bc6928548f04fee7f1d46ec6e8d4f0c55ace4b748e076c"
     },
     {
       "path": "processed/arm_a_drugs_vetted_v48.csv",
-      "bytes": 3631,
+      "size_bytes": 3631,
       "sha256": "52c61cdeba1b0dd30667eba3a1e76e0bf0457d3976767d06e5a90ff3f9721e3b"
     },
     {
       "path": "processed/arm_a_hpv_stratified_v48.csv",
-      "bytes": 54075,
+      "size_bytes": 54075,
       "sha256": "96fe8be56082065b29c4cf38b4f07abbfa669b5f958ee4c945f145fa184436e5"
     },
     {
       "path": "processed/arm_a_validated_targets_v48.csv",
-      "bytes": 18258,
+      "size_bytes": 18258,
       "sha256": "66ffceb44b4bc42ae5bcc7ff775c00e2729847f8e397528b9dac888fb31df0f9"
     },
     {
       "path": "processed/arm_b_ctgov_summary_v48.csv",
-      "bytes": 1579,
+      "size_bytes": 1579,
       "sha256": "e95bbdc9d06f0d465173ddaa0b03eb6a643964014910b63fb942690a9210f9c2"
     },
     {
       "path": "processed/arm_b_expanded_vetted_v48.csv",
-      "bytes": 7563,
+      "size_bytes": 7563,
       "sha256": "db96f5cd8ddb9d5cdf2de718a5b6b0e10d4c720693bc5fcc6e02596bf3a2ca16"
     },
     {
       "path": "processed/arm_b_prism_missingness_v48.csv",
-      "bytes": 306,
+      "size_bytes": 306,
       "sha256": "e7759df893c824ed7c20eed87fe5c68e9c5b72b42a46e6d626a7a7c3edf31e75"
     },
     {
       "path": "processed/arm_b_protectors_excluded_log_v48.csv",
-      "bytes": 2185,
+      "size_bytes": 2185,
       "sha256": "e59d98fa8e9a12810ec75be9d29a6aaf19e380edd4205bee501a63eff5f7b16d"
     },
     {
       "path": "processed/arm_b_protectors_vetted_v48.csv",
-      "bytes": 3700,
+      "size_bytes": 3700,
       "sha256": "03a553018965f89fd7c7e737102b7ea893a5af949cf66a083ead06d2c1e3ec1d"
     },
     {
       "path": "processed/ddi_pairwise_v48.csv",
-      "bytes": 22733,
+      "size_bytes": 22733,
       "sha256": "e7fe9e12889c6408e85415de44f361f03a18c090f824afc0de8d9101553645b9"
     },
     {
       "path": "processed/hpv_missingness_multivariable_v48.csv",
-      "bytes": 1024,
+      "size_bytes": 1024,
       "sha256": "c0feda6f3f9cc3ffd36c675d49ecf0d3e409e562f183ed8f97f965387be5fdc9"
     },
     {
       "path": "processed/hpv_subsite_ascocap_v48.csv",
-      "bytes": 273,
+      "size_bytes": 273,
       "sha256": "47fbff0ef51223c7b1b507383b367a5c2c5ed909e2296ec2882caa41a6ffb7a5"
     },
     {
       "path": "processed/sensitivity_suite_v48.csv",
-      "bytes": 7710,
+      "size_bytes": 7710,
       "sha256": "ed81bf3fde62f5ff8d95cac81f39fc1d1ace12c0b62b0be1d70d48a8a3d1a023"
     },
     {
       "path": "processed/trial_adjudication_ctgov_v48.csv",
-      "bytes": 226818,
+      "size_bytes": 226818,
       "sha256": "05ad2839116e3d1aefdbd43db3b140dc5b7e7a862c5846ace3dcd01b7467453f"
     },
     {
       "path": "outputs/extended_matrix_with_historical_v48.csv",
-      "bytes": 64246,
+      "size_bytes": 64246,
       "sha256": "41b86f60ce1a89a8f9ab8dc481971e754ac68c2a0e6bbcfb01acb67c71c8b08b"
     },
     {
       "path": "outputs/manuscript_therapeutic_ratio_matrix_v48.csv",
-      "bytes": 39427,
+      "size_bytes": 39427,
       "sha256": "43d4a8d6f7f1f4a4677fc719fdf027eff255b4d151b6d3d5da45b5d71a25723c"
     },
     {
       "path": "outputs/primary_active_matrix_v48.csv",
-      "bytes": 53453,
+      "size_bytes": 53453,
       "sha256": "1293230aca1932944e26705cb9b7ce8fe189bca19969447ef653b909fc63a445"
     },
     {
       "path": "outputs/supplementary_table_s1_v48.csv",
-      "bytes": 64246,
+      "size_bytes": 64246,
       "sha256": "41b86f60ce1a89a8f9ab8dc481971e754ac68c2a0e6bbcfb01acb67c71c8b08b"
     },
     {
       "path": "outputs/supplementary_table_s2_ctgov_adjudication_v48.csv",
-      "bytes": 226818,
+      "size_bytes": 226818,
       "sha256": "05ad2839116e3d1aefdbd43db3b140dc5b7e7a862c5846ace3dcd01b7467453f"
     },
     {
       "path": "outputs/fig1_exploratory_prioritization_heatmap_v48.png",
-      "bytes": 578276,
+      "size_bytes": 578276,
       "sha256": "b985072165b55ef16ca7bfa83956c0893f066f03d7c5dfb4253574a1e498fda3"
     },
     {
       "path": "outputs/fig2_exploratory_evidence_summary_v48.png",
-      "bytes": 441280,
+      "size_bytes": 441280,
       "sha256": "10b2cb1b38be08c3fb9dfaff8c4af0165ef4dfbc614b2323f2c167bed5eac390"
     }
   ],
   "local_submission_artifacts": [
     {
       "path": "outputs/manuscript_blinded_v48.qmd",
-      "bytes": 39192,
+      "size_bytes": 39192,
       "sha256": "5a8e6c54c2be01522c2a41af5208d13c62b5a5145587d89acec913517942cd5e"
     },
     {
       "path": "outputs/manuscript_blinded_v48.docx",
-      "bytes": 979585,
+      "size_bytes": 979585,
       "sha256": "68375d9e357b8bd6182f5f3731f6986c1352beb316442d7752e2dbf0a967ad6b"
     },
     {
       "path": "outputs/title_page_v48.qmd",
-      "bytes": 2021,
+      "size_bytes": 2021,
       "sha256": "4c36dfd529305b4bfb444703a0b78ad73eac22106c959e29eb1908d1249c8fe1"
     },
     {
       "path": "outputs/title_page_v48.docx",
-      "bytes": 12266,
+      "size_bytes": 12266,
       "sha256": "dc9d4f3ab945a8e887835d3fca2062bccb4a8b390a06e63a4de08d05baa6a973"
     },
     {
       "path": "outputs/references.bib",
-      "bytes": 17141,
+      "size_bytes": 17141,
       "sha256": "6f23eb8c83374d300a5e6ad5a503a70b3cb5ac148d70a784588932e45fbfd0dc"
     },
     {
       "path": "outputs/vancouver.csl",
-      "bytes": 18661,
+      "size_bytes": 18661,
       "sha256": "30c63e286b4c5ba18d21061c94583126518092d00a5e60f6924c5f8d18b7bf54"
     },
     {
       "path": "outputs/cover_letter_medonc_v48.md",
-      "bytes": 2243,
+      "size_bytes": 2243,
       "sha256": "f8118c544feef16005b1398acb63809290828093b26f085babb330dd9d10dcf8"
     },
     {
       "path": "outputs/highlights_v48.md",
-      "bytes": 309,
+      "size_bytes": 309,
       "sha256": "f109fbaa17f5a73fe6c2402b8cc58d840e8c342b82d863c3de0934f563fec83e"
     },
     {
       "path": "submission_v48/blinded_for_review/fig1_exploratory_prioritization_heatmap_v48.png",
-      "bytes": 578276,
+      "size_bytes": 578276,
       "sha256": "b985072165b55ef16ca7bfa83956c0893f066f03d7c5dfb4253574a1e498fda3"
     },
     {
       "path": "submission_v48/blinded_for_review/fig2_exploratory_evidence_summary_v48.png",
-      "bytes": 441280,
+      "size_bytes": 441280,
       "sha256": "10b2cb1b38be08c3fb9dfaff8c4af0165ef4dfbc614b2323f2c167bed5eac390"
     },
     {
       "path": "submission_v48/blinded_for_review/manuscript_blinded_v48.docx",
-      "bytes": 979585,
+      "size_bytes": 979585,
       "sha256": "68375d9e357b8bd6182f5f3731f6986c1352beb316442d7752e2dbf0a967ad6b"
     },
     {
       "path": "submission_v48/blinded_for_review/supplementary_table_s1_v48.csv",
-      "bytes": 64246,
+      "size_bytes": 64246,
       "sha256": "41b86f60ce1a89a8f9ab8dc481971e754ac68c2a0e6bbcfb01acb67c71c8b08b"
     },
     {
       "path": "submission_v48/blinded_for_review/supplementary_table_s2_ctgov_adjudication_v48.csv",
-      "bytes": 226818,
+      "size_bytes": 226818,
       "sha256": "05ad2839116e3d1aefdbd43db3b140dc5b7e7a862c5846ace3dcd01b7467453f"
     },
     {
       "path": "submission_v48/editorial_unblinded/cover_letter_medonc_v48.md",
-      "bytes": 2243,
+      "size_bytes": 2243,
       "sha256": "f8118c544feef16005b1398acb63809290828093b26f085babb330dd9d10dcf8"
     },
     {
       "path": "submission_v48/editorial_unblinded/highlights_v48.md",
-      "bytes": 309,
+      "size_bytes": 309,
       "sha256": "f109fbaa17f5a73fe6c2402b8cc58d840e8c342b82d863c3de0934f563fec83e"
     },
     {
       "path": "submission_v48/editorial_unblinded/title_page_v48.docx",
-      "bytes": 12266,
+      "size_bytes": 12266,
       "sha256": "dc9d4f3ab945a8e887835d3fca2062bccb4a8b390a06e63a4de08d05baa6a973"
     }
   ]
