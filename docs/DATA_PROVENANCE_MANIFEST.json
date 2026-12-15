@@ -1,6 +1,6 @@
 {
   "manifest_version": "v4.8",
-  "generated_utc": "2026-12-15T17:40:45Z",
+  "generated_utc": "2026-12-15T17:41:18Z",
   "raw_datasets_and_api_snapshots": [
     {
       "path": "raw/HNSC_clinicalMatrix.tsv",
@@ -29,53 +29,53 @@
     },
     {
       "path": "raw/api_snapshots/ctgov_v2_full_20261214T081620Z.json",
-      "bytes": 18188358,
-      "sha256": "ee71a998f6628527cf3d33f9d0b29f67a5f33d96efe01785751a4b22ed37cb7d"
+      "bytes": 17764712,
+      "sha256": "69ebd92824b2bbe9d7e0b5e3af0807638b1d4a18c52c3087bc31399a7e2d55a5"
     },
     {
       "path": "raw/api_snapshots/ctgov_v2_queries_20261214T073324Z.json",
-      "bytes": 2792293,
-      "sha256": "1926cdd1feea017fa4cf09a368e6de918d62c4a07f62be6a0e7a650549f9610a"
+      "bytes": 2727360,
+      "sha256": "d61cbc73eb60f64973a5beb09e28a0063ed57f49f1d02343982147d642587056"
     },
     {
       "path": "raw/api_snapshots/ctgov_v2_synonym_full_20261214T112520Z.json",
-      "bytes": 18191273,
-      "sha256": "26fd8f5794350635d8a1cd15b27fbdadff5731b12d9975f78959b6e9f1c216cc"
+      "bytes": 17767626,
+      "sha256": "d87598b3e34dafdade1b985c2391a9b4116a289985d1cbd91cd5df1a6f367392"
     },
     {
       "path": "raw/api_snapshots/dgidb_arm_a_genes_20261214T073225Z.json",
-      "bytes": 658959,
-      "sha256": "c5f1914be400d159ecc9279f207a7f9edfa6eae23ccdc2bf1ae0399d573e517c"
+      "bytes": 638790,
+      "sha256": "d3ac28b91ad8ade1d14e30993554ce8bd962ee21de9cff41dcecb7ae4dfd880e"
     },
     {
       "path": "raw/api_snapshots/dgidb_arm_b_protectors_20261214T090042Z.json",
-      "bytes": 33549,
-      "sha256": "a3cdfb8f942ceccbcc2361cef3ff13e310a014805934be9425274ff6cf1027dd"
+      "bytes": 32291,
+      "sha256": "6b3b12de56e20b5198876cab03553499d6547b9565250a571b6c177c466d0f05"
     },
     {
       "path": "raw/primary-screen-replicate-collapsed-logfold-change.csv",
-      "bytes": 41254209,
-      "sha256": "25efc741b372b30d38629cb139a388e989663fba597e55fff5f6c2bb7cdeb75a"
+      "bytes": 41253630,
+      "sha256": "627db7482cdf0998bae9c1062f19705d579d017399d67011533bf73e9796f633"
     },
     {
       "path": "raw/radbionet_hnscc_radioresistance.csv",
-      "bytes": 23769,
-      "sha256": "f2fb8f69b3fd03a5fc71156495582197a7d9bf8db56036cd3c0a1a55600d965d"
+      "bytes": 23729,
+      "sha256": "81eab89d8c5bc34b3aa2dc7dcf43a0fd0b896b7dc0a7d2cf4bdae7f18a223f59"
     },
     {
       "path": "raw/radbionet_mucositis.csv",
-      "bytes": 6579,
-      "sha256": "edbb4559dbfc2e5aba38a26cd0cfaf476f2f00c16fe478dddcfb0af647487aea"
+      "bytes": 6569,
+      "sha256": "dbeada244dfc0f8cf91350d62436d96dd5627ed22d298ed7eb0185067d532a9d"
     },
     {
       "path": "raw/radbionet_protectors.csv",
-      "bytes": 5832,
-      "sha256": "98195786541d5a899052b2f8c80ec14966028eb9bfa1825182d7d8cb857309f4"
+      "bytes": 5822,
+      "sha256": "6441d5aaeb68a820d58f9a334f5088e1edf5e54a2e10948cbe6268e79d342723"
     },
     {
       "path": "raw/radioprotectors_org.csv",
-      "bytes": 79,
-      "sha256": "9dadae208bb6eb08cc25498fed6319455fbfef595a54ab64d7da88588ab42798"
+      "bytes": 78,
+      "sha256": "a058b596247e15e4a9e80aaefc5fed2df2d702a58876848dd72f9c5e421ea65f"
     }
   ],
   "repo_tracked_code_config_outputs": [
