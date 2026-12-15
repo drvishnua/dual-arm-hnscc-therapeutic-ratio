@@ -1,0 +1,9 @@
+Protector_Drug,Retrieved_Records,Confirmed_HNSCC_Eligibility_Adjudicated,HN_Histology_Unspecified_Eligibility_Adjudicated,Manual_Override_Accepted,Final_Confirmed_HNSCC_Plus_Override,Excluded_Withdrawn,Excluded_Zero_Enrolment_Terminated_Or_Suspended,Recruiting,Active_Not_Recruiting,Enrolling_By_Invitation,Not_Yet_Recruiting,Completed_With_Results,Completed_No_Results,Terminated_With_Results,Terminated_No_Results,Suspended,Withdrawn,Expanded_Access_Or_Withheld,Unknown,Arm_RT_Backbone_Breakdown,Adjudicated_Confirmed_HNSCC_NCT_List,Adjudicated_Histology_Unspecified_NCT_List,Withdrawn_Or_Zero_Enrolment_NCT_List
+Benzydamine,18,1,4,0,1,0,0,0,0,0,0,0,4,0,0,0,0,0,1,Explicit_In_Arm_RT:1; Uniform_RT_Only_Backbone_Supportive_Care:4,NCT00814359,NCT05323058; NCT06862817; NCT06879366; NCT07467759,
+Pentoxifylline,1,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Uniform_RT_Backbone_CoIntervention:1,NCT02397486,,
+Avasopasem,5,4,0,0,4,0,0,0,0,0,0,3,1,0,0,0,0,0,0,Explicit_In_Arm_RT:3; Uniform_CRT_Backbone_Supportive_Care:1,NCT01921426; NCT02508389; NCT03689712; NCT04529850,,
+BMX-001,3,2,0,0,2,1,0,1,0,0,0,1,0,0,0,0,0,0,0,Explicit_In_Arm_RT:2,NCT02990468; NCT06532279,,NCT04607642
+Melatonin,3,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Uniform_CRT_Backbone_Supportive_Care:1,NCT02630004,,
+Curcumin,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,None,,,
+Amifostine,3,1,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,Explicit_In_Arm_RT:1,NCT00503776,,NCT01288625
+Palifermin,15,4,0,0,4,3,0,0,0,0,0,2,1,1,0,0,0,0,0,Explicit_In_Arm_RT:4,NCT00101582; NCT00131638; NCT00360971; NCT00626639,,NCT00540332; NCT00728585; NCT01797952

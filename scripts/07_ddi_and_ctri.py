@@ -1,4 +1,4 @@
-"""v4.7 ClinicalTrials.gov v2 Adjudication (10-Category Status Taxonomy, Explicit Universal-RT Backbone Verification, Synced 4-Field Overrides, 5-Condition Pair Check) + Pairwise DDI."""
+"""v4.8 ClinicalTrials.gov v2 Adjudication (14-Value Official Status Taxonomy, Decoupled Eligibility Exclusion, Explicit Universal-RT Backbone Verification) + Pairwise DDI."""
 
 import argparse
 from datetime import datetime, timezone
@@ -13,44 +13,114 @@ import requests
 CTGOV_URL = "https://clinicaltrials.gov/api/v2/studies"
 CONCURRENT_TEMPORAL_SET = {"Standard_Concurrent", "Conditional_Concurrent", "Response_Selected_Concurrent"}
 
-REGISTRY_STATUS_CATEGORIES = [
+OFFICIAL_CTGOV_OVERALL_STATUSES = {
+    "RECRUITING",
+    "ACTIVE_NOT_RECRUITING",
+    "ENROLLING_BY_INVITATION",
+    "NOT_YET_RECRUITING",
+    "COMPLETED",
+    "TERMINATED",
+    "SUSPENDED",
+    "WITHDRAWN",
+    "AVAILABLE",
+    "NO_LONGER_AVAILABLE",
+    "TEMPORARILY_NOT_AVAILABLE",
+    "APPROVED_FOR_MARKETING",
+    "WITHHELD",
+    "UNKNOWN",
+}
+
+REGISTRY_STATUS_CATEGORIES_V48 = [
     "Recruiting",
     "Active_Not_Recruiting",
+    "Enrolling_By_Invitation",
     "Not_Yet_Recruiting",
     "Completed_With_Results",
     "Completed_No_Results",
     "Terminated_With_Results",
     "Terminated_No_Results",
     "Suspended",
+    "Withdrawn",
+    "Available",
+    "No_Longer_Available",
+    "Temporarily_Not_Available",
+    "Approved_For_Marketing",
+    "Withheld",
     "Unknown",
-    "Withdrawn_Or_Zero_Enrolment",
 ]
 
+SUMMARY_STATUS_COLUMNS_V48 = [
+    "Recruiting",
+    "Active_Not_Recruiting",
+    "Enrolling_By_Invitation",
+    "Not_Yet_Recruiting",
+    "Completed_With_Results",
+    "Completed_No_Results",
+    "Terminated_With_Results",
+    "Terminated_No_Results",
+    "Suspended",
+    "Withdrawn",
+    "Expanded_Access_Or_Withheld",
+    "Unknown",
+]
 
-def _classify_registry_status_v47(overall_status: str, enrollment_count: int | None, has_results_posted: bool) -> str:
+OTHER_STATUS_CATS_V48 = {
+    "Available",
+    "No_Longer_Available",
+    "Temporarily_Not_Available",
+    "Approved_For_Marketing",
+    "Withheld",
+}
+
+
+def classify_registry_status_v48(overall_status: str, has_results_posted: bool) -> str:
     st = str(overall_status or "").strip().upper()
-    enr = enrollment_count if enrollment_count is not None else -1
-    if st == "WITHDRAWN" or (st in {"TERMINATED", "SUSPENDED"} and enr == 0):
-        return "Withdrawn_Or_Zero_Enrolment"
-    if st == "RECRUITING":
-        return "Recruiting"
-    if st == "ACTIVE_NOT_RECRUITING":
-        return "Active_Not_Recruiting"
-    if st == "NOT_YET_RECRUITING":
-        return "Not_Yet_Recruiting"
-    if st == "COMPLETED":
-        return "Completed_With_Results" if has_results_posted else "Completed_No_Results"
-    if st == "TERMINATED":
-        return "Terminated_With_Results" if has_results_posted else "Terminated_No_Results"
-    if st == "SUSPENDED":
-        return "Suspended"
-    if st == "UNKNOWN":
-        return "Unknown"
-    if st == "ENROLLING_BY_INVITATION":
-        return "Enrolling_By_Invitation"
-    if st == "AVAILABLE":
-        return "Available"
-    raise ValueError(f"Unrecognised ClinicalTrials.gov overallStatus: {st!r}")
+    if st not in OFFICIAL_CTGOV_OVERALL_STATUSES:
+        raise ValueError(f"Unrecognised ClinicalTrials.gov overallStatus: {st!r}")
+    mapping = {
+        "RECRUITING": "Recruiting",
+        "ACTIVE_NOT_RECRUITING": "Active_Not_Recruiting",
+        "ENROLLING_BY_INVITATION": "Enrolling_By_Invitation",
+        "NOT_YET_RECRUITING": "Not_Yet_Recruiting",
+        "COMPLETED": "Completed_With_Results" if has_results_posted else "Completed_No_Results",
+        "TERMINATED": "Terminated_With_Results" if has_results_posted else "Terminated_No_Results",
+        "SUSPENDED": "Suspended",
+        "WITHDRAWN": "Withdrawn",
+        "AVAILABLE": "Available",
+        "NO_LONGER_AVAILABLE": "No_Longer_Available",
+        "TEMPORARILY_NOT_AVAILABLE": "Temporarily_Not_Available",
+        "APPROVED_FOR_MARKETING": "Approved_For_Marketing",
+        "WITHHELD": "Withheld",
+        "UNKNOWN": "Unknown",
+    }
+    return mapping[st]
+
+
+def _derive_eligibility_exclusion_reason(query_type: str, res: dict, f: dict, verdict: str = "") -> str:
+    if query_type == "Dual_Pair_HNSCC":
+        if verdict == "ADJUDICATED_SAME_ARM_PAIR":
+            return "None_Eligible"
+        if f["overall_status"] == "WITHDRAWN":
+            return "Excluded_Withdrawn"
+        if f["is_withdrawn_or_zero"]:
+            return "Excluded_Zero_Enrolment_Terminated_Or_Suspended"
+        return "Excluded_Not_Dedicated_Pair_Or_No_Overlap"
+
+    if res.get("Arm_Level_Eligibility_Adjudicated"):
+        return "None_Eligible"
+    if f["overall_status"] == "WITHDRAWN":
+        return "Excluded_Withdrawn"
+    if f["is_withdrawn_or_zero"]:
+        return "Excluded_Zero_Enrolment_Terminated_Or_Suspended"
+    v_str = str(res.get("Adjudication_Verdict", ""))
+    ftemp = str(res.get("Final_Temporal_Category", ""))
+    if res.get("rt_arm_linkage_status") == "Unknown_Unlabelled_RT_Intervention" or "REJECTED_ARM_UNCONFIRMED" in v_str or "Manual_Backbone_Review_Required" in v_str:
+        return "Excluded_Unlabelled_RT_Linkage"
+    if "Sequential" in ftemp or "SEQUENTIAL" in v_str:
+        return "Excluded_Sequential_Regimen"
+    if "Uncertain" in ftemp or "UNCERTAIN" in v_str:
+        return "Excluded_Temporal_Uncertain"
+    return "Excluded_NonMucosal_Or_Diagnostic"
 
 
 def build_or_clause(terms: list[str]) -> str:
@@ -125,11 +195,7 @@ def _extract_study_fields(study: dict) -> dict:
     is_withdrawn_zero = (overall_status == "WITHDRAWN") or (
         overall_status in {"TERMINATED", "SUSPENDED"} and enroll_int == 0
     )
-    reg_status_cat = _classify_registry_status_v47(
-        overall_status,
-        enroll_int if enroll_int >= 0 else None,
-        has_results,
-    )
+    reg_status_cat = classify_registry_status_v48(overall_status, has_results)
 
     return {
         "nct_id": ident.get("nctId", ""),
@@ -137,6 +203,7 @@ def _extract_study_fields(study: dict) -> dict:
         "overall_status": overall_status,
         "registry_status_category": reg_status_cat,
         "enrollment_count": enroll_int if enroll_int >= 0 else None,
+        "has_participants": bool(enroll_int > 0),
         "has_results_posted": has_results,
         "primary_completion_date": prim_comp_date,
         "last_update_post_date": last_upd_date,
@@ -738,8 +805,8 @@ def main() -> None:
     outputs_dir.mkdir(parents=True, exist_ok=True)
     snap_dir.mkdir(parents=True, exist_ok=True)
 
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v47.json").read_text(encoding="utf-8"))
-    man = json.loads((root / "config" / "manual_trial_adjudication_v47.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v48.json").read_text(encoding="utf-8"))
+    man = json.loads((root / "config" / "manual_trial_adjudication_v48.json").read_text(encoding="utf-8"))
     man_entries = man["entries"]
     man_lookup = {(e["query_type"], e["query_agent"], e["nct_id"]): e for e in man_entries}
     bound_keys: set[tuple[str, str, str]] = set()
@@ -749,8 +816,8 @@ def main() -> None:
         **{k: v["ctgov_search_synonyms"] for k, v in reg["arm_b_protectors"].items()},
     }
 
-    arm_a_df = pd.read_csv(processed_dir / "arm_a_drugs_vetted_v47.csv")
-    arm_b_df = pd.read_csv(processed_dir / "arm_b_expanded_vetted_v47.csv")
+    arm_a_df = pd.read_csv(processed_dir / "arm_a_drugs_vetted_v48.csv")
+    arm_b_df = pd.read_csv(processed_dir / "arm_b_expanded_vetted_v48.csv")
     arm_b_pool = arm_b_df[arm_b_df["In_Clinical_Pool"] == True].copy()
 
     sens_list = arm_a_df["drug_key"].tolist()
@@ -808,7 +875,8 @@ def main() -> None:
             "NonMucosal_or_Diagnostic_Excluded": set(),
             "Withdrawn_Or_Zero_Enrolment_Excluded": set(),
         }
-        status_counts_a = {cat: 0 for cat in REGISTRY_STATUS_CATEGORIES}
+        status_counts_a = {col: 0 for col in SUMMARY_STATUS_COLUMNS_V48}
+        excl_wd_a, excl_zero_a = 0, 0
         for st in sts:
             nct_tmp = ((st.get("protocolSection") or {}).get("identificationModule") or {}).get("nctId", "")
             m_key = ("ArmA_HNSCC_Concurrent_RT", s, nct_tmp)
@@ -820,17 +888,26 @@ def main() -> None:
             nct = f["nct_id"]
             b = res["ArmA_Bucket"]
             b_sets[b].add(nct)
+            excl_reason = _derive_eligibility_exclusion_reason("ArmA_HNSCC_Concurrent_RT", res, f)
+            if excl_reason == "Excluded_Withdrawn":
+                excl_wd_a += 1
+            elif excl_reason == "Excluded_Zero_Enrolment_Terminated_Or_Suspended":
+                excl_zero_a += 1
             if res["Arm_Level_Eligibility_Adjudicated"]:
                 cat = f["registry_status_category"]
-                status_counts_a[cat] = status_counts_a.get(cat, 0) + 1
+                col_k = "Expanded_Access_Or_Withheld" if cat in OTHER_STATUS_CATS_V48 else cat
+                status_counts_a[col_k] = status_counts_a.get(col_k, 0) + 1
             adj_rows.append({
                 "Query_Type": "ArmA_HNSCC_Concurrent_RT", "Query_Target": s, "Query_Term": term,
                 "Raw_TotalCount": qobj.get("totalCount", 0), "NCT_ID": nct, "Title": f["title"],
+                "Original_ClinicalTrials_Status": f["overall_status"],
                 "Overall_Status": f["overall_status"],
                 "Registry_Status_Category": f["registry_status_category"],
                 "Enrollment_Count": f["enrollment_count"],
+                "Has_Participants": f["has_participants"],
                 "Has_Results_Posted": f["has_results_posted"], "Primary_Completion_Date": f["primary_completion_date"],
                 "Last_Update_Post_Date": f["last_update_post_date"], "Is_Withdrawn_Or_Zero_Enrolment": f["is_withdrawn_or_zero"],
+                "Eligibility_Exclusion_Reason": excl_reason,
                 "Anatomical_Site_Category": res["Anatomical_Site_Category"],
                 "RT_Modality": res["RT_Modality"],
                 "Auto_Drug_Admin_Period": res["Auto_Drug_Admin_Period"],
@@ -868,6 +945,8 @@ def main() -> None:
             "Uncertain": len(b_sets["Uncertain"]),
             "NonMucosal_or_Diagnostic_Excluded": len(b_sets["NonMucosal_or_Diagnostic_Excluded"]),
             "Withdrawn_Or_Zero_Enrolment_Excluded": len(b_sets["Withdrawn_Or_Zero_Enrolment_Excluded"]),
+            "Excluded_Withdrawn": excl_wd_a,
+            "Excluded_Zero_Enrolment_Terminated_Or_Suspended": excl_zero_a,
             **status_counts_a,
             "Adjudicated_Standard_Concurrent_NCT_List": "; ".join(sorted(b_sets["Standard_Concurrent"])),
             "Adjudicated_Conditional_Or_Response_NCT_List": "; ".join(sorted(b_sets["Conditional_Concurrent"] | b_sets["Response_Selected_Concurrent"])),
@@ -882,7 +961,8 @@ def main() -> None:
         sts = qobj.get("studies", [])
         syns = syn_map[p]
         conf_hnscc_ncts, hist_unspec_ncts, ov_ncts, wd_ncts = set(), set(), set(), set()
-        status_counts_b = {cat: 0 for cat in REGISTRY_STATUS_CATEGORIES}
+        status_counts_b = {col: 0 for col in SUMMARY_STATUS_COLUMNS_V48}
+        excl_wd_b, excl_zero_b = 0, 0
         link_counts: dict[str, int] = {}
         for st in sts:
             nct_tmp = ((st.get("protocolSection") or {}).get("identificationModule") or {}).get("nctId", "")
@@ -893,13 +973,18 @@ def main() -> None:
             res = adjudicate_arm_b_v47(st, syns, mr)
             f = res["f"]
             nct = f["nct_id"]
+            excl_reason = _derive_eligibility_exclusion_reason("ArmB_Mucositis_RT", res, f)
+            if excl_reason == "Excluded_Withdrawn":
+                excl_wd_b += 1
+            elif excl_reason == "Excluded_Zero_Enrolment_Terminated_Or_Suspended":
+                excl_zero_b += 1
             if f["is_withdrawn_or_zero"]:
                 wd_ncts.add(nct)
-                status_counts_b["Withdrawn_Or_Zero_Enrolment"] += 1
             elif res["Arm_Level_Eligibility_Adjudicated"]:
                 assert res["Final_Temporal_Category"] in CONCURRENT_TEMPORAL_SET, f"Non-concurrent Arm B pass: {nct}"
                 cat = f["registry_status_category"]
-                status_counts_b[cat] = status_counts_b.get(cat, 0) + 1
+                col_k = "Expanded_Access_Or_Withheld" if cat in OTHER_STATUS_CATS_V48 else cat
+                status_counts_b[col_k] = status_counts_b.get(col_k, 0) + 1
                 if res["Manual_Override_Applied"] and mr["binding_decision"] == "INCLUDE":
                     ov_ncts.add(nct)
                 elif res["Anatomical_Site_Category"] == "Confirmed_Mucosal_HNSCC":
@@ -912,11 +997,14 @@ def main() -> None:
             adj_rows.append({
                 "Query_Type": "ArmB_Mucositis_RT", "Query_Target": p, "Query_Term": term,
                 "Raw_TotalCount": qobj.get("totalCount", 0), "NCT_ID": nct, "Title": f["title"],
+                "Original_ClinicalTrials_Status": f["overall_status"],
                 "Overall_Status": f["overall_status"],
                 "Registry_Status_Category": f["registry_status_category"],
                 "Enrollment_Count": f["enrollment_count"],
+                "Has_Participants": f["has_participants"],
                 "Has_Results_Posted": f["has_results_posted"], "Primary_Completion_Date": f["primary_completion_date"],
                 "Last_Update_Post_Date": f["last_update_post_date"], "Is_Withdrawn_Or_Zero_Enrolment": f["is_withdrawn_or_zero"],
+                "Eligibility_Exclusion_Reason": excl_reason,
                 "Anatomical_Site_Category": res["Anatomical_Site_Category"],
                 "RT_Modality": res["RT_Modality"],
                 "Auto_Drug_Admin_Period": res["Auto_Drug_Admin_Period"],
@@ -952,6 +1040,8 @@ def main() -> None:
             "HN_Histology_Unspecified_Eligibility_Adjudicated": len(hist_unspec_ncts),
             "Manual_Override_Accepted": len(ov_ncts),
             "Final_Confirmed_HNSCC_Plus_Override": len(final_conf),
+            "Excluded_Withdrawn": excl_wd_b,
+            "Excluded_Zero_Enrolment_Terminated_Or_Suspended": excl_zero_b,
             **status_counts_b,
             "Arm_RT_Backbone_Breakdown": bk_str,
             "Adjudicated_Confirmed_HNSCC_NCT_List": "; ".join(final_conf),
@@ -977,14 +1067,18 @@ def main() -> None:
                 nct = f["nct_id"]
                 if verdict == "ADJUDICATED_SAME_ARM_PAIR" and arm_v:
                     valid_n += 1
+                excl_reason = _derive_eligibility_exclusion_reason("Dual_Pair_HNSCC", res, f, verdict)
                 adj_rows.append({
                     "Query_Type": "Dual_Pair_HNSCC", "Query_Target": f"{s}+{p}", "Query_Term": term,
                     "Raw_TotalCount": qobj.get("totalCount", 0), "NCT_ID": nct, "Title": f["title"],
+                    "Original_ClinicalTrials_Status": f["overall_status"],
                     "Overall_Status": f["overall_status"],
                     "Registry_Status_Category": f["registry_status_category"],
                     "Enrollment_Count": f["enrollment_count"],
+                    "Has_Participants": f["has_participants"],
                     "Has_Results_Posted": f["has_results_posted"], "Primary_Completion_Date": f["primary_completion_date"],
                     "Last_Update_Post_Date": f["last_update_post_date"], "Is_Withdrawn_Or_Zero_Enrolment": f["is_withdrawn_or_zero"],
+                    "Eligibility_Exclusion_Reason": excl_reason,
                     "Anatomical_Site_Category": res["Anatomical_Site_Category"],
                     "RT_Modality": res["RT_Modality"],
                     "Auto_Drug_Admin_Period": res["Auto_Drug_Admin_Period"],
@@ -1011,24 +1105,26 @@ def main() -> None:
             pair_counts[(s, p)] = valid_n
 
     unbound = set(man_lookup.keys()) - bound_keys
-    assert not unbound, f"Unbound manual_trial_adjudication_v47.json entries: {sorted(unbound)}"
+    assert not unbound, f"Unbound manual_trial_adjudication_v48.json entries: {sorted(unbound)}"
     print(f"Binding assertion PASS: all {len(man_lookup)} manual adjudication entries bound to snapshot records.")
+
+    adj_df = pd.DataFrame(adj_rows)
+    assert set(adj_df["Registry_Status_Category"]).issubset(set(REGISTRY_STATUS_CATEGORIES_V48)), "Unexpected Registry_Status_Category"
 
     arm_b_sum_df = pd.DataFrame(arm_b_sum_rows)
     active_check = {
-        r["Protector_Drug"]: int(r["Recruiting"]) + int(r["Active_Not_Recruiting"])
+        r["Protector_Drug"]: int(r["Recruiting"]) + int(r["Active_Not_Recruiting"]) + int(r["Enrolling_By_Invitation"])
         for _, r in arm_b_sum_df.iterrows()
     }
-    assert active_check["Benzydamine"] == 0, f"Expected Benzydamine active=0, got {active_check['Benzydamine']}"
-    assert active_check["Amifostine"] == 0, f"Expected Amifostine active=0, got {active_check['Amifostine']}"
-    assert active_check["Palifermin"] == 0, f"Expected Palifermin active=0, got {active_check['Palifermin']}"
-    assert active_check["BMX-001"] == 1, f"Expected BMX-001 active=1, got {active_check['BMX-001']}"
-    print("Arm B 10-category status assertion PASS (Recruiting+Active_Not_Recruiting: Benzydamine=0, Amifostine=0, Palifermin=0, BMX-001=1).")
+    assert active_check["Benzydamine"] == 0, f"Expected Benzydamine open-enrol=0, got {active_check['Benzydamine']}"
+    assert active_check["Amifostine"] == 0, f"Expected Amifostine open-enrol=0, got {active_check['Amifostine']}"
+    assert active_check["Palifermin"] == 0, f"Expected Palifermin open-enrol=0, got {active_check['Palifermin']}"
+    assert active_check["BMX-001"] == 1, f"Expected BMX-001 open-enrol=1, got {active_check['BMX-001']}"
+    print("Arm B 16-category status assertion PASS (Recruiting+Active_Not_Recruiting+Enrolling_By_Invitation: Benzydamine=0, Amifostine=0, Palifermin=0, BMX-001=1).")
 
-    adj_df = pd.DataFrame(adj_rows)
-    adj_df.to_csv(processed_dir / "trial_adjudication_ctgov_v47.csv", index=False)
-    pd.DataFrame(arm_a_sum_rows).to_csv(processed_dir / "arm_a_ctgov_summary_v47.csv", index=False)
-    arm_b_sum_df.to_csv(processed_dir / "arm_b_ctgov_summary_v47.csv", index=False)
+    adj_df.to_csv(processed_dir / "trial_adjudication_ctgov_v48.csv", index=False, lineterminator="\n")
+    pd.DataFrame(arm_a_sum_rows).to_csv(processed_dir / "arm_a_ctgov_summary_v48.csv", index=False, lineterminator="\n")
+    arm_b_sum_df.to_csv(processed_dir / "arm_b_ctgov_summary_v48.csv", index=False, lineterminator="\n")
 
     ddi_rows = []
     merged_rows = []
@@ -1069,8 +1165,8 @@ def main() -> None:
                 **ddi,
             })
 
-    pd.DataFrame(ddi_rows).to_csv(processed_dir / "ddi_pairwise_v47.csv", index=False)
-    pd.DataFrame(merged_rows).to_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v47.csv", index=False)
+    pd.DataFrame(ddi_rows).to_csv(processed_dir / "ddi_pairwise_v48.csv", index=False, lineterminator="\n")
+    pd.DataFrame(merged_rows).to_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v48.csv", index=False, lineterminator="\n")
     print(f"Adjudicated {len(adj_df)} CT.gov records (unique NCTs: {adj_df['NCT_ID'].nunique()})")
 
 

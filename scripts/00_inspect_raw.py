@@ -43,7 +43,7 @@ def main() -> None:
         print(f"{fname}: {n_rows:,} rows x {n_cols:,} cols ({note})")
 
     out_md = processed_dir / "column_shapes_summary.md"
-    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"\nSaved full shape summary to {out_md}")
 
 

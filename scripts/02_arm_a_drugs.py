@@ -42,9 +42,9 @@ def main() -> None:
     processed_dir = root / "processed"
     snap_dir = root / "raw" / "api_snapshots"
     snap_dir.mkdir(parents=True, exist_ok=True)
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v47.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v48.json").read_text(encoding="utf-8"))
 
-    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v47.csv")
+    df = pd.read_csv(processed_dir / "arm_a_validated_targets_v48.csv")
     priority_df = df[(df["os_med_hr"] > 1.0) | ((df["unmatched_median_diff"] > 0.5) & (df["unmatched_mw_p"] < 0.01))]
     priority_genes = set(priority_df["symbol"].dropna().astype(str).tolist())
     priority_genes.update(["AKT1", "EGFR", "IL6", "CA9", "PRKDC", "HIF1A", "ATM", "ATR", "CHEK1"])
@@ -114,7 +114,7 @@ def main() -> None:
         columns=["gene", "drug_name", "concept_id", "approved", "anti_neoplastic", "interaction_score", "interaction_types", "directionality", "sources"],
     )
     out_path = processed_dir / "arm_a_sensitizer_drugs.csv"
-    out_df.to_csv(out_path, index=False)
+    out_df.to_csv(out_path, index=False, lineterminator="\n")
 
     # Programmatically match and retain the 6 curated Arm A candidates from canonical registry
     vetted_rows = []
@@ -158,8 +158,8 @@ def main() -> None:
         })
 
     vetted_df = pd.DataFrame(vetted_rows)
-    vetted_path = processed_dir / "arm_a_drugs_vetted_v47.csv"
-    vetted_df.to_csv(vetted_path, index=False)
+    vetted_path = processed_dir / "arm_a_drugs_vetted_v48.csv"
+    vetted_df.to_csv(vetted_path, index=False, lineterminator="\n")
     print(f"Saved {len(out_df)} DGIdb interactions and {len(vetted_df)} vetted Arm A candidates to {vetted_path}")
 
 

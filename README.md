@@ -1,8 +1,8 @@
-# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.7)
+# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.8)
 
-A reproducible, offline-replayable computational prioritisation pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitisation targets (Arm A) with oral mucositis mitigators (Arm B) across separated protector-level and pair-level Risk Gates and a five-component `0.0–80.0` Exploratory Prioritisation Index (nominal unadjusted OS = `0.0` default; differentiated PRISM `10/6/0`; investigator-defined Arm B evidence-priority weights `0–20`; decoupled 10-category ClinicalTrials.gov status taxonomy and explicit universal-RT backbone verification).
+A reproducible, offline-replayable computational prioritisation pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitisation targets (Arm A) with oral mucositis mitigators (Arm B) across separated protector-level and pair-level Risk Gates and a five-component `0.0–80.0` Exploratory Prioritisation Index (nominal unadjusted OS = `0.0` default; differentiated PRISM `10/6/0`; investigator-defined Arm B evidence-priority weights `0–20`; complete 14-value official ClinicalTrials.gov `overallStatus` / 16 mutually exclusive literal `Registry_Status_Category` taxonomy with decoupled `Eligibility_Exclusion_Reason`, explicit universal-RT backbone verification, automated `pytest` verification, and `.gitattributes` LF portability).
 
-## Complete Offline-Replayable v4.7 Pipeline & Rendering
+## Complete Offline-Replayable v4.8 Pipeline & Rendering
 
 Once raw datasets, frozen API snapshots (`raw/api_snapshots/`), and locked dependencies (`requirements-lock.txt`) are present, the entire pipeline replays offline:
 
@@ -20,10 +20,11 @@ python scripts/06_expand_arm_b_depmap.py
 python scripts/07_ddi_and_ctri.py --offline
 python scripts/09_tighten_depmap_and_score.py
 python scripts/09b_sensitivity_analysis.py
-python scripts/10j_plot_v47_figures.py
+python -m pytest -v tests/test_v48_pipeline_integrity.py
+python scripts/10k_plot_v48_figures.py
 python scripts/11_resolve_citations.py --verify-only
-quarto render outputs/manuscript_blinded_v47.qmd --to docx
-quarto render outputs/title_page_v47.qmd --to docx
+quarto render outputs/manuscript_blinded_v48.qmd --to docx
+quarto render outputs/title_page_v48.qmd --to docx
 python scripts/12_format_docx_tables.py
 ```
 
@@ -47,7 +48,8 @@ Large raw data files are excluded from Git via `.gitignore` (SHA-256 checksums f
 
 ## Documentation
 
-- Pipeline evolution and v1–v4.6 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
-- Canonical regulatory, evidence-priority weights, PK/DDI, US-FDA-strict availability, CT.gov synonyms & Risk-Gate registry: `config/arm_a_b_regulatory_registry_v46.json`
-- Binding manual clinical-trial adjudication log: `config/manual_trial_adjudication_v46.json`
+- Pipeline evolution and v1–v4.8 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
+- Canonical regulatory, evidence-priority weights, PK/DDI, US-FDA-strict availability, CT.gov synonyms & Risk-Gate registry: `config/arm_a_b_regulatory_registry_v48.json`
+- Binding manual clinical-trial adjudication log: `config/manual_trial_adjudication_v48.json`
+- Automated pipeline integrity & status taxonomy test suite: `tests/test_v48_pipeline_integrity.py`
 - Data provenance & SHA-256 manifest: `docs/DATA_PROVENANCE_MANIFEST.json`

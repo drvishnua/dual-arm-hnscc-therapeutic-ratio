@@ -74,7 +74,7 @@ def _unwrap_data_table(tbl):
 
 
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v47.docx")
+    doc_path = Path("outputs/manuscript_blinded_v48.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata
