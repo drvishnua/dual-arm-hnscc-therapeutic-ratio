@@ -1,0 +1,320 @@
+{
+  "version": "4.6",
+  "description": "Cloud Supervisor binding manual clinical-trial adjudication decisions with synchronized 4-field timeline overrides backed by frozen ClinicalTrials.gov v2 snapshot (2026-12-14).",
+  "entries": [
+    {
+      "nct_id": "NCT07882888",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Sequential_Neoadjuvant_Pre_Surgery",
+      "assigned_rt_admin_period": "Absent_Or_Postoperative",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Neoadjuvant iparomlimab + tuvonralimab + cetuximab prior to surgery without concurrent cetuximab+RT overlap."
+    },
+    {
+      "nct_id": "NCT06978829",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Sequential_Conversion_Pre_RT",
+      "assigned_rt_admin_period": "Subsequent_Or_Prior_RT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Conversion therapy stage (TP + cetuximab + tislelizumab) followed by surgery or radical RT."
+    },
+    {
+      "nct_id": "NCT01154920",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Sequential_Induction_Pre_RT",
+      "assigned_rt_admin_period": "Subsequent_Or_Prior_RT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "PCC/C-TPF induction regimen followed by radiotherapy without confirmed concurrent cetuximab+RT."
+    },
+    {
+      "nct_id": "NCT06306846",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Different_Arm_No_Concurrent_RT",
+      "assigned_rt_admin_period": "Different_Arm_SBRT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Neoadjuvant SBRT in experimental arm; cetuximab+immunochemotherapy is in a separate non-SBRT comparator arm."
+    },
+    {
+      "nct_id": "NCT06647563",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Sequential_Neoadjuvant_Pre_RT",
+      "assigned_rt_admin_period": "Subsequent_Or_Prior_RT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Neoadjuvant toripalimab + chemotherapy +/- cetuximab prior to standard-of-care radiotherapy."
+    },
+    {
+      "nct_id": "NCT00301028",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Sequential_Induction_Pre_RT",
+      "assigned_rt_admin_period": "Subsequent_Or_Prior_RT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Cetuximab, carboplatin, and paclitaxel followed by radiation therapy (sequential induction)."
+    },
+    {
+      "nct_id": "NCT01566435",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Conditional_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Conditional",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Definitive_Or_Adjuvant_Curative",
+      "rationale": "ACF induction followed by chemoradiotherapy where cetuximab is administered concurrently with IMRT for cisplatin-ineligible/conditional patients."
+    },
+    {
+      "nct_id": "NCT07441681",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Conditional_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Conditional",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Definitive_Or_Adjuvant_Curative",
+      "rationale": "Radiation plus cetuximab evaluated in patients unable to receive standard cisplatin."
+    },
+    {
+      "nct_id": "NCT03349710",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Conditional_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Conditional",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Definitive_Or_Adjuvant_Curative",
+      "rationale": "Cisplatin-ineligible HNSCC cohort."
+    },
+    {
+      "nct_id": "NCT00599131",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Response_Selected_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Response_Selected",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Definitive_Or_Adjuvant_Curative",
+      "rationale": "Cetuximab and RT restricted to laryngeal cancer patients who responded to one cycle of induction chemotherapy."
+    },
+    {
+      "nct_id": "NCT00508664",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Response_Selected_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Response_Selected",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Definitive_Or_Adjuvant_Curative",
+      "rationale": "Larynx preservation trial stratifying concurrent RT +/- cetuximab by induction chemotherapy responder status."
+    },
+    {
+      "nct_id": "NCT00906360",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "NonMucosal_Salivary",
+      "assigned_drug_admin_period": "Excluded_Non_Mucosal_Site",
+      "assigned_rt_admin_period": "Excluded_Non_Mucosal_Site",
+      "assigned_rt_intent": "Excluded_Non_Mucosal_Site",
+      "rationale": "Salivary gland cancer rather than mucosal HNSCC."
+    },
+    {
+      "nct_id": "NCT07217028",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "NonMucosal_or_Diagnostic",
+      "assigned_drug_admin_period": "Diagnostic_PET_Imaging_Only",
+      "assigned_rt_admin_period": "Non_RT_Diagnostic",
+      "assigned_rt_intent": "Diagnostic_Imaging",
+      "rationale": "Diagnostic [18F]NOTA-ABY030 PET/CT dosimetry imaging study without therapeutic RT."
+    },
+    {
+      "nct_id": "NCT01979211",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "CETUXIMAB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "NonMucosal_Cutaneous",
+      "assigned_drug_admin_period": "Excluded_Cutaneous_SCC",
+      "assigned_rt_admin_period": "Excluded_Cutaneous_SCC",
+      "assigned_rt_intent": "Excluded_Cutaneous_SCC",
+      "rationale": "Cutaneous squamous cell carcinoma of the head and neck rather than mucosal HNSCC."
+    },
+    {
+      "nct_id": "NCT01732640",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Sequential_Induction_Pre_RT",
+      "assigned_rt_admin_period": "Subsequent_Or_Prior_RT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Afatinib/carboplatin/paclitaxel induction chemotherapy prior to RT."
+    },
+    {
+      "nct_id": "NCT01427478",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Post_CRT_Maintenance_Or_Adjuvant",
+      "assigned_rt_admin_period": "Prior_Completed_CRT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Post-chemoradiotherapy adjuvant/maintenance afatinib."
+    },
+    {
+      "nct_id": "NCT01345669",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Post_CRT_Maintenance_Or_Adjuvant",
+      "assigned_rt_admin_period": "Prior_Completed_CRT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Post-chemoradiotherapy maintenance afatinib."
+    },
+    {
+      "nct_id": "NCT01824823",
+      "query_type": "ArmA_HNSCC_Concurrent_RT",
+      "query_agent": "AFATINIB",
+      "binding_decision": "EXCLUDE",
+      "assigned_temporal_category": "Sequential",
+      "assigned_drug_admin_period": "Post_CRT_Maintenance_Or_Adjuvant",
+      "assigned_rt_admin_period": "Prior_Completed_CRT",
+      "assigned_rt_intent": "Sequential_Or_Maintenance",
+      "rationale": "Post-chemoradiotherapy adjuvant afatinib."
+    },
+    {
+      "nct_id": "NCT02397486",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Pentoxifylline",
+      "binding_decision": "INCLUDE",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_RT",
+      "assigned_backbone": "Uniform_RT_Backbone_CoIntervention",
+      "rationale": "CT.gov briefTitle omits 'mucositis', but published RCT (Sayed et al., Med Oncol 2019, PMID 31748905) evaluates pentoxifylline + vitamin E during HNSCC RT."
+    },
+    {
+      "nct_id": "NCT04607642",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "BMX-001",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_Loading_Plus_IntraRT_Maintenance",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_CRT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_CRT",
+      "rationale": "Planned concurrent loading dose + intra-RT maintenance during cisplatin CRT; WITHDRAWN with 0 enrolled so excluded from active/completed counts."
+    },
+    {
+      "nct_id": "NCT02630004",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Melatonin",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_CRT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_CRT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_CRT",
+      "rationale": "Melatonin oral gel 3% administered 2-3 days pre-systemic through concurrent CRT and 1-4 weeks post-RT; eligibility criteria confirm stage III-IV HNSCC."
+    },
+    {
+      "nct_id": "NCT03833570",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Melatonin",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_RT",
+      "rationale": "Melatonin 10 mg rapid-release capsules administered during radiotherapy for prevention of radiation-induced oral mucositis."
+    },
+    {
+      "nct_id": "NCT03689712",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Avasopasem",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_Daily_Prior_To_RT",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_CRT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_CRT",
+      "rationale": "Phase III ROMAN trial of avasopasem 90 mg IV daily prior to each IMRT fraction on uniform CRT backbone."
+    },
+    {
+      "nct_id": "NCT06862817",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Benzydamine",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_RT",
+      "rationale": "Benzydamine 0.15% mouth gel administered during head-and-neck radiotherapy to prevent oral mucositis."
+    },
+    {
+      "nct_id": "NCT06879366",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Benzydamine",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_RT",
+      "rationale": "Benzydamine 0.15% oral gel administered during head-and-neck radiotherapy for prevention of radiation-induced oral mucositis."
+    },
+    {
+      "nct_id": "NCT07467759",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Benzydamine",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT_No_Chemo",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_RT",
+      "rationale": "Benzydamine 0.15% oral spray during high-dose RT (>=50 Gy) explicitly without concurrent chemotherapy."
+    },
+    {
+      "nct_id": "NCT05323058",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "Benzydamine",
+      "binding_decision": "RECLASSIFY_TEMPORAL",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "assigned_drug_admin_period": "Concurrent_With_RT_Supportive",
+      "assigned_rt_admin_period": "Definitive_Or_Adjuvant_RT",
+      "assigned_rt_intent": "Supportive_Care_Concurrent_RT",
+      "rationale": "Benzydamine 0.15% oral spray four times daily and 30 min prior to each radiotherapy session."
+    },
+    {
+      "nct_id": "NCT06532279",
+      "query_type": "ArmB_Mucositis_RT",
+      "query_agent": "BMX-001",
+      "binding_decision": "NOTE_ONLY",
+      "assigned_temporal_category": "Standard_Concurrent",
+      "rationale": "NRG-CC013 Phase II HNSCC CRT trial with explicit IMRT/IGRT + cisplatin + BMX-001 in Arm 2."
+    },
+    {
+      "nct_id": "NCT02630004",
+      "query_type": "Dual_Pair_HNSCC",
+      "query_agent": "CETUXIMAB+Melatonin",
+      "binding_decision": "NOTE_ONLY",
+      "assigned_temporal_category": "Background_CRT_CoExposure_Not_Dedicated_Combination_Trial",
+      "rationale": "Randomised melatonin gel vs placebo during HNSCC CRT where participants received background cisplatin or cetuximab; not a dedicated cetuximab-melatonin combination trial."
+    }
+  ]
+}

@@ -10,10 +10,12 @@ outputs/vancouver.csl
 outputs/archive_v1_v42/
 outputs/archive_v1_v43/
 outputs/archive_v1_v44/
+outputs/archive_v1_v45/
 processed/archive_v1_v3/
 submission_v43/
 submission_v44/
 submission_v45/
+submission_v46/
 column_shapes_summary.md
 ~$*
 .quarto/

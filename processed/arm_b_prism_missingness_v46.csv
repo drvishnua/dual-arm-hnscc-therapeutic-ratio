@@ -1,0 +1,9 @@
+Protector_Drug,Matched_PRISM_Cols,Total_PRISM_HNSCC_Lines,n_non_missing,n_missing,completeness_pct
+Benzydamine,1,28,28,0,100.0
+Pentoxifylline,1,28,28,0,100.0
+Avasopasem,0,28,0,28,0.0
+BMX-001,0,28,0,28,0.0
+Melatonin,1,28,28,0,100.0
+Curcumin,1,28,28,0,100.0
+Amifostine,0,28,0,28,0.0
+Palifermin,0,28,0,28,0.0

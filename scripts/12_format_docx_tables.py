@@ -8,7 +8,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 
-def set_table_formatting(table, widths_in: list[float], font_pt: float = 8.5) -> None:
+def set_table_formatting(table, widths_in: list[float], font_pt: float = 8.5, cell_pad_dxa: int = 30) -> None:
     table.autofit = False
     for r_idx, row in enumerate(table.rows):
         trPr = row._tr.get_or_add_trPr()
@@ -18,9 +18,17 @@ def set_table_formatting(table, widths_in: list[float], font_pt: float = 8.5) ->
         for c_idx, cell in enumerate(row.cells):
             if c_idx < len(widths_in):
                 cell.width = Inches(widths_in[c_idx])
+            tcPr = cell._tc.get_or_add_tcPr()
+            tcMar = OxmlElement("w:tcMar")
+            for side in ("top", "bottom"):
+                el = OxmlElement(f"w:{side}")
+                el.set(qn("w:w"), str(cell_pad_dxa))
+                el.set(qn("w:type"), "dxa")
+                tcMar.append(el)
+            tcPr.append(tcMar)
             for para in cell.paragraphs:
-                para.paragraph_format.space_before = Pt(1)
-                para.paragraph_format.space_after = Pt(1)
+                para.paragraph_format.space_before = Pt(0.5)
+                para.paragraph_format.space_after = Pt(0.5)
                 for run in para.runs:
                     run.font.name = "Calibri"
                     run.font.size = Pt(font_pt)
@@ -57,7 +65,7 @@ def _unwrap_data_table(tbl):
 
 
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v45.docx")
+    doc_path = Path("outputs/manuscript_blinded_v46.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata
@@ -76,10 +84,10 @@ def main() -> None:
         sec.left_margin = Inches(0.85)
         sec.right_margin = Inches(0.85)
 
-    # Format Table 1 (Portrait, 10 cols, ~6.80 in)
+    # Format Table 1 (Portrait, 11 cols, ~6.80 in)
     if len(doc.tables) >= 1:
         t1_data = _unwrap_data_table(doc.tables[0])
-        set_table_formatting(t1_data, [0.78, 0.55, 0.42, 0.65, 0.65, 0.72, 0.68, 0.62, 0.65, 1.08], font_pt=7.5)
+        set_table_formatting(t1_data, [0.76, 0.48, 0.36, 0.56, 0.56, 0.56, 0.62, 0.56, 0.52, 0.88, 0.94], font_pt=7.2, cell_pad_dxa=25)
 
     # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 3:
@@ -92,8 +100,8 @@ def main() -> None:
 
         t2_data = _unwrap_data_table(doc.tables[1])
         t3_data = _unwrap_data_table(doc.tables[2])
-        set_table_formatting(t2_data, [0.95, 1.75, 1.30, 1.75, 1.35, 2.80], font_pt=8.0)
-        set_table_formatting(t3_data, [0.42, 1.05, 0.85, 0.50, 0.90, 0.50, 0.60, 0.50, 0.60, 0.45, 0.63, 0.85, 2.05], font_pt=7.5)
+        set_table_formatting(t2_data, [0.95, 1.85, 1.35, 1.85, 1.35, 2.55], font_pt=8.0, cell_pad_dxa=30)
+        set_table_formatting(t3_data, [0.42, 1.35, 0.90, 0.85, 0.50, 0.90, 0.50, 0.50, 0.55, 0.48, 0.48, 2.47], font_pt=7.6, cell_pad_dxa=25)
 
     doc.save(doc_path)
     print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")

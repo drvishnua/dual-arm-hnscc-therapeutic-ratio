@@ -1,8 +1,8 @@
-# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.5)
+# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.6)
 
-A reproducible, offline-replayable computational prioritisation pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitisation targets (Arm A) with oral mucositis mitigators (Arm B) across a separated three-tier categorical Risk Gate and a five-component `0.0–80.0` Exploratory Prioritisation Index (nominal unadjusted OS points = `0.0` default; Published Clinical Evidence Levels 1–6).
+A reproducible, offline-replayable computational prioritisation pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitisation targets (Arm A) with oral mucositis mitigators (Arm B) across separated protector-level and pair-level Risk Gates and a five-component `0.0–80.0` Exploratory Prioritisation Index (nominal unadjusted OS = `0.0` default; differentiated PRISM `10/6/0`; investigator-defined Arm B evidence-priority weights `0–20`).
 
-## Complete Offline-Replayable v4.5 Pipeline & Rendering
+## Complete Offline-Replayable v4.6 Pipeline & Rendering
 
 Once raw datasets, frozen API snapshots (`raw/api_snapshots/`), and locked dependencies (`requirements-lock.txt`) are present, the entire pipeline replays offline:
 
@@ -20,10 +20,10 @@ python scripts/06_expand_arm_b_depmap.py
 python scripts/07_ddi_and_ctri.py --offline
 python scripts/09_tighten_depmap_and_score.py
 python scripts/09b_sensitivity_analysis.py
-python scripts/10h_plot_v45_figures.py
+python scripts/10i_plot_v46_figures.py
 python scripts/11_resolve_citations.py --verify-only
-quarto render outputs/manuscript_blinded_v45.qmd --to docx
-quarto render outputs/title_page_v45.qmd --to docx
+quarto render outputs/manuscript_blinded_v46.qmd --to docx
+quarto render outputs/title_page_v46.qmd --to docx
 python scripts/12_format_docx_tables.py
 ```
 
@@ -47,7 +47,7 @@ Large raw data files are excluded from Git via `.gitignore` (SHA-256 checksums f
 
 ## Documentation
 
-- Pipeline evolution and v1–v4.5 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
-- Canonical regulatory, Evidence Levels 1–6, PK/DDI, US-FDA-strict availability, CT.gov synonyms & Risk-Gate registry: `config/arm_a_b_regulatory_registry_v45.json`
-- Binding manual clinical-trial adjudication log: `config/manual_trial_adjudication_v45.json`
+- Pipeline evolution and v1–v4.6 audit remediation history: `docs/PIPELINE_CHANGELOG.md`
+- Canonical regulatory, evidence-priority weights, PK/DDI, US-FDA-strict availability, CT.gov synonyms & Risk-Gate registry: `config/arm_a_b_regulatory_registry_v46.json`
+- Binding manual clinical-trial adjudication log: `config/manual_trial_adjudication_v46.json`
 - Data provenance & SHA-256 manifest: `docs/DATA_PROVENANCE_MANIFEST.json`
