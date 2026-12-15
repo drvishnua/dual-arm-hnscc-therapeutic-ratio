@@ -97,10 +97,10 @@ def main() -> None:
     root = Path(__file__).resolve().parent.parent
     raw_dir = root / "raw"
     processed_dir = root / "processed"
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v46.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v47.json").read_text(encoding="utf-8"))
     reg_prot = reg["arm_b_protectors"]
 
-    vetted_03 = pd.read_csv(processed_dir / "arm_b_protectors_vetted_v46.csv")
+    vetted_03 = pd.read_csv(processed_dir / "arm_b_protectors_vetted_v47.csv")
     clin_03 = vetted_03[vetted_03["in_clinical_pool"] == True].copy()
     # Integrity assertion between 03 automated filter and v4.3 regulatory registry
     for _, r in clin_03.iterrows():
@@ -114,7 +114,7 @@ def main() -> None:
     clin_names = clin_03["factor"].astype(str).str.strip().tolist()
 
     prism_df, miss_df = run_prism_hnscc_audit(raw_dir, clin_names)
-    miss_df.to_csv(processed_dir / "arm_b_prism_missingness_v46.csv", index=False)
+    miss_df.to_csv(processed_dir / "arm_b_prism_missingness_v47.csv", index=False)
 
     prism_map = prism_df.set_index("Protector_Drug").to_dict(orient="index")
 
@@ -181,9 +181,9 @@ def main() -> None:
             })
 
     out_df = pd.DataFrame(rows)
-    out_path = processed_dir / "arm_b_expanded_vetted_v46.csv"
+    out_path = processed_dir / "arm_b_expanded_vetted_v47.csv"
     out_df.to_csv(out_path, index=False)
-    print(f"Unified 03->06 v4.6: saved {len(out_df)} rows ({int(out_df['In_Clinical_Pool'].sum())} clinical pool) to {out_path}")
+    print(f"Unified 03->06 v4.7: saved {len(out_df)} rows ({int(out_df['In_Clinical_Pool'].sum())} clinical pool) to {out_path}")
 
 
 if __name__ == "__main__":

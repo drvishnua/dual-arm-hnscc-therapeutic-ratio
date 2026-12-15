@@ -1,4 +1,4 @@
-"""Post-process outputs/manuscript_blinded_v4.docx: Calibri font, true landscape Tables 2-3, cantSplit/tblHeader, blank author metadata."""
+"""Post-process outputs/manuscript_blinded_v47.docx: Calibri font, true landscape Tables 2-3, compact Table 3 single-page fit, cantSplit/tblHeader, blank author metadata."""
 
 from pathlib import Path
 from docx import Document
@@ -8,7 +8,14 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
 
-def set_table_formatting(table, widths_in: list[float], font_pt: float = 8.5, cell_pad_dxa: int = 30) -> None:
+def set_table_formatting(
+    table,
+    widths_in: list[float],
+    font_pt: float = 8.5,
+    cell_pad_dxa: int = 30,
+    space_pt: float = 0.5,
+    line_spacing: float | None = None,
+) -> None:
     table.autofit = False
     for r_idx, row in enumerate(table.rows):
         trPr = row._tr.get_or_add_trPr()
@@ -27,8 +34,10 @@ def set_table_formatting(table, widths_in: list[float], font_pt: float = 8.5, ce
                 tcMar.append(el)
             tcPr.append(tcMar)
             for para in cell.paragraphs:
-                para.paragraph_format.space_before = Pt(0.5)
-                para.paragraph_format.space_after = Pt(0.5)
+                para.paragraph_format.space_before = Pt(space_pt)
+                para.paragraph_format.space_after = Pt(space_pt)
+                if line_spacing is not None:
+                    para.paragraph_format.line_spacing = line_spacing
                 for run in para.runs:
                     run.font.name = "Calibri"
                     run.font.size = Pt(font_pt)
@@ -65,7 +74,7 @@ def _unwrap_data_table(tbl):
 
 
 def main() -> None:
-    doc_path = Path("outputs/manuscript_blinded_v46.docx")
+    doc_path = Path("outputs/manuscript_blinded_v47.docx")
     doc = Document(doc_path)
 
     # Clear blinding metadata
@@ -73,12 +82,16 @@ def main() -> None:
     doc.core_properties.last_modified_by = ""
     doc.core_properties.comments = ""
 
-    # Standardize font to Calibri on all body paragraphs
-    for para in doc.paragraphs:
+    # Standardize font to Calibri on all body paragraphs and fit Abstract cleanly on Page 1
+    for i, para in enumerate(doc.paragraphs):
         for run in para.runs:
             run.font.name = "Calibri"
-        if para.paragraph_format.space_after and para.paragraph_format.space_after > Pt(6):
-            para.paragraph_format.space_after = Pt(4)
+            if i == 0:
+                run.font.size = Pt(20)
+        if para.paragraph_format.space_after and para.paragraph_format.space_after > Pt(3):
+            para.paragraph_format.space_after = Pt(2)
+        if para.paragraph_format.space_before and para.paragraph_format.space_before > Pt(8):
+            para.paragraph_format.space_before = Pt(6)
 
     for sec in doc.sections:
         sec.left_margin = Inches(0.85)
@@ -100,8 +113,24 @@ def main() -> None:
 
         t2_data = _unwrap_data_table(doc.tables[1])
         t3_data = _unwrap_data_table(doc.tables[2])
+        # Insert explicit page break before Table 3 so all 16 rows sit on ONE single landscape page
+        br_p = OxmlElement("w:p")
+        br_r = OxmlElement("w:r")
+        br_el = OxmlElement("w:br")
+        br_el.set(qn("w:type"), "page")
+        br_r.append(br_el)
+        br_p.append(br_r)
+        t3_el.addprevious(br_p)
+
         set_table_formatting(t2_data, [0.95, 1.85, 1.35, 1.85, 1.35, 2.55], font_pt=8.0, cell_pad_dxa=30)
-        set_table_formatting(t3_data, [0.42, 1.35, 0.90, 0.85, 0.50, 0.90, 0.50, 0.50, 0.55, 0.48, 0.48, 2.47], font_pt=7.6, cell_pad_dxa=25)
+        set_table_formatting(
+            t3_data,
+            [0.42, 1.45, 0.90, 0.85, 0.50, 1.12, 0.50, 0.50, 0.55, 0.48, 0.48, 2.15],
+            font_pt=7.5,
+            cell_pad_dxa=18,
+            space_pt=0.0,
+            line_spacing=1.0,
+        )
 
     doc.save(doc_path)
     print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")

@@ -1,4 +1,4 @@
-"""v4.6 Pair-Level Risk-Gate + Differentiated PRISM (10/6/0) Exploratory Prioritisation Scoring Engine."""
+"""v4.7 Pair-Level Risk-Gate Dominance + Differentiated PRISM (10/6/0) Exploratory Prioritisation Scoring Engine."""
 
 import json
 from pathlib import Path
@@ -17,13 +17,15 @@ GATE_SORT_ORDER = {
     "Gate_1_No_Configured_Exclusion_Flag": 1,
     "Gate_1_With_Pair_Protocol_Exclusion": 2,
     "Gate_2_Antioxidant_ROS_Caution": 3,
-    "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk": 4,
+    "Gate_2_Antioxidant_ROS_Caution_With_Pair_Protocol_Exclusion": 4,
+    "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk": 5,
+    "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk_With_Pair_Protocol_Exclusion": 6,
 }
 
 
 def assert_filter_registry_integrity(root: Path) -> None:
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v46.json").read_text(encoding="utf-8"))
-    vetted_03 = pd.read_csv(root / "processed" / "arm_b_protectors_vetted_v46.csv")
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v47.json").read_text(encoding="utf-8"))
+    vetted_03 = pd.read_csv(root / "processed" / "arm_b_protectors_vetted_v47.csv")
     clin_03 = vetted_03[vetted_03["in_clinical_pool"] == True].set_index("factor")
     for name, meta in reg["arm_b_protectors"].items():
         assert name in clin_03.index, f"Missing {name} in 03 output"
@@ -44,16 +46,16 @@ def _test_ddi_precedence(ddi_df: pd.DataFrame) -> None:
     assert float(idx.loc[("AFATINIB", "Benzydamine"), "Score_DDI"]) == 7.0
 
 
-def load_v46_inputs(root: Path | None = None) -> pd.DataFrame:
+def load_v47_inputs(root: Path | None = None) -> pd.DataFrame:
     if root is None:
         root = Path(__file__).resolve().parent.parent
     assert_filter_registry_integrity(root)
     processed_dir = root / "processed"
     outputs_dir = root / "outputs"
 
-    matrix_df = pd.read_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v46.csv")
-    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v46.csv")
-    ddi_df = pd.read_csv(processed_dir / "ddi_pairwise_v46.csv")
+    matrix_df = pd.read_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v47.csv")
+    targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v47.csv")
+    ddi_df = pd.read_csv(processed_dir / "ddi_pairwise_v47.csv")
     _test_ddi_precedence(ddi_df)
 
     t_cols = [
@@ -83,7 +85,7 @@ def load_v46_inputs(root: Path | None = None) -> pd.DataFrame:
     return merged
 
 
-def compute_v46_scores(
+def compute_v47_scores(
     df_inputs: pd.DataFrame,
     weights: dict[str, float] | None = None,
     nominal_os_pts: float = 0.0,
@@ -173,8 +175,11 @@ def compute_v46_scores(
             p_ddi_flag = "None_Identified"
 
         armb_gate = str(r["ArmB_Risk_Gate_Tier"])
-        if armb_gate == "Gate_1_No_Configured_Exclusion_Flag" and p_ddi_flag == "Protocol_Exclusion":
-            comb_gate = "Gate_1_With_Pair_Protocol_Exclusion"
+        if p_ddi_flag == "Protocol_Exclusion":
+            if armb_gate == "Gate_1_No_Configured_Exclusion_Flag":
+                comb_gate = "Gate_1_With_Pair_Protocol_Exclusion"
+            else:
+                comb_gate = f"{armb_gate}_With_Pair_Protocol_Exclusion"
         else:
             comb_gate = armb_gate
 
@@ -211,11 +216,11 @@ def compute_v46_scores(
     df["Score_PRISM_SingleAgent_Signal"] = prism_list
     df["Score_Reg_Formulation_Proxy"] = avail_list
     df["Score_DDI_Compatibility"] = ddi_list
-    df["Exploratory_Prioritization_Index_v46"] = total_list
+    df["Exploratory_Prioritization_Index_v47"] = total_list
 
     df = df.sort_values(
         by=[
-            "_Gate_Sort_Order", "Exploratory_Prioritization_Index_v46",
+            "_Gate_Sort_Order", "Exploratory_Prioritization_Index_v47",
             "Score_ArmB_Clinical_Evidence", "Score_DDI_Compatibility", "Sensitizer_Drug"
         ],
         ascending=[True, False, False, False, True],
@@ -228,7 +233,7 @@ def compute_v46_scores(
         assert nb.iloc[0]["Combined_Pair_Risk_Gate"] == "Gate_1_With_Pair_Protocol_Exclusion"
         assert nb.iloc[0]["Pair_DDI_Risk_Flag"] == "Protocol_Exclusion"
 
-    tie_keys = list(zip(df["Combined_Pair_Risk_Gate"], df["Exploratory_Prioritization_Index_v46"]))
+    tie_keys = list(zip(df["Combined_Pair_Risk_Gate"], df["Exploratory_Prioritization_Index_v47"]))
     first_pos: dict[tuple, int] = {}
     counts: dict[tuple, int] = {}
     for idx, k in enumerate(tie_keys):
@@ -240,26 +245,41 @@ def compute_v46_scores(
     return df
 
 
+def _test_pair_gate_dominance(df_inputs: pd.DataFrame) -> None:
+    syn_g2 = df_inputs.iloc[[0]].copy()
+    syn_g2["ArmB_Risk_Gate_Tier"] = "Gate_2_Antioxidant_ROS_Caution"
+    syn_g2["Protocol_Exclusion_Flag"] = True
+    syn_g3 = df_inputs.iloc[[0]].copy()
+    syn_g3["ArmB_Risk_Gate_Tier"] = "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk"
+    syn_g3["Protocol_Exclusion_Flag"] = True
+    res_g2 = compute_v47_scores(syn_g2)
+    res_g3 = compute_v47_scores(syn_g3)
+    assert res_g2.iloc[0]["Combined_Pair_Risk_Gate"] == "Gate_2_Antioxidant_ROS_Caution_With_Pair_Protocol_Exclusion"
+    assert res_g3.iloc[0]["Combined_Pair_Risk_Gate"] == "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk_With_Pair_Protocol_Exclusion"
+    print("Pair-gate dominance unit test PASS (Gate_2 and Gate_3 synthetic Protocol_Exclusion_Flag rows promoted).")
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     processed_dir = root / "processed"
     outputs_dir = root / "outputs"
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
-    df_inputs = load_v46_inputs(root)
-    ext_df = compute_v46_scores(df_inputs)
-    prim_df = compute_v46_scores(df_inputs[df_inputs["Cohort_Tier"] == "Primary_Active_Market"].copy())
+    df_inputs = load_v47_inputs(root)
+    _test_pair_gate_dominance(df_inputs)
+    ext_df = compute_v47_scores(df_inputs)
+    prim_df = compute_v47_scores(df_inputs[df_inputs["Cohort_Tier"] == "Primary_Active_Market"].copy())
 
-    prim_path = outputs_dir / "primary_active_matrix_v46.csv"
-    ext_path = outputs_dir / "extended_matrix_with_historical_v46.csv"
-    s1_path = outputs_dir / "supplementary_table_s1_v46.csv"
-    s2_path = outputs_dir / "supplementary_table_s2_ctgov_adjudication_v46.csv"
+    prim_path = outputs_dir / "primary_active_matrix_v47.csv"
+    ext_path = outputs_dir / "extended_matrix_with_historical_v47.csv"
+    s1_path = outputs_dir / "supplementary_table_s1_v47.csv"
+    s2_path = outputs_dir / "supplementary_table_s2_ctgov_adjudication_v47.csv"
 
     prim_df.to_csv(prim_path, index=False)
     ext_df.to_csv(ext_path, index=False)
     ext_df.to_csv(s1_path, index=False)
-    pd.read_csv(processed_dir / "trial_adjudication_ctgov_v46.csv").to_csv(s2_path, index=False)
-    print(f"Saved v4.6 matrices (pair gate + 10/6/0 PRISM, nominal_os=0.0): primary={len(prim_df)}, extended={len(ext_df)}")
+    pd.read_csv(processed_dir / "trial_adjudication_ctgov_v47.csv").to_csv(s2_path, index=False)
+    print(f"Saved v4.7 matrices (pair-gate dominance + 10/6/0 PRISM, nominal_os=0.0): primary={len(prim_df)}, extended={len(ext_df)}")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
-# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.6)
+# Dual-Arm HNSCC Therapeutic Ratio Screen (v4.7)
 
-A reproducible, offline-replayable computational prioritisation pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitisation targets (Arm A) with oral mucositis mitigators (Arm B) across separated protector-level and pair-level Risk Gates and a five-component `0.0–80.0` Exploratory Prioritisation Index (nominal unadjusted OS = `0.0` default; differentiated PRISM `10/6/0`; investigator-defined Arm B evidence-priority weights `0–20`).
+A reproducible, offline-replayable computational prioritisation pipeline pairing candidate head and neck squamous cell carcinoma (HNSCC) radiosensitisation targets (Arm A) with oral mucositis mitigators (Arm B) across separated protector-level and pair-level Risk Gates and a five-component `0.0–80.0` Exploratory Prioritisation Index (nominal unadjusted OS = `0.0` default; differentiated PRISM `10/6/0`; investigator-defined Arm B evidence-priority weights `0–20`; decoupled 10-category ClinicalTrials.gov status taxonomy and explicit universal-RT backbone verification).
 
-## Complete Offline-Replayable v4.6 Pipeline & Rendering
+## Complete Offline-Replayable v4.7 Pipeline & Rendering
 
 Once raw datasets, frozen API snapshots (`raw/api_snapshots/`), and locked dependencies (`requirements-lock.txt`) are present, the entire pipeline replays offline:
 
@@ -20,10 +20,10 @@ python scripts/06_expand_arm_b_depmap.py
 python scripts/07_ddi_and_ctri.py --offline
 python scripts/09_tighten_depmap_and_score.py
 python scripts/09b_sensitivity_analysis.py
-python scripts/10i_plot_v46_figures.py
+python scripts/10j_plot_v47_figures.py
 python scripts/11_resolve_citations.py --verify-only
-quarto render outputs/manuscript_blinded_v46.qmd --to docx
-quarto render outputs/title_page_v46.qmd --to docx
+quarto render outputs/manuscript_blinded_v47.qmd --to docx
+quarto render outputs/title_page_v47.qmd --to docx
 python scripts/12_format_docx_tables.py
 ```
 

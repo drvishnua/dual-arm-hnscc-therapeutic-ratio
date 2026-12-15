@@ -1,0 +1,553 @@
+{
+  "version": "v4.7",
+  "description": "v4.7 canonical regulatory, DDI, and evidence-priority registry: retains BMX-001 MnTnBuOE-2-PyP5+ & Salans2026 Level 3 (3.0/20) with explicit sponsor/COI limitations, uniform 14-drug US FDA rules, and Risk Gate separation.",
+  "arm_a_candidates": {
+    "CAPIVASERTIB": {
+      "inn": "Capivasertib",
+      "target_gene": "AKT1",
+      "ctgov_search_synonyms": [
+        "capivasertib",
+        "truqap",
+        "azd5363"
+      ],
+      "cohort_tier": "Primary_Active_Market",
+      "approved_indication": "HR-positive, HER2-negative locally advanced or metastatic breast cancer (with fulvestrant)",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA",
+        "Health_Canada"
+      ],
+      "experimental_rt_rationale": "Putative AKT1/PI3K-AKT survival pathway inhibition; preclinical radiosensitisation hypothesis (not FDA-approved for HNSCC RT)",
+      "target_selectivity_caveat": "Pan-AKT1/2/3 kinase inhibitor (non-isoform-selective)",
+      "is_pan_target": true,
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d698c106-2322-401e-b738-cbd83c843ecf",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_Oral",
+      "regulatory_status": "Approved_Breast_Cancer_Oral_Not_HNSCC_RT",
+      "formulation_route": "Oral tablet (active US marketed)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 7.5,
+      "primary_pk_pathways": "CYP3A4 and UGT2B7 substrate; strong/moderate CYP3A4 inhibitors/inducers alter exposure; weak CYP3A4 inhibitor",
+      "cyp_flags": [
+        "CYP3A4_SUBSTRATE",
+        "UGT2B7_SUBSTRATE",
+        "PGP_SENSITIVE"
+      ],
+      "hemodynamic_flags": [],
+      "dailymed_ref": "FDA DailyMed Truqap (capivasertib) PI"
+    },
+    "AFATINIB": {
+      "inn": "Afatinib",
+      "target_gene": "EGFR",
+      "ctgov_search_synonyms": [
+        "afatinib",
+        "gilotrif",
+        "bibw 2992",
+        "bibw2992"
+      ],
+      "cohort_tier": "Primary_Active_Market",
+      "approved_indication": "EGFR-mutated metastatic NSCLC and squamous NSCLC after platinum-based chemotherapy",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA",
+        "Health_Canada",
+        "India_CDSCO"
+      ],
+      "experimental_rt_rationale": "Putative ErbB/EGFR pathway inhibition; investigated in HNSCC adjuvant/CRT settings (not FDA-approved for concurrent definitive HNSCC RT)",
+      "target_selectivity_caveat": "Irreversible pan-ErbB (EGFR/HER2/ErbB4) inhibitor",
+      "is_pan_target": true,
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=GILOTRIF",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_Oral",
+      "regulatory_status": "Approved_Systemic_NSCLC_Oral_Not_HNSCC_RT",
+      "formulation_route": "Oral tablet (active US marketed)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 7.5,
+      "primary_pk_pathways": "Minimal CYP450 metabolism; P-glycoprotein (P-gp) substrate and inhibitor; P-gp inhibitors/inducers alter exposure",
+      "cyp_flags": [
+        "PGP_SUBSTRATE",
+        "PGP_INHIBITOR"
+      ],
+      "hemodynamic_flags": [],
+      "dailymed_ref": "FDA DailyMed Gilotrif (afatinib) PI"
+    },
+    "CETUXIMAB": {
+      "inn": "Cetuximab",
+      "target_gene": "EGFR",
+      "ctgov_search_synonyms": [
+        "cetuximab",
+        "erbitux",
+        "imc-c225"
+      ],
+      "cohort_tier": "Primary_Active_Market",
+      "approved_indication": "Locally or regionally advanced HNSCC in combination with radiation therapy; recurrent/metastatic HNSCC",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA",
+        "Health_Canada",
+        "India_CDSCO"
+      ],
+      "experimental_rt_rationale": "Approved HNSCC RT partner, though inferior to cisplatin in HPV-positive disease and carries labelled severe mucositis/dermatitis",
+      "target_selectivity_caveat": "Selective chimeric anti-EGFR monoclonal antibody",
+      "is_pan_target": false,
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=ERBITUX",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_IV_Biologic",
+      "regulatory_status": "Approved_HNSCC_RT_Labeled_Mucosal_Toxicity",
+      "formulation_route": "IV infusion (active US marketed biologic)",
+      "availability_pts": 5.0,
+      "us_fda_strict_availability_pts": 5.0,
+      "primary_pk_pathways": "Monoclonal antibody cleared via target-mediated and reticuloendothelial catabolism; no direct CYP450/P-gp metabolism",
+      "cyp_flags": [
+        "MAB_NON_CYP"
+      ],
+      "hemodynamic_flags": [],
+      "dailymed_ref": "FDA DailyMed Erbitux (cetuximab) PI"
+    },
+    "SILTUXIMAB": {
+      "inn": "Siltuximab",
+      "target_gene": "IL6",
+      "ctgov_search_synonyms": [
+        "siltuximab",
+        "sylvant",
+        "cnto 328"
+      ],
+      "cohort_tier": "Primary_Active_Market",
+      "approved_indication": "Multicentric Castleman disease (MCD) in HIV-negative and HHV-8-negative patients",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA",
+        "Health_Canada"
+      ],
+      "experimental_rt_rationale": "Putative IL-6/STAT3 inflammatory-radioresistance pathway blockade (not approved for HNSCC RT)",
+      "target_selectivity_caveat": "Selective chimeric anti-IL-6 monoclonal antibody",
+      "is_pan_target": false,
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=SYLVANT",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_IV_Biologic",
+      "regulatory_status": "Approved_MCD_IV_Biologic_Not_HNSCC_RT",
+      "formulation_route": "IV infusion (active US marketed biologic)",
+      "availability_pts": 5.0,
+      "us_fda_strict_availability_pts": 5.0,
+      "primary_pk_pathways": "IgG1k mAb; per SYLVANT PI, IL-6 neutralisation normalises suppressed CYP450 enzymes (CYP3A4, CYP1A2, CYP2C9, CYP2C19) and can reduce exposure of CYP substrates",
+      "cyp_flags": [
+        "IL6_CYP_NORMALIZATION_INDUCER"
+      ],
+      "hemodynamic_flags": [],
+      "dailymed_ref": "FDA DailyMed Sylvant (siltuximab) PI"
+    },
+    "NITROGLYCERIN": {
+      "inn": "Nitroglycerin",
+      "target_gene": "HIF1A",
+      "ctgov_search_synonyms": [
+        "nitroglycerin",
+        "glyceryl trinitrate"
+      ],
+      "cohort_tier": "Primary_Active_Market",
+      "approved_indication": "Angina pectoris due to coronary artery disease",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA",
+        "Health_Canada",
+        "India_CDSCO"
+      ],
+      "experimental_rt_rationale": "Investigational tumour perfusion/hypoxia modifier; not a direct HIF1A inhibitor",
+      "target_selectivity_caveat": "Approved for angina/CAD, NOT a direct HIF1A inhibitor",
+      "is_pan_target": true,
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=NITROGLYCERIN",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_Oral_Topical",
+      "regulatory_status": "Approved_Angina_CAD_Experimental_Hypoxia_Modifier",
+      "formulation_route": "Transdermal/sublingual/oral (active US marketed)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 7.5,
+      "primary_pk_pathways": "Hepatic organic nitrate reductase / glutathione-S-transferase metabolism (non-CYP); potent arterial/venous vasodilator causing hypotension",
+      "cyp_flags": [
+        "NON_CYP_NITRATE_REDUCTASE"
+      ],
+      "hemodynamic_flags": [
+        "VASODILATOR_HYPOTENSION"
+      ],
+      "dailymed_ref": "FDA DailyMed Nitroglycerin PI; Reymen et al. 2020"
+    },
+    "ETHOXZOLAMIDE": {
+      "inn": "Ethoxzolamide",
+      "target_gene": "CA9",
+      "ctgov_search_synonyms": [
+        "ethoxzolamide",
+        "cardrase",
+        "ethamide"
+      ],
+      "cohort_tier": "Historical_Sensitivity_Extension",
+      "approved_indication": "Historical diuretic/glaucoma agent (NDA 011047 CARDRASE; NDA 016144 ETHAMIDE, US discontinued)",
+      "approved_jurisdictions": [
+        "US_FDA_Discontinued"
+      ],
+      "experimental_rt_rationale": "Mapped via CA9 in DGIdb; historical pan-carbonic anhydrase inhibitor lacking modern selective CAIX clinical supply",
+      "target_selectivity_caveat": "US-discontinued non-selective pan-isoform carbonic anhydrase inhibitor",
+      "is_pan_target": true,
+      "jurisdiction": "US FDA / Drugs@FDA",
+      "source_url_or_setid": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:ETHOXZOLAMIDE",
+      "date_verified": "2026-12-14",
+      "market_status": "Discontinued_US_No_Verified_Commercial_Supply",
+      "regulatory_status": "Historical_Discontinued_US_No_Verified_Commercial_Supply",
+      "formulation_route": "Discontinued US oral tablet (NDA011047/NDA016144)",
+      "availability_pts": 0.0,
+      "us_fda_strict_availability_pts": 0.0,
+      "primary_pk_pathways": "Sulfonamide carbonic anhydrase inhibitor; renal/hepatic clearance with limited modern CYP characterisation",
+      "cyp_flags": [
+        "LIMITED_MODERN_CYP_DATA"
+      ],
+      "hemodynamic_flags": [],
+      "dailymed_ref": "Supuran 2026; FDA Drugs@FDA NDA011047/NDA016144 Discontinued"
+    }
+  },
+  "arm_b_protectors": {
+    "Benzydamine": {
+      "inn": "Benzydamine",
+      "ctgov_synonyms": [
+        "benzydamine",
+        "tantum"
+      ],
+      "ctgov_search_synonyms": [
+        "benzydamine",
+        "tantum"
+      ],
+      "mechanism_class": "Topical anti-inflammatory oral rinse",
+      "approved_indication": "Topical relief of oral/oropharyngeal inflammation and radiation-induced oral mucositis (non-US jurisdictions)",
+      "approved_jurisdictions": [
+        "Health_Canada",
+        "EMA_National",
+        "UK_MHRA",
+        "Australia_TGA",
+        "India_CDSCO"
+      ],
+      "experimental_rt_rationale": "MASCC/ISOO recommended for moderate-dose RT and suggested for concurrent CRT in HNSCC",
+      "benzydamine_systemic_absorption": "<10% systemic absorption in small human mouthwash pharmacokinetic study (Baldock 1991)",
+      "clinical_evidence_label": "MASCC_ISOO_Recommended_ModRT_Suggested_CRT",
+      "evidence_pts": 20.0,
+      "risk_gate_tier": "Gate_1_No_Configured_Exclusion_Flag",
+      "regulatory_triage_status": "NO_CONFIGURED_EXCLUSION_FLAG",
+      "safety_gating_note": "Absence of a configured exclusion flag does NOT establish radiotherapy safety; RT-combined tumour shielding remains untested",
+      "inclusion_disposition": "Included_Primary",
+      "independent_safety_evidence_citation": "Elad et al. Cancer 2020 (MASCC/ISOO guideline); topical mucosal rinse (<10% systemic absorption) without configured exclusion flag",
+      "jurisdiction": "Non-US Marketed (Canada/EU/UK/Australia/India); NOT US FDA-approved",
+      "source_url_or_setid": "https://doi.org/10.1002/cncr.33100",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_Topical_Rinse_NonUS",
+      "formulation_route": "Topical oral rinse (active marketed in Canada/EU/India; not US FDA-approved)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 0.0,
+      "primary_pk_pathways": "Topical oromucosal rinse (<10% systemic absorption); reduced systemic interaction potential",
+      "cyp_flags": [
+        "TOPICAL_LOW_SYSTEMIC_ABSORPTION"
+      ],
+      "hemodynamic_flags": [],
+      "prism_summary": "Evaluable in PRISM (n=28); no single-agent pro-survival signal at 2.5 uM (unirradiated)",
+      "clinical_evidence_level": "Evidence_Level_1_Clinical_Guideline",
+      "evidence_priority_weight_pts": 20.0
+    },
+    "Pentoxifylline": {
+      "inn": "Pentoxifylline",
+      "ctgov_synonyms": [
+        "pentoxifylline",
+        "trental"
+      ],
+      "ctgov_search_synonyms": [
+        "pentoxifylline",
+        "trental"
+      ],
+      "mechanism_class": "Anti-fibrotic / TNF-alpha modulator",
+      "approved_indication": "Intermittent claudication (chronic occlusive arterial disease)",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA",
+        "Health_Canada",
+        "India_CDSCO"
+      ],
+      "experimental_rt_rationale": "Evaluated in small RCT co-intervention with vitamin E (Sayed 2019 / NCT02397486) for RT-induced oral mucositis and dysphagia",
+      "pentoxifylline_evidence_tier": "Small_RCT_CoIntervention_With_Vitamin_E",
+      "clinical_evidence_label": "Small_RCT_CoIntervention_With_Vitamin_E",
+      "evidence_pts": 4.0,
+      "risk_gate_tier": "Gate_1_No_Configured_Exclusion_Flag",
+      "regulatory_triage_status": "NO_CONFIGURED_EXCLUSION_FLAG",
+      "safety_gating_note": "Absence of a configured exclusion flag does NOT establish radiotherapy safety; RT-combined tumour shielding remains untested",
+      "inclusion_disposition": "Included_Primary",
+      "independent_safety_evidence_citation": "FDA DailyMed Trental PI; non-ROS anti-TNF/rheologic agent without configured exclusion flag",
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=PENTOXIFYLLINE",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_US_Marketed_Oral",
+      "formulation_route": "Oral extended-release tablet (active US marketed)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 7.5,
+      "primary_pk_pathways": "Extensive hepatic first-pass metabolism involving CYP1A2 (substrate/inhibitor); mild systemic vasodilation",
+      "cyp_flags": [
+        "CYP1A2_SUBSTRATE"
+      ],
+      "hemodynamic_flags": [
+        "MILD_VASODILATION"
+      ],
+      "prism_summary": "Evaluable in PRISM (n=28); no single-agent pro-survival signal at 2.5 uM (unirradiated)",
+      "clinical_evidence_level": "Evidence_Level_2_Published_Small_RCT_CoIntervention",
+      "evidence_priority_weight_pts": 4.0
+    },
+    "Avasopasem": {
+      "inn": "Avasopasem",
+      "ctgov_synonyms": [
+        "avasopasem",
+        "gc4419",
+        "gc-4419"
+      ],
+      "ctgov_search_synonyms": [
+        "avasopasem",
+        "gc4419"
+      ],
+      "mechanism_class": "SOD mimetic",
+      "approved_indication": "None (investigational; FDA Complete Response Letter requesting confirmatory Phase III)",
+      "approved_jurisdictions": [
+        "Investigational_US_FDA"
+      ],
+      "experimental_rt_rationale": "Selective superoxide dismutase mimetic; ROMAN Phase III (54% vs 64% severe oral mucositis, p=0.045)",
+      "clinical_evidence_label": "Mixed_Qualified_Phase_III_ROMAN_FDA_Confirmatory_Requested",
+      "evidence_pts": 12.0,
+      "risk_gate_tier": "Gate_1_No_Configured_Exclusion_Flag",
+      "regulatory_triage_status": "NO_CONFIGURED_EXCLUSION_FLAG",
+      "safety_gating_note": "Absence of a configured exclusion flag does NOT establish radiotherapy safety; absent from PRISM primary screen",
+      "inclusion_disposition": "Included_Primary",
+      "independent_safety_evidence_citation": "Anderson et al. eClinicalMedicine 2025 (ROMAN Phase III); selective superoxide dismutase mimetic without configured exclusion flag",
+      "jurisdiction": "US FDA Investigational (Confirmatory Phase III Requested)",
+      "source_url_or_setid": "https://doi.org/10.1016/j.eclinm.2025.103539",
+      "date_verified": "2026-12-14",
+      "market_status": "Investigational_Clinical_Stage",
+      "formulation_route": "IV infusion (investigational; not FDA-approved)",
+      "availability_pts": 3.0,
+      "us_fda_strict_availability_pts": 3.0,
+      "primary_pk_pathways": "Renal elimination of parent manganese complex; minimal hepatic CYP450 metabolism; transient infusion-related hypotension",
+      "cyp_flags": [
+        "RENAL_NON_CYP"
+      ],
+      "hemodynamic_flags": [
+        "TRANSIENT_HYPOTENSION"
+      ],
+      "prism_summary": "No evaluable matched HNSCC PRISM result",
+      "clinical_evidence_level": "Evidence_Level_2_Published_Phase_III_Qualified",
+      "evidence_priority_weight_pts": 12.0
+    },
+    "BMX-001": {
+      "inn": "BMX-001",
+      "ctgov_synonyms": [
+        "bmx-001",
+        "bmx001"
+      ],
+      "ctgov_search_synonyms": [
+        "bmx-001",
+        "bmx001"
+      ],
+      "mechanism_class": "MnTnBuOE-2-PyP5+ (SOD mimetic)",
+      "approved_indication": "None (investigational; completed single-arm Phase I/II NCT02990468 [Salans et al., IJROBP 2026, PMID 43044774], withdrawn Phase II NCT04607642 [0 enrolled], recruiting randomized Phase II NRG-CC013 / NCT06532279)",
+      "approved_jurisdictions": [
+        "Investigational_US_FDA"
+      ],
+      "experimental_rt_rationale": "MnTnBuOE-2-PyP5+ redox modulator; NCT02990468 single-arm Phase I/II safety/feasibility published (Salans et al. 2026, n=29, Gr3 OM 41.4%, no DLTs); randomized efficacy pending NCT06532279",
+      "bmx001_nitrate_exclusion": "NCT06532279 (NRG Phase II HNSCC CRT) explicitly excludes concurrent nitrates due to risk of precipitous hypotension",
+      "clinical_evidence_label": "Published_SingleArm_Phase_I_II_NCT02990468_Plus_Ongoing_RCT_NCT06532279",
+      "evidence_pts": 3.0,
+      "risk_gate_tier": "Gate_1_No_Configured_Exclusion_Flag",
+      "regulatory_triage_status": "NO_CONFIGURED_EXCLUSION_FLAG",
+      "safety_gating_note": "Absence of a configured exclusion flag does NOT establish radiotherapy safety; absent from PRISM primary screen",
+      "inclusion_disposition": "Included_Primary",
+      "independent_safety_evidence_citation": "Salans et al. IJROBP 2026 (DOI 10.1016/j.ijrobp.2026.11.001, PMID 43044774, NCT02990468) + NRG-CC013 NCT06532279; no configured exclusion flag",
+      "jurisdiction": "US FDA Investigational (NCT06532279)",
+      "source_url_or_setid": "https://clinicaltrials.gov/study/NCT06532279",
+      "date_verified": "2026-12-14",
+      "market_status": "Investigational_Clinical_Stage",
+      "formulation_route": "Subcutaneous injection (investigational; not FDA-approved)",
+      "availability_pts": 3.0,
+      "us_fda_strict_availability_pts": 3.0,
+      "primary_pk_pathways": "Metalloporphyrin redox modulator; minimal published human CYP450 data; NCT06532279 excludes concurrent nitrates (precipitous hypotension risk)",
+      "cyp_flags": [
+        "UNCHARACTERIZED_INVESTIGATIONAL_PK"
+      ],
+      "hemodynamic_flags": [
+        "NCT06532279_NITRATE_EXCLUSION"
+      ],
+      "prism_summary": "No evaluable matched HNSCC PRISM result",
+      "clinical_evidence_level": "Evidence_Level_3_Published_SingleArm_Phase_I_II_Plus_Ongoing_RCT",
+      "evidence_priority_weight_pts": 3.0,
+      "chemical_name": "MnTnBuOE-2-PyP5+ (manganese(III) meso-tetrakis(N-n-butoxyethylpyridinium-2-yl)porphyrin)",
+      "sponsor_coi_limitations": "Reports BioMimetix JV LLC funding, NCI SBIR support, and BMX-001 method-of-use patent disclosures among authors; single-arm safety/feasibility study without randomized control group (Salans2026, PMID 43044774, DOI 10.1016/j.ijrobp.2026.11.001)."
+    },
+    "Melatonin": {
+      "inn": "Melatonin",
+      "ctgov_synonyms": [
+        "melatonin"
+      ],
+      "ctgov_search_synonyms": [
+        "melatonin"
+      ],
+      "mechanism_class": "Mitigator / antioxidant",
+      "approved_indication": "Dietary supplement (US DSHEA) / prescription insomnia in select non-US jurisdictions",
+      "approved_jurisdictions": [
+        "US_DSHEA_Supplement",
+        "EMA_Prescription_Insomnia"
+      ],
+      "experimental_rt_rationale": "Small early-phase mucositis trials; direct antioxidant/ROS mechanism requires radiobiological caution",
+      "clinical_evidence_label": "Antioxidant_ROS_Caution_Small_Early_RCT",
+      "evidence_pts": 6.0,
+      "risk_gate_tier": "Gate_2_Antioxidant_ROS_Caution",
+      "regulatory_triage_status": "ANTIOXIDANT_ROS_CAUTION",
+      "safety_gating_note": "Direct free-radical/antioxidant ROS scavenging requires radiobiological caution during definitive RT",
+      "inclusion_disposition": "Included_With_Caution",
+      "independent_safety_evidence_citation": "Alkaabba et al. Integr Cancer Ther 2026; direct free-radical/antioxidant ROS scavenging requires radiobiological caution during definitive RT",
+      "jurisdiction": "US Dietary Supplement (DSHEA)",
+      "source_url_or_setid": "https://doi.org/10.1177/15347354261505579",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_Oral",
+      "formulation_route": "Oral tablet/capsule (active marketed supplement)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 0.0,
+      "primary_pk_pathways": "Primarily metabolised by hepatic CYP1A2 (6-hydroxylation) with minor CYP2C19 contribution",
+      "cyp_flags": [
+        "CYP1A2_SUBSTRATE"
+      ],
+      "hemodynamic_flags": [],
+      "prism_summary": "Evaluable in PRISM (n=28); no single-agent pro-survival signal at 2.5 uM (unirradiated)",
+      "clinical_evidence_level": "Evidence_Level_2_Published_Small_RCT",
+      "evidence_priority_weight_pts": 6.0
+    },
+    "Curcumin": {
+      "inn": "Curcumin",
+      "ctgov_synonyms": [
+        "curcumin",
+        "turmeric"
+      ],
+      "ctgov_search_synonyms": [
+        "curcumin",
+        "turmeric"
+      ],
+      "mechanism_class": "Natural polyphenol / ROS scavenger",
+      "approved_indication": "Dietary supplement (US DSHEA)",
+      "approved_jurisdictions": [
+        "US_DSHEA_Supplement"
+      ],
+      "experimental_rt_rationale": "Small early-phase oral mucositis trials (including CTRI/2015/12/006413); ROS scavenging and formulation-dependent CYP3A4/P-gp caution",
+      "curcumin_ctri_note": "CTRI/2015/12/006413: randomised placebo-controlled trial of bio-enhanced turmeric formulation, NOT single-arm generic curcumin",
+      "clinical_evidence_label": "ROS_Scavenger_Caution_CYP3A4_Pgp_DDI_Risk",
+      "evidence_pts": 6.0,
+      "risk_gate_tier": "Gate_2_Antioxidant_ROS_Caution",
+      "regulatory_triage_status": "ANTIOXIDANT_ROS_CAUTION",
+      "safety_gating_note": "Free-radical/ROS scavenging and formulation-dependent CYP3A4/P-gp interaction potential require caution",
+      "inclusion_disposition": "Included_With_Caution",
+      "independent_safety_evidence_citation": "RadBioNet radioprotector module + Alkaabba et al. 2026; free-radical/ROS scavenging and CYP3A4/P-gp modulation require caution",
+      "jurisdiction": "US Dietary Supplement (DSHEA); CTRI/2015/12/006413",
+      "source_url_or_setid": "https://doi.org/10.1177/15347354261505579",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_Marketed_Oral",
+      "formulation_route": "Oral supplement / topical rinse (active marketed)",
+      "availability_pts": 7.5,
+      "us_fda_strict_availability_pts": 0.0,
+      "primary_pk_pathways": "Preclinical/inconsistent formulation-dependent modulation of CYP3A4, CYP2C9, UGTs, and P-glycoprotein (P-gp)",
+      "cyp_flags": [
+        "CYP3A4_MODULATOR_PRECLINICAL",
+        "PGP_MODULATOR_PRECLINICAL",
+        "UGT_MODULATOR_PRECLINICAL"
+      ],
+      "hemodynamic_flags": [],
+      "prism_summary": "Evaluable in PRISM (n=28); no single-agent pro-survival signal at 2.5 uM (unirradiated)",
+      "clinical_evidence_level": "Evidence_Level_2_Published_Small_RCT",
+      "evidence_priority_weight_pts": 6.0
+    },
+    "Amifostine": {
+      "inn": "Amifostine",
+      "ctgov_synonyms": [
+        "amifostine",
+        "ethyol",
+        "wr-2721",
+        "wr2721"
+      ],
+      "ctgov_search_synonyms": [
+        "amifostine",
+        "ethyol",
+        "wr-2721"
+      ],
+      "mechanism_class": "Systemic free-radical scavenger",
+      "approved_indication": "Reduction of cumulative renal toxicity from cisplatin in ovarian cancer; reduction of moderate-to-severe xerostomia in patients undergoing postoperative radiation treatment for head and neck cancer",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA"
+      ],
+      "experimental_rt_rationale": "US DailyMed Limitations of Use advises avoiding amifostine during definitive radiotherapy outside clinical trials",
+      "label_summary": "US DailyMed Limitations of Use advises avoiding amifostine during definitive radiotherapy outside clinical trials; FDA-approved indication is xerostomia reduction in postoperative head-and-neck radiotherapy",
+      "clinical_evidence_label": "Postop_Xerostomia_Only_Avoid_Definitive_RT_DailyMed",
+      "evidence_pts": 0.0,
+      "risk_gate_tier": "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk",
+      "regulatory_triage_status": "Regulatory_Avoid_Definitive_RT",
+      "safety_gating_note": "US DailyMed Limitations of Use advises avoiding amifostine during definitive radiotherapy outside clinical trials",
+      "inclusion_disposition": "Included_Regulatory_Penalized",
+      "independent_safety_evidence_citation": "DailyMed ETHYOL PI (setid a17563f2-d231-4385-bc94-0217be78b89d): Limitations of Use advises avoiding definitive radiotherapy outside clinical trials; Koukourakis 2003",
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a17563f2-d231-4385-bc94-0217be78b89d",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_US_Marketed_IV_Restricted",
+      "formulation_route": "IV infusion (active marketed; avoided in definitive RT)",
+      "availability_pts": 5.0,
+      "us_fda_strict_availability_pts": 5.0,
+      "primary_pk_pathways": "Dephosphorylated by alkaline phosphatase to active thiol WR-1065 (non-CYP); DailyMed hypotension warning",
+      "cyp_flags": [
+        "NON_CYP_ALKALINE_PHOSPHATASE"
+      ],
+      "hemodynamic_flags": [
+        "SEVERE_HYPOTENSION_WARNING"
+      ],
+      "prism_summary": "No evaluable matched HNSCC PRISM result; DailyMed definitive-RT avoidance",
+      "clinical_evidence_level": "Regulatory_Avoid_or_OffLabel_High_Risk",
+      "evidence_priority_weight_pts": 0.0
+    },
+    "Palifermin": {
+      "inn": "Palifermin",
+      "ctgov_synonyms": [
+        "palifermin",
+        "kepivance"
+      ],
+      "ctgov_search_synonyms": [
+        "palifermin",
+        "kepivance"
+      ],
+      "mechanism_class": "KGF epithelial growth factor",
+      "approved_indication": "Decrease incidence and duration of severe oral mucositis in patients with haematological malignancies receiving myelotoxic therapy requiring haematopoietic stem cell support",
+      "approved_jurisdictions": [
+        "US_FDA",
+        "EMA"
+      ],
+      "experimental_rt_rationale": "Safety and efficacy not established in non-haematological malignancies; epithelial tumour-growth warnings",
+      "clinical_evidence_label": "Hematologic_ASCT_Only_Unestablished_Solid_Tumor_Growth_Warning",
+      "evidence_pts": 0.0,
+      "risk_gate_tier": "Gate_3_Regulatory_Avoid_or_OffLabel_High_Risk",
+      "regulatory_triage_status": "REGULATORY_OFFLABEL_HIGH_RISK",
+      "safety_gating_note": "Indicated only for haematological malignancies with ASCT; epithelial tumour-growth warnings",
+      "inclusion_disposition": "Included_Regulatory_Penalized",
+      "independent_safety_evidence_citation": "DailyMed KEPIVANCE PI (setid 426f6e64-2c20-4a61-6d65-7320426f6e64): haematological ASCT only; unestablished in non-haematological malignancies with epithelial growth warnings",
+      "jurisdiction": "US FDA / DailyMed",
+      "source_url_or_setid": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=426f6e64-2c20-4a61-6d65-7320426f6e64",
+      "date_verified": "2026-12-14",
+      "market_status": "Active_US_Marketed_IV_Biologic_Restricted",
+      "formulation_route": "IV infusion (active marketed biologic; haematological-only)",
+      "availability_pts": 5.0,
+      "us_fda_strict_availability_pts": 5.0,
+      "primary_pk_pathways": "Recombinant KGF protein cleared via receptor-mediated/renal pathways; non-CYP; FGFR2b epithelial proliferation warning",
+      "cyp_flags": [
+        "BIOLOGIC_NON_CYP"
+      ],
+      "hemodynamic_flags": [],
+      "prism_summary": "No evaluable matched HNSCC PRISM result; off-label solid-tumour growth risk",
+      "clinical_evidence_level": "Regulatory_Avoid_or_OffLabel_High_Risk",
+      "evidence_priority_weight_pts": 0.0
+    }
+  }
+}

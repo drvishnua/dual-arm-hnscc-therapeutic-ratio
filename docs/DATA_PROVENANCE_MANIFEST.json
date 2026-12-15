@@ -1,61 +1,138 @@
 {
-  "manifest_version": "v4.6",
-  "generated_utc": "2026-12-15T08:36:10Z",
-  "repo_tracked_files": [
+  "manifest_version": "v4.7",
+  "generated_utc": "2026-12-15T12:05:57Z",
+  "raw_datasets_and_api_snapshots": [
+    {
+      "path": "raw/api_snapshots/ctgov_v2_full_20261214T081620Z.json",
+      "bytes": 18188358,
+      "sha256": "ee71a998f6628527cf3d33f9d0b29f67a5f33d96efe01785751a4b22ed37cb7d"
+    },
+    {
+      "path": "raw/api_snapshots/ctgov_v2_queries_20261214T073324Z.json",
+      "bytes": 2792293,
+      "sha256": "1926cdd1feea017fa4cf09a368e6de918d62c4a07f62be6a0e7a650549f9610a"
+    },
+    {
+      "path": "raw/api_snapshots/ctgov_v2_synonym_full_20261214T112520Z.json",
+      "bytes": 18191273,
+      "sha256": "26fd8f5794350635d8a1cd15b27fbdadff5731b12d9975f78959b6e9f1c216cc"
+    },
+    {
+      "path": "raw/api_snapshots/dgidb_arm_a_genes_20261214T073225Z.json",
+      "bytes": 658959,
+      "sha256": "c5f1914be400d159ecc9279f207a7f9edfa6eae23ccdc2bf1ae0399d573e517c"
+    },
+    {
+      "path": "raw/api_snapshots/dgidb_arm_b_protectors_20261214T090042Z.json",
+      "bytes": 33549,
+      "sha256": "a3cdfb8f942ceccbcc2361cef3ff13e310a014805934be9425274ff6cf1027dd"
+    },
+    {
+      "path": "raw/HNSC_clinicalMatrix.tsv",
+      "bytes": 684094,
+      "sha256": "d054a6727060d4d42077352772e1d7778908d2e134fa035ef399e464a9e52bf2"
+    },
+    {
+      "path": "raw/HNSC_survival.txt",
+      "bytes": 31329,
+      "sha256": "78309dc75a56a1e5c781ad3305806f971a330e174049a58be8527a0f24251d49"
+    },
+    {
+      "path": "raw/HiSeqV2.gz",
+      "bytes": 30432155,
+      "sha256": "ed2b083b327cc1ccb1274b017a9eb1b40ac28fc63b7942b31448e4a6885a596a"
+    },
+    {
+      "path": "raw/Model.csv",
+      "bytes": 789805,
+      "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7"
+    },
+    {
+      "path": "raw/PortalCompounds.csv",
+      "bytes": 772558,
+      "sha256": "a5fdcf7774da39b6f7af187a599051713bb9fb492061ff23945692a6a1e27b88"
+    },
+    {
+      "path": "raw/primary-screen-replicate-collapsed-logfold-change.csv",
+      "bytes": 41254209,
+      "sha256": "25efc741b372b30d38629cb139a388e989663fba597e55fff5f6c2bb7cdeb75a"
+    },
+    {
+      "path": "raw/radbionet_hnscc_radioresistance.csv",
+      "bytes": 23769,
+      "sha256": "f2fb8f69b3fd03a5fc71156495582197a7d9bf8db56036cd3c0a1a55600d965d"
+    },
+    {
+      "path": "raw/radbionet_mucositis.csv",
+      "bytes": 6579,
+      "sha256": "edbb4559dbfc2e5aba38a26cd0cfaf476f2f00c16fe478dddcfb0af647487aea"
+    },
+    {
+      "path": "raw/radbionet_protectors.csv",
+      "bytes": 5832,
+      "sha256": "98195786541d5a899052b2f8c80ec14966028eb9bfa1825182d7d8cb857309f4"
+    },
+    {
+      "path": "raw/radioprotectors_org.csv",
+      "bytes": 79,
+      "sha256": "9dadae208bb6eb08cc25498fed6319455fbfef595a54ab64d7da88588ab42798"
+    }
+  ],
+  "repo_tracked_code_config_outputs": [
     {
       "path": "README.md",
-      "bytes": 4068,
-      "sha256": "6a80fa80fbbb53307284dbc4373e75a9332663a342a6dca749607865b3a92a61"
+      "bytes": 4174,
+      "sha256": "8aa4d66efcd1e15c142af32a26d8db99ea535b9b6175b47dc767cffdff8d3801"
     },
     {
-      "path": "config/arm_a_b_regulatory_registry_v46.json",
-      "bytes": 28596,
-      "sha256": "23c8841f77b05ff83e6f8931e1a02ac4dbe83ec88266113e137469e489adb95b"
+      "path": "config/arm_a_b_regulatory_registry_v47.json",
+      "bytes": 28903,
+      "sha256": "847ebf6eee3f5b48bb6ceb91011337e83c73056ba8e72282fb12eea7354a225c"
     },
     {
-      "path": "config/manual_trial_adjudication_v46.json",
-      "bytes": 15444,
-      "sha256": "128a26f1e2b96a9bc62aaa48a1e839a362d7d77a84ec87704b8665d6c7b15570"
+      "path": "config/manual_trial_adjudication_v47.json",
+      "bytes": 20309,
+      "sha256": "5b6e686b68ff8891bdd9d9604facaee05787fd68ed240e1ade4ba8089d14b0ba"
     },
     {
       "path": "docs/PIPELINE_CHANGELOG.md",
-      "bytes": 13293,
-      "sha256": "0ede6d6b28d32a47367530bbbaa41e9fbed667a1494ca614af55b058882ac62f"
+      "bytes": 15313,
+      "sha256": "73481a2c8735728f0439305c8e688bf9f59a6cd97455a7eb0078a45b0c193ad1"
     },
     {
-      "path": "outputs/extended_matrix_with_historical_v46.csv",
+      "path": "outputs/extended_matrix_with_historical_v47.csv",
       "bytes": 64295,
-      "sha256": "7b4f4781707f6d8fa0f4dfbc6c0e398e087d0b4c1b1dbee2bb51423bc1083137"
+      "sha256": "e9e86f098280982f54fdfc4162932d6f8457989765a95bc0e2bd4114f3bc8c9f"
     },
     {
-      "path": "outputs/fig1_exploratory_prioritization_heatmap_v46.png",
-      "bytes": 576336,
-      "sha256": "792e0b55df097be7bdd28b2a77b9abe5ea7b86c45ee4cc176ecbb71c4e068157"
+      "path": "outputs/fig1_exploratory_prioritization_heatmap_v47.png",
+      "bytes": 577624,
+      "sha256": "4076510c9fe2f4b918aedec41d0a57b8e8f259aa00728d67757763be231dc3e5"
     },
     {
-      "path": "outputs/fig2_exploratory_evidence_summary_v46.png",
-      "bytes": 440645,
-      "sha256": "012711b6c62e23cc794ac40d854b46ecc89fe2c66eb8dd847277bbceb3ff68f2"
+      "path": "outputs/fig2_exploratory_evidence_summary_v47.png",
+      "bytes": 440594,
+      "sha256": "f72cfd81e7b02d82196a7515bb90fb259d0d7b0bd09a606449219eba28f7a805"
     },
     {
-      "path": "outputs/manuscript_therapeutic_ratio_matrix_v46.csv",
+      "path": "outputs/manuscript_therapeutic_ratio_matrix_v47.csv",
       "bytes": 39476,
       "sha256": "d1b4dd3448c8b0414aa1e6d9b8448bd9a701aec828222347dd19d2d58dcaac89"
     },
     {
-      "path": "outputs/primary_active_matrix_v46.csv",
+      "path": "outputs/primary_active_matrix_v47.csv",
       "bytes": 53494,
-      "sha256": "947f2bdd1faa80a91e54354ab0511e79a46903934a1994ead9384bfb406c62ae"
+      "sha256": "774b4d47c1fe0f7715afc487e1c2c6b73a49494e532ca07702e9349d84786610"
     },
     {
-      "path": "outputs/supplementary_table_s1_v46.csv",
+      "path": "outputs/supplementary_table_s1_v47.csv",
       "bytes": 64295,
-      "sha256": "7b4f4781707f6d8fa0f4dfbc6c0e398e087d0b4c1b1dbee2bb51423bc1083137"
+      "sha256": "e9e86f098280982f54fdfc4162932d6f8457989765a95bc0e2bd4114f3bc8c9f"
     },
     {
-      "path": "outputs/supplementary_table_s2_ctgov_adjudication_v46.csv",
-      "bytes": 202216,
-      "sha256": "00dd950481e4742eafd01b3e206930469382d1e2f65a83bd97a741739ef49d25"
+      "path": "outputs/supplementary_table_s2_ctgov_adjudication_v47.csv",
+      "bytes": 215809,
+      "sha256": "d74cf4bfa6bd48ed6958f55708624248de9bd84b982f2fab982375899eef4af7"
     },
     {
       "path": "processed/column_shapes_summary.md",
@@ -63,79 +140,79 @@
       "sha256": "a968984e0fb99b344d1542dc966574659c4f11b3c9bc3be2f9008046be834521"
     },
     {
-      "path": "processed/arm_a_ctgov_summary_v46.csv",
-      "bytes": 1571,
-      "sha256": "7a4437ac67486ca5313837567d2e2597c0e3b4d04ec67a7356c9e3c4b6fcf3c7"
+      "path": "processed/arm_a_ctgov_summary_v47.csv",
+      "bytes": 1881,
+      "sha256": "d0271865dd26b2192ad1b1e58dc3ecde3bd173913a11767fa29e816cb93f7d1a"
     },
     {
-      "path": "processed/arm_a_drugs_vetted_v46.csv",
+      "path": "processed/arm_a_drugs_vetted_v47.csv",
       "bytes": 3638,
       "sha256": "a4639055607e7c5592192eb6c9ec9dccd07bc1a2c5cac07089ef618e2c8973cd"
     },
     {
-      "path": "processed/arm_a_hpv_stratified_v46.csv",
+      "path": "processed/arm_a_hpv_stratified_v47.csv",
       "bytes": 54214,
       "sha256": "f9c0d6cf346522b55b0b623e18cecb044e89d176e6e9de72eb8c30a830674b08"
     },
     {
-      "path": "processed/arm_a_validated_targets_v46.csv",
+      "path": "processed/arm_a_validated_targets_v47.csv",
       "bytes": 18282,
       "sha256": "736bb9c1f5f6fc6a848200fd97def05652e913bd0bf5107c402c1be56764ee74"
     },
     {
-      "path": "processed/arm_b_ctgov_summary_v46.csv",
-      "bytes": 1240,
-      "sha256": "184eb77d23f0ab0d27c940af6f663940d95258175011efc3d4d2e604ab808432"
+      "path": "processed/arm_b_ctgov_summary_v47.csv",
+      "bytes": 1423,
+      "sha256": "2e6d6308b145e1d5785d4cb6f954e872f5228f4057a0b3ff5c194198ef952eda"
     },
     {
-      "path": "processed/arm_b_expanded_vetted_v46.csv",
+      "path": "processed/arm_b_expanded_vetted_v47.csv",
       "bytes": 7578,
       "sha256": "f7b77cd6cd653681251892957f988f76148d6e00e8ed2630ff8de132b75f4aca"
     },
     {
-      "path": "processed/arm_b_prism_missingness_v46.csv",
+      "path": "processed/arm_b_prism_missingness_v47.csv",
       "bytes": 315,
       "sha256": "104c45c283298f0a2de711f96c3a9a25fd95e3c514dd777dbf02ae93e1688c5c"
     },
     {
-      "path": "processed/arm_b_protectors_excluded_log_v46.csv",
+      "path": "processed/arm_b_protectors_excluded_log_v47.csv",
       "bytes": 2193,
       "sha256": "fe4e6c68bee304b342964d5dd227cb1856837f49ae9a3211fe73bce24737264b"
     },
     {
-      "path": "processed/arm_b_protectors_vetted_v46.csv",
+      "path": "processed/arm_b_protectors_vetted_v47.csv",
       "bytes": 3715,
       "sha256": "9c13b686b0a4e969caf09bb075abc8e0aaf842ed066b2388616c26e5b0319d20"
     },
     {
-      "path": "processed/ddi_pairwise_v46.csv",
+      "path": "processed/ddi_pairwise_v47.csv",
       "bytes": 22782,
       "sha256": "a1374d373d575fbbb60b17da134d0a4f62507c8ec94165b17697376bc8918859"
     },
     {
-      "path": "processed/hpv_missingness_multivariable_v46.csv",
+      "path": "processed/hpv_missingness_multivariable_v47.csv",
       "bytes": 1033,
       "sha256": "2469e1d9e6401394c39b214508bf79844364b7cfd3ebc050410f5ab357396def"
     },
     {
-      "path": "processed/hpv_subsite_ascocap_v46.csv",
+      "path": "processed/hpv_subsite_ascocap_v47.csv",
       "bytes": 281,
       "sha256": "10582d83892007e6a10ee545a887898bd00eb05554ef339792131f2499e4290b"
     },
     {
-      "path": "processed/sensitivity_suite_v46.csv",
-      "bytes": 6043,
-      "sha256": "3354565cd77710eeb4148aa8ffd066af951abf4ed77cf793929869ac7ab1a09e"
+      "path": "processed/sensitivity_suite_v47.csv",
+      "bytes": 7408,
+      "sha256": "bd63373c8f39d7c02912378b43757b9551db76aa2ea26fa443081160eb935abb"
     },
     {
-      "path": "processed/trial_adjudication_ctgov_v46.csv",
-      "bytes": 202216,
-      "sha256": "00dd950481e4742eafd01b3e206930469382d1e2f65a83bd97a741739ef49d25"
+      "path": "processed/trial_adjudication_ctgov_v47.csv",
+      "bytes": 215809,
+      "sha256": "d74cf4bfa6bd48ed6958f55708624248de9bd84b982f2fab982375899eef4af7"
     },
     {
       "path": "requirements-lock.txt",
-      "bytes": 700,
-      "sha256": "b40fd7cc606cc03bacdc63e475d879384dd65dd23bece35185a1cd3bb132eb28"
+      "bytes": 695,
+      "sha256": "ef88f8015407212f6dd471f4a12e8102bdc6eaa54ec3bbcdc775c1be43785ea1"
     },
     {
       "path": "requirements.txt",
@@ -149,100 +226,140 @@
     },
     {
       "path": "scripts/01_arm_a_targets.py",
-      "bytes": 10638,
-      "sha256": "61ca19f9de688899b1897b83438a657baa2eda881c67623265b7471b377e7d9d"
+      "bytes": 10869,
+      "sha256": "e9f046f946e7ff05cdcaea7e29c924141a4b92cfdee791f590eda676916fd92a"
     },
     {
       "path": "scripts/02_arm_a_drugs.py",
-      "bytes": 6925,
-      "sha256": "bec36c3d3bdc7af56ba0310ad9701c8b1f924d9ea73aa9b418b11fd2b2d08a40"
+      "bytes": 7092,
+      "sha256": "a23c61ffac8b06f1213e7e984bbf14c1be09d3b3c8d7928b848b1288980b7dba"
     },
     {
       "path": "scripts/03_arm_b_filter.py",
-      "bytes": 9471,
-      "sha256": "c8f048aa362b3bb92ca457d9e7f4125b392919e7c1619f1e20a5e8149df2070d"
+      "bytes": 9690,
+      "sha256": "aa5b98c83265b8ff75a45d5001a0cc0d5c1fe3e10dc43755dfec5217241aaa19"
     },
     {
       "path": "scripts/05_hpv_stratified_tcga.py",
-      "bytes": 14906,
-      "sha256": "832ca84833772af4f06ce3c55859cc5bf24507420ed95b65cd09fe92115d0367"
+      "bytes": 15226,
+      "sha256": "37648a70277bd6df1f082a78c31e5b05358192905ffa5259569e79f902f52364"
     },
     {
       "path": "scripts/06_expand_arm_b_depmap.py",
-      "bytes": 8664,
-      "sha256": "cde74342c57c97a6d46a0cc8f34dc274c5ce8a4f74295a4a9bbda77d48157435"
+      "bytes": 8854,
+      "sha256": "ff753ea1359c00f6f159f1290a44358e86e0e47627440c590ffc915dc3cb14d3"
     },
     {
       "path": "scripts/07_ddi_and_ctri.py",
-      "bytes": 49950,
-      "sha256": "0d84f58a2cc99069f4f7f284f88853f32df7fc344b1aa22d52ec24217005a626"
+      "bytes": 56277,
+      "sha256": "73dd49cf958550ba6db529330c586b81b3cc57f1b7a882fc75415a1d0e3f7b70"
     },
     {
       "path": "scripts/09_tighten_depmap_and_score.py",
-      "bytes": 11658,
-      "sha256": "0882ba78a67b64565b79888f0be30dd928a24ab2b559b78e4635341fff50ab14"
+      "bytes": 12817,
+      "sha256": "eae59edef6295c479a46b51494f22c6864c02a4ef21727cf1c975524e047bedd"
     },
     {
       "path": "scripts/09b_sensitivity_analysis.py",
-      "bytes": 9023,
-      "sha256": "e51a3bc0cca0e09a7adb132518364fffdff21fe741c8b5cabf2983c607d4023b"
+      "bytes": 13176,
+      "sha256": "94acbd2a2e81516fe75ad09e698d3237ee204518cb2ba6d877a1c775f774976a"
     },
     {
-      "path": "scripts/10i_plot_v46_figures.py",
-      "bytes": 13436,
-      "sha256": "56dbd7b15a3c66eccadf23ee595052b6587d01866d64f2c7c114a4bebeefd46e"
+      "path": "scripts/10j_plot_v47_figures.py",
+      "bytes": 13746,
+      "sha256": "4e33b20c4c888b4d1b04b39c5bd6483334ff064a2819a1ae94fe747054a78884"
     },
     {
       "path": "scripts/11_resolve_citations.py",
       "bytes": 3974,
-      "sha256": "3372c7b6d2163ec2f0c7de2f956d10f8fac1a1d0acd43d54d25cb1f3011757b2"
+      "sha256": "1e548b9d219c2b2a617fe308a621f8b604247282badc2b769decf3bf3361c4fe"
     },
     {
       "path": "scripts/12_format_docx_tables.py",
-      "bytes": 4406,
-      "sha256": "1d1296e44ca2b208834452b123ce66bcf664e61d7116d15a67b4d2e970313311"
+      "bytes": 5355,
+      "sha256": "9bc3f9691bd0a451d4db53b44e836514bf7841e7c9e563992e0f3f2ad613e76c"
     }
   ],
   "local_submission_artifacts": [
     {
-      "path": "submission_v46/blinded_for_review/fig1_exploratory_prioritization_heatmap_v46.png",
-      "bytes": 576336,
-      "sha256": "792e0b55df097be7bdd28b2a77b9abe5ea7b86c45ee4cc176ecbb71c4e068157"
+      "path": "outputs/cover_letter_medonc_v47.md",
+      "bytes": 2118,
+      "sha256": "216156485f89f9c177ddadb05145537721cd5c2be5b5a2b5b101f5055758ebea"
     },
     {
-      "path": "submission_v46/blinded_for_review/fig2_exploratory_evidence_summary_v46.png",
-      "bytes": 440645,
-      "sha256": "012711b6c62e23cc794ac40d854b46ecc89fe2c66eb8dd847277bbceb3ff68f2"
+      "path": "outputs/highlights_v47.md",
+      "bytes": 309,
+      "sha256": "f109fbaa17f5a73fe6c2402b8cc58d840e8c342b82d863c3de0934f563fec83e"
     },
     {
-      "path": "submission_v46/blinded_for_review/manuscript_blinded_v46.docx",
-      "bytes": 974156,
-      "sha256": "f9f2e53b6777c561a7ac518548cc2d0b99041b252fb575cbddd5d4193f36a01b"
+      "path": "outputs/manuscript_blinded_v47.docx",
+      "bytes": 977437,
+      "sha256": "dfc4e770698778d613a1a3e0a1fbd7efbad7c589afd98ec853b77f514271775b"
     },
     {
-      "path": "submission_v46/blinded_for_review/supplementary_table_s1_v46.csv",
+      "path": "outputs/manuscript_blinded_v47.qmd",
+      "bytes": 37317,
+      "sha256": "0c92b9c8cbab202cc9af88ef365ed5cb47dabd67cd1d8a56414361491eeae67f"
+    },
+    {
+      "path": "outputs/references.bib",
+      "bytes": 17141,
+      "sha256": "6f23eb8c83374d300a5e6ad5a503a70b3cb5ac148d70a784588932e45fbfd0dc"
+    },
+    {
+      "path": "outputs/title_page_v47.docx",
+      "bytes": 12265,
+      "sha256": "0496fb8524893b6dcae75f94b7edcc08e9cb3564f623e7ca9ec3368c12e161a5"
+    },
+    {
+      "path": "outputs/title_page_v47.qmd",
+      "bytes": 2021,
+      "sha256": "4c36dfd529305b4bfb444703a0b78ad73eac22106c959e29eb1908d1249c8fe1"
+    },
+    {
+      "path": "outputs/vancouver.csl",
+      "bytes": 18661,
+      "sha256": "30c63e286b4c5ba18d21061c94583126518092d00a5e60f6924c5f8d18b7bf54"
+    },
+    {
+      "path": "submission_v47/blinded_for_review/fig1_exploratory_prioritization_heatmap_v47.png",
+      "bytes": 577624,
+      "sha256": "4076510c9fe2f4b918aedec41d0a57b8e8f259aa00728d67757763be231dc3e5"
+    },
+    {
+      "path": "submission_v47/blinded_for_review/fig2_exploratory_evidence_summary_v47.png",
+      "bytes": 440594,
+      "sha256": "f72cfd81e7b02d82196a7515bb90fb259d0d7b0bd09a606449219eba28f7a805"
+    },
+    {
+      "path": "submission_v47/blinded_for_review/manuscript_blinded_v47.docx",
+      "bytes": 977437,
+      "sha256": "dfc4e770698778d613a1a3e0a1fbd7efbad7c589afd98ec853b77f514271775b"
+    },
+    {
+      "path": "submission_v47/blinded_for_review/supplementary_table_s1_v47.csv",
       "bytes": 64295,
-      "sha256": "7b4f4781707f6d8fa0f4dfbc6c0e398e087d0b4c1b1dbee2bb51423bc1083137"
+      "sha256": "e9e86f098280982f54fdfc4162932d6f8457989765a95bc0e2bd4114f3bc8c9f"
     },
     {
-      "path": "submission_v46/blinded_for_review/supplementary_table_s2_ctgov_adjudication_v46.csv",
-      "bytes": 202216,
-      "sha256": "00dd950481e4742eafd01b3e206930469382d1e2f65a83bd97a741739ef49d25"
+      "path": "submission_v47/blinded_for_review/supplementary_table_s2_ctgov_adjudication_v47.csv",
+      "bytes": 215809,
+      "sha256": "d74cf4bfa6bd48ed6958f55708624248de9bd84b982f2fab982375899eef4af7"
     },
     {
-      "path": "submission_v46/editorial_unblinded/cover_letter_medonc_v46.md",
-      "bytes": 2281,
-      "sha256": "d9e7a09ad8bfff03ea9412a1636d0f9b553e627adbd69538bd8154efdc6397cd"
+      "path": "submission_v47/editorial_unblinded/cover_letter_medonc_v47.md",
+      "bytes": 2118,
+      "sha256": "216156485f89f9c177ddadb05145537721cd5c2be5b5a2b5b101f5055758ebea"
     },
     {
-      "path": "submission_v46/editorial_unblinded/highlights_v46.md",
-      "bytes": 325,
-      "sha256": "5deeaae80e7b7f463e8fe4baa2aecbdea73c867c5b60049a9530f2d53501da4c"
+      "path": "submission_v47/editorial_unblinded/highlights_v47.md",
+      "bytes": 309,
+      "sha256": "f109fbaa17f5a73fe6c2402b8cc58d840e8c342b82d863c3de0934f563fec83e"
     },
     {
-      "path": "submission_v46/editorial_unblinded/title_page_v46.docx",
-      "bytes": 12266,
-      "sha256": "aea6fb06c0b8e772bfb44028ae9b1eb2dfcf97fe660731f1b24ca062fffb7694"
+      "path": "submission_v47/editorial_unblinded/title_page_v47.docx",
+      "bytes": 12265,
+      "sha256": "0496fb8524893b6dcae75f94b7edcc08e9cb3564f623e7ca9ec3368c12e161a5"
     }
   ]
 }

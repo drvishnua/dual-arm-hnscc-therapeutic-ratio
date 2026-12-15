@@ -1,4 +1,4 @@
-"""v4.6 ClinicalTrials.gov v2 Adjudication (Status/Enrolment Gating, Diagnostic Precedence, Synced 4-Field Overrides, 5-Condition Pair Check) + Pairwise DDI."""
+"""v4.7 ClinicalTrials.gov v2 Adjudication (10-Category Status Taxonomy, Explicit Universal-RT Backbone Verification, Synced 4-Field Overrides, 5-Condition Pair Check) + Pairwise DDI."""
 
 import argparse
 from datetime import datetime, timezone
@@ -12,6 +12,45 @@ import requests
 
 CTGOV_URL = "https://clinicaltrials.gov/api/v2/studies"
 CONCURRENT_TEMPORAL_SET = {"Standard_Concurrent", "Conditional_Concurrent", "Response_Selected_Concurrent"}
+
+REGISTRY_STATUS_CATEGORIES = [
+    "Recruiting",
+    "Active_Not_Recruiting",
+    "Not_Yet_Recruiting",
+    "Completed_With_Results",
+    "Completed_No_Results",
+    "Terminated_With_Results",
+    "Terminated_No_Results",
+    "Suspended",
+    "Unknown",
+    "Withdrawn_Or_Zero_Enrolment",
+]
+
+
+def _classify_registry_status_v47(overall_status: str, enrollment_count: int | None, has_results_posted: bool) -> str:
+    st = str(overall_status or "").strip().upper()
+    enr = enrollment_count if enrollment_count is not None else -1
+    if st == "WITHDRAWN" or (st in {"TERMINATED", "SUSPENDED"} and enr == 0):
+        return "Withdrawn_Or_Zero_Enrolment"
+    if st == "RECRUITING":
+        return "Recruiting"
+    if st == "ACTIVE_NOT_RECRUITING":
+        return "Active_Not_Recruiting"
+    if st == "NOT_YET_RECRUITING":
+        return "Not_Yet_Recruiting"
+    if st == "COMPLETED":
+        return "Completed_With_Results" if has_results_posted else "Completed_No_Results"
+    if st == "TERMINATED":
+        return "Terminated_With_Results" if has_results_posted else "Terminated_No_Results"
+    if st == "SUSPENDED":
+        return "Suspended"
+    if st == "UNKNOWN":
+        return "Unknown"
+    if st == "ENROLLING_BY_INVITATION":
+        return "Enrolling_By_Invitation"
+    if st == "AVAILABLE":
+        return "Available"
+    raise ValueError(f"Unrecognised ClinicalTrials.gov overallStatus: {st!r}")
 
 
 def build_or_clause(terms: list[str]) -> str:
@@ -86,11 +125,17 @@ def _extract_study_fields(study: dict) -> dict:
     is_withdrawn_zero = (overall_status == "WITHDRAWN") or (
         overall_status in {"TERMINATED", "SUSPENDED"} and enroll_int == 0
     )
+    reg_status_cat = _classify_registry_status_v47(
+        overall_status,
+        enroll_int if enroll_int >= 0 else None,
+        has_results,
+    )
 
     return {
         "nct_id": ident.get("nctId", ""),
         "title": ident.get("briefTitle", ""),
         "overall_status": overall_status,
+        "registry_status_category": reg_status_cat,
         "enrollment_count": enroll_int if enroll_int >= 0 else None,
         "has_results_posted": has_results,
         "primary_completion_date": prim_comp_date,
@@ -217,11 +262,11 @@ def _classify_rt_modality_v46(f: dict) -> str:
     return "Non_RT_Or_None"
 
 
-def _classify_temporal_v46(f: dict, terms: list[str]) -> dict:
+def _classify_temporal_v47(f: dict, terms: list[str], man_entry: dict | None = None) -> dict:
     rt_mod = _classify_rt_modality_v46(f)
 
     rt_int_labels: list[set[str]] = []
-    rt_study_wide = False
+    has_empty_label_rt = False
     for iv in f["interventions_raw"]:
         iv_text = f"{iv.get('name', '')} {iv.get('type', '')} {iv.get('description', '')}".lower()
         if _has_therapeutic_rt(iv_text) or str(iv.get("type") or "").upper() == "RADIATION":
@@ -229,10 +274,30 @@ def _classify_temporal_v46(f: dict, terms: list[str]) -> dict:
             if labels:
                 rt_int_labels.append(labels)
             else:
-                rt_study_wide = True
+                has_empty_label_rt = True
+
+    active_arms = [
+        ag for ag in f["arm_groups"]
+        if str(ag.get("type") or "").upper() in {"EXPERIMENTAL", "ACTIVE_COMPARATOR", "PLACEBO_COMPARATOR", ""}
+    ]
+    active_arm_labels = {str(ag.get("label") or "").strip() for ag in active_arms if str(ag.get("label") or "").strip()}
+    cond_a = any(active_arm_labels and active_arm_labels.issubset(lbs) for lbs in rt_int_labels)
+    cond_b = bool(active_arms) and all(
+        _has_therapeutic_rt(
+            " ".join([
+                str(ag.get("label") or ""),
+                str(ag.get("description") or ""),
+                " ".join(str(x) for x in (ag.get("interventionNames") or [])),
+            ]).lower()
+        )
+        for ag in active_arms
+    )
+    cond_c = bool(man_entry and man_entry.get("universal_rt_backbone_verified") is True)
+    universal_rt_backbone_verified = bool(cond_a or cond_b or cond_c)
 
     arm_verified = False
     same_arm_rt = False
+    matched_ag_explicit_rt = False
     matched_ag_texts = []
     for ag in f["arm_groups"]:
         if str(ag.get("type") or "").upper() in {"EXPERIMENTAL", "ACTIVE_COMPARATOR", ""}:
@@ -245,8 +310,21 @@ def _classify_temporal_v46(f: dict, terms: list[str]) -> dict:
             if _match_terms(ag_text, terms):
                 arm_verified = True
                 matched_ag_texts.append(ag_text)
-                if _has_therapeutic_rt(ag_text) or rt_study_wide or any(ag_label in lbs for lbs in rt_int_labels):
+                rt_in_arm = _has_therapeutic_rt(ag_text)
+                arm_label_in_rt_labels = any(ag_label in lbs for lbs in rt_int_labels)
+                if rt_in_arm or arm_label_in_rt_labels:
+                    matched_ag_explicit_rt = True
+                if rt_in_arm or arm_label_in_rt_labels or universal_rt_backbone_verified:
                     same_arm_rt = True
+
+    if matched_ag_explicit_rt:
+        rt_arm_linkage_status = "Explicit_In_Arm_RT"
+    elif universal_rt_backbone_verified:
+        rt_arm_linkage_status = "Universal_RT_Backbone_Verified"
+    elif has_empty_label_rt:
+        rt_arm_linkage_status = "Unknown_Unlabelled_RT_Intervention"
+    else:
+        rt_arm_linkage_status = "Not_Confirmed"
 
     regimen_blob = " ".join([
         f["title_low"],
@@ -325,6 +403,8 @@ def _classify_temporal_v46(f: dict, terms: list[str]) -> dict:
         "RT_Requirement": rt_req,
         "arm_verified": arm_verified,
         "same_arm_rt": same_arm_rt,
+        "universal_rt_backbone_verified": universal_rt_backbone_verified,
+        "rt_arm_linkage_status": rt_arm_linkage_status,
     }
 
 
@@ -351,10 +431,10 @@ def _sync_final_timeline(tf: dict, man_entry: dict | None) -> tuple[dict, bool, 
     return final, True, False
 
 
-def adjudicate_arm_a_v46(study: dict, synonyms: list[str], man_entry: dict | None) -> dict:
+def adjudicate_arm_a_v47(study: dict, synonyms: list[str], man_entry: dict | None) -> dict:
     f = _extract_study_fields(study)
     site = _classify_anatomical_site_v46(f)
-    tf = _classify_temporal_v46(f, synonyms)
+    tf = _classify_temporal_v47(f, synonyms, man_entry)
     final_tf, man_rev, man_applied = _sync_final_timeline(tf, man_entry)
     in_int = _match_terms(f["int_names_low"], synonyms)
     rt_ok = tf["RT_Modality"] in {"EBRT_IMRT_Definitive_Or_Adjuvant", "SBRT_Brachytherapy_Or_Focal"}
@@ -402,9 +482,9 @@ def adjudicate_arm_a_v46(study: dict, synonyms: list[str], man_entry: dict | Non
 
     return {
         "f": f, "Anatomical_Site_Category": site, **tf, **final_tf,
-        "Arm_RT_Linkage": "Explicit_In_Arm_RT" if tf["same_arm_rt"] else "Not_Confirmed",
+        "Arm_RT_Linkage": tf["rt_arm_linkage_status"],
         "Study_Level_Screen_Passed": bool(in_int and site_ok and rt_ok and not f["is_withdrawn_or_zero"] and ftemp != "Sequential"),
-        "Arm_Level_Confirmed_Active_Or_Completed": arm_confirmed,
+        "Arm_Level_Eligibility_Adjudicated": arm_confirmed,
         "ArmA_Bucket": bucket,
         "Manually_Reviewed": man_rev,
         "Manual_Override_Applied": man_applied,
@@ -424,10 +504,10 @@ def _has_concurrent_chemo_in_regimen(f: dict) -> bool:
     return bool(re.search(r"(?<!without )(?<!no )\b(?:cisplatin|carboplatin|chemoradiotherapy|chemoradiation|chemo-radiotherapy|crt|concurrent chemotherapy)\b", reg_text))
 
 
-def adjudicate_arm_b_v46(study: dict, synonyms: list[str], man_entry: dict | None) -> dict:
+def adjudicate_arm_b_v47(study: dict, synonyms: list[str], man_entry: dict | None) -> dict:
     f = _extract_study_fields(study)
     site = _classify_anatomical_site_v46(f)
-    tf = _classify_temporal_v46(f, synonyms)
+    tf = _classify_temporal_v47(f, synonyms, man_entry)
     final_tf, man_rev, man_applied = _sync_final_timeline(tf, man_entry)
     in_int = _match_terms(f["int_names_low"], synonyms)
     muc_ok = _has_outcome_mucositis(f)
@@ -439,10 +519,12 @@ def adjudicate_arm_b_v46(study: dict, synonyms: list[str], man_entry: dict | Non
 
     if man_entry and man_entry.get("assigned_backbone"):
         arm_rt_linkage = man_entry["assigned_backbone"]
-    elif tf["arm_verified"] and tf["same_arm_rt"]:
+    elif tf["rt_arm_linkage_status"] == "Explicit_In_Arm_RT":
         arm_rt_linkage = "Explicit_In_Arm_RT"
-    elif tf["arm_verified"] and rt_ok:
+    elif tf["universal_rt_backbone_verified"] and rt_ok:
         arm_rt_linkage = "Uniform_CRT_Backbone_Supportive_Care" if _has_concurrent_chemo_in_regimen(f) else "Uniform_RT_Only_Backbone_Supportive_Care"
+    elif tf["rt_arm_linkage_status"] == "Unknown_Unlabelled_RT_Intervention":
+        arm_rt_linkage = "Unknown_Unlabelled_RT_Intervention"
     else:
         arm_rt_linkage = "Manual_Backbone_Review_Required" if (in_int and site_ok and rt_ok and muc_ok) else "Not_Confirmed"
 
@@ -463,7 +545,7 @@ def adjudicate_arm_b_v46(study: dict, synonyms: list[str], man_entry: dict | Non
     elif not temporal_ok:
         arm_confirmed = False
         verdict = f"Temporal_Uncertain_Not_Confirmed({ftemp})"
-    elif tf["arm_verified"]:
+    elif tf["arm_verified"] and tf["same_arm_rt"]:
         arm_confirmed = True
         verdict = f"ARM_LEVEL_CONFIRMED({site}|{arm_rt_linkage})"
     else:
@@ -474,25 +556,24 @@ def adjudicate_arm_b_v46(study: dict, synonyms: list[str], man_entry: dict | Non
         "f": f, "Anatomical_Site_Category": site, **tf, **final_tf,
         "Arm_RT_Linkage": arm_rt_linkage,
         "Study_Level_Screen_Passed": study_screen and not f["is_withdrawn_or_zero"],
-        "Arm_Level_Confirmed_Active_Or_Completed": arm_confirmed,
+        "Arm_Level_Eligibility_Adjudicated": arm_confirmed,
         "Manually_Reviewed": man_rev,
         "Manual_Override_Applied": man_applied,
         "Adjudication_Verdict": verdict,
     }
 
 
-def adjudicate_pair_v46(study: dict, sens_syns: list[str], prot_syns: list[str], man_entry: dict | None) -> tuple[str, bool, str, dict]:
+def adjudicate_pair_v47(study: dict, sens_syns: list[str], prot_syns: list[str], man_entry: dict | None) -> tuple[str, bool, str, dict]:
     f = _extract_study_fields(study)
     site = _classify_anatomical_site_v46(f)
-    tf_sens = _classify_temporal_v46(f, sens_syns)
-    tf_prot = _classify_temporal_v46(f, prot_syns)
+    tf_sens = _classify_temporal_v47(f, sens_syns, man_entry)
+    tf_prot = _classify_temporal_v47(f, prot_syns, man_entry)
     sens_in_int = _match_terms(f["int_names_low"], sens_syns)
     prot_in_int = _match_terms(f["int_names_low"], prot_syns)
     rt_ok = tf_sens["RT_Modality"] in {"EBRT_IMRT_Definitive_Or_Adjuvant", "SBRT_Brachytherapy_Or_Focal"}
 
-    # Check if RT is universal across all active arms
     rt_int_labels: list[set[str]] = []
-    rt_study_wide = False
+    has_empty_label_rt = False
     for iv in f["interventions_raw"]:
         iv_text = f"{iv.get('name', '')} {iv.get('type', '')} {iv.get('description', '')}".lower()
         if _has_therapeutic_rt(iv_text) or str(iv.get("type") or "").upper() == "RADIATION":
@@ -500,7 +581,30 @@ def adjudicate_pair_v46(study: dict, sens_syns: list[str], prot_syns: list[str],
             if labels:
                 rt_int_labels.append(labels)
             else:
-                rt_study_wide = True
+                has_empty_label_rt = True
+
+    active_arms = [
+        ag for ag in f["arm_groups"]
+        if str(ag.get("type") or "").upper() in {"EXPERIMENTAL", "ACTIVE_COMPARATOR", "PLACEBO_COMPARATOR", ""}
+    ]
+    active_arm_labels = {str(ag.get("label") or "").strip() for ag in active_arms if str(ag.get("label") or "").strip()}
+    cond_a = any(active_arm_labels and active_arm_labels.issubset(lbs) for lbs in rt_int_labels)
+    cond_b = bool(active_arms) and all(
+        _has_therapeutic_rt(
+            " ".join([
+                str(ag.get("label") or ""),
+                str(ag.get("description") or ""),
+                " ".join(str(x) for x in (ag.get("interventionNames") or [])),
+            ]).lower()
+        )
+        for ag in active_arms
+    )
+    cond_c = bool(man_entry and man_entry.get("universal_rt_backbone_verified") is True)
+    universal_rt_backbone_verified = bool(cond_a or cond_b or cond_c)
+    tf_sens["universal_rt_backbone_verified"] = universal_rt_backbone_verified
+    if not tf_sens["rt_arm_linkage_status"] or tf_sens["rt_arm_linkage_status"] == "Not_Confirmed":
+        if has_empty_label_rt and not universal_rt_backbone_verified:
+            tf_sens["rt_arm_linkage_status"] = "Unknown_Unlabelled_RT_Intervention"
 
     base_info = {
         "f": f, "Anatomical_Site_Category": site, **tf_sens,
@@ -530,7 +634,9 @@ def adjudicate_pair_v46(study: dict, sens_syns: list[str], prot_syns: list[str],
                 " ".join(str(x) for x in (ag.get("interventionNames") or [])),
             ]).lower()
             if _match_terms(ag_text, sens_syns) and _match_terms(ag_text, prot_syns):
-                same_arm_rt = _has_therapeutic_rt(ag_text) or rt_study_wide or any(ag_label in lbs for lbs in rt_int_labels)
+                rt_in_arm = _has_therapeutic_rt(ag_text)
+                arm_label_in_rt_labels = any(ag_label in lbs for lbs in rt_int_labels)
+                same_arm_rt = rt_in_arm or arm_label_in_rt_labels or universal_rt_backbone_verified
                 if not same_arm_rt:
                     return "REJECTED_NO_SAME_ARM_RT", False, f"Both drugs in {ag_label} without RT in same arm", base_info
                 if man_entry and man_entry["binding_decision"] == "NOTE_ONLY":
@@ -632,8 +738,8 @@ def main() -> None:
     outputs_dir.mkdir(parents=True, exist_ok=True)
     snap_dir.mkdir(parents=True, exist_ok=True)
 
-    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v46.json").read_text(encoding="utf-8"))
-    man = json.loads((root / "config" / "manual_trial_adjudication_v46.json").read_text(encoding="utf-8"))
+    reg = json.loads((root / "config" / "arm_a_b_regulatory_registry_v47.json").read_text(encoding="utf-8"))
+    man = json.loads((root / "config" / "manual_trial_adjudication_v47.json").read_text(encoding="utf-8"))
     man_entries = man["entries"]
     man_lookup = {(e["query_type"], e["query_agent"], e["nct_id"]): e for e in man_entries}
     bound_keys: set[tuple[str, str, str]] = set()
@@ -643,8 +749,8 @@ def main() -> None:
         **{k: v["ctgov_search_synonyms"] for k, v in reg["arm_b_protectors"].items()},
     }
 
-    arm_a_df = pd.read_csv(processed_dir / "arm_a_drugs_vetted_v46.csv")
-    arm_b_df = pd.read_csv(processed_dir / "arm_b_expanded_vetted_v46.csv")
+    arm_a_df = pd.read_csv(processed_dir / "arm_a_drugs_vetted_v47.csv")
+    arm_b_df = pd.read_csv(processed_dir / "arm_b_expanded_vetted_v47.csv")
     arm_b_pool = arm_b_df[arm_b_df["In_Clinical_Pool"] == True].copy()
 
     sens_list = arm_a_df["drug_key"].tolist()
@@ -702,21 +808,27 @@ def main() -> None:
             "NonMucosal_or_Diagnostic_Excluded": set(),
             "Withdrawn_Or_Zero_Enrolment_Excluded": set(),
         }
+        status_counts_a = {cat: 0 for cat in REGISTRY_STATUS_CATEGORIES}
         for st in sts:
             nct_tmp = ((st.get("protocolSection") or {}).get("identificationModule") or {}).get("nctId", "")
             m_key = ("ArmA_HNSCC_Concurrent_RT", s, nct_tmp)
             mr = man_lookup.get(m_key)
             if mr:
                 bound_keys.add(m_key)
-            res = adjudicate_arm_a_v46(st, syns, mr)
+            res = adjudicate_arm_a_v47(st, syns, mr)
             f = res["f"]
             nct = f["nct_id"]
             b = res["ArmA_Bucket"]
             b_sets[b].add(nct)
+            if res["Arm_Level_Eligibility_Adjudicated"]:
+                cat = f["registry_status_category"]
+                status_counts_a[cat] = status_counts_a.get(cat, 0) + 1
             adj_rows.append({
                 "Query_Type": "ArmA_HNSCC_Concurrent_RT", "Query_Target": s, "Query_Term": term,
                 "Raw_TotalCount": qobj.get("totalCount", 0), "NCT_ID": nct, "Title": f["title"],
-                "Overall_Status": f["overall_status"], "Enrollment_Count": f["enrollment_count"],
+                "Overall_Status": f["overall_status"],
+                "Registry_Status_Category": f["registry_status_category"],
+                "Enrollment_Count": f["enrollment_count"],
                 "Has_Results_Posted": f["has_results_posted"], "Primary_Completion_Date": f["primary_completion_date"],
                 "Last_Update_Post_Date": f["last_update_post_date"], "Is_Withdrawn_Or_Zero_Enrolment": f["is_withdrawn_or_zero"],
                 "Anatomical_Site_Category": res["Anatomical_Site_Category"],
@@ -733,9 +845,11 @@ def main() -> None:
                 "ArmGroups_Present": f["arm_groups_present"],
                 "Arm_Verified": res["arm_verified"],
                 "Same_Arm_RT_Verified": res["same_arm_rt"],
+                "Universal_RT_Backbone_Verified": res["universal_rt_backbone_verified"],
+                "RT_Arm_Linkage_Status": res["rt_arm_linkage_status"],
                 "Arm_RT_Linkage": res["Arm_RT_Linkage"],
                 "Study_Level_Screen_Passed": res["Study_Level_Screen_Passed"],
-                "Arm_Level_Confirmed_Active_Or_Completed": res["Arm_Level_Confirmed_Active_Or_Completed"],
+                "Arm_Level_Eligibility_Adjudicated": res["Arm_Level_Eligibility_Adjudicated"],
                 "ArmA_Bucket": b,
                 "Manually_Reviewed": res["Manually_Reviewed"],
                 "Manual_Override_Applied": res["Manual_Override_Applied"],
@@ -754,6 +868,7 @@ def main() -> None:
             "Uncertain": len(b_sets["Uncertain"]),
             "NonMucosal_or_Diagnostic_Excluded": len(b_sets["NonMucosal_or_Diagnostic_Excluded"]),
             "Withdrawn_Or_Zero_Enrolment_Excluded": len(b_sets["Withdrawn_Or_Zero_Enrolment_Excluded"]),
+            **status_counts_a,
             "Adjudicated_Standard_Concurrent_NCT_List": "; ".join(sorted(b_sets["Standard_Concurrent"])),
             "Adjudicated_Conditional_Or_Response_NCT_List": "; ".join(sorted(b_sets["Conditional_Concurrent"] | b_sets["Response_Selected_Concurrent"])),
             "Adjudicated_Neoadjuvant_LDRT_NCT_List": "; ".join(sorted(b_sets["Neoadjuvant_LowDose_RT"])),
@@ -767,7 +882,7 @@ def main() -> None:
         sts = qobj.get("studies", [])
         syns = syn_map[p]
         conf_hnscc_ncts, hist_unspec_ncts, ov_ncts, wd_ncts = set(), set(), set(), set()
-        st_active, st_comp_res, st_comp_nores = 0, 0, 0
+        status_counts_b = {cat: 0 for cat in REGISTRY_STATUS_CATEGORIES}
         link_counts: dict[str, int] = {}
         for st in sts:
             nct_tmp = ((st.get("protocolSection") or {}).get("identificationModule") or {}).get("nctId", "")
@@ -775,19 +890,16 @@ def main() -> None:
             mr = man_lookup.get(m_key)
             if mr:
                 bound_keys.add(m_key)
-            res = adjudicate_arm_b_v46(st, syns, mr)
+            res = adjudicate_arm_b_v47(st, syns, mr)
             f = res["f"]
             nct = f["nct_id"]
             if f["is_withdrawn_or_zero"]:
                 wd_ncts.add(nct)
-            elif res["Arm_Level_Confirmed_Active_Or_Completed"]:
+                status_counts_b["Withdrawn_Or_Zero_Enrolment"] += 1
+            elif res["Arm_Level_Eligibility_Adjudicated"]:
                 assert res["Final_Temporal_Category"] in CONCURRENT_TEMPORAL_SET, f"Non-concurrent Arm B pass: {nct}"
-                if f["overall_status"] == "COMPLETED" and f["has_results_posted"]:
-                    st_comp_res += 1
-                elif f["overall_status"] == "COMPLETED":
-                    st_comp_nores += 1
-                else:
-                    st_active += 1
+                cat = f["registry_status_category"]
+                status_counts_b[cat] = status_counts_b.get(cat, 0) + 1
                 if res["Manual_Override_Applied"] and mr["binding_decision"] == "INCLUDE":
                     ov_ncts.add(nct)
                 elif res["Anatomical_Site_Category"] == "Confirmed_Mucosal_HNSCC":
@@ -800,7 +912,9 @@ def main() -> None:
             adj_rows.append({
                 "Query_Type": "ArmB_Mucositis_RT", "Query_Target": p, "Query_Term": term,
                 "Raw_TotalCount": qobj.get("totalCount", 0), "NCT_ID": nct, "Title": f["title"],
-                "Overall_Status": f["overall_status"], "Enrollment_Count": f["enrollment_count"],
+                "Overall_Status": f["overall_status"],
+                "Registry_Status_Category": f["registry_status_category"],
+                "Enrollment_Count": f["enrollment_count"],
                 "Has_Results_Posted": f["has_results_posted"], "Primary_Completion_Date": f["primary_completion_date"],
                 "Last_Update_Post_Date": f["last_update_post_date"], "Is_Withdrawn_Or_Zero_Enrolment": f["is_withdrawn_or_zero"],
                 "Anatomical_Site_Category": res["Anatomical_Site_Category"],
@@ -817,9 +931,11 @@ def main() -> None:
                 "ArmGroups_Present": f["arm_groups_present"],
                 "Arm_Verified": res["arm_verified"],
                 "Same_Arm_RT_Verified": res["same_arm_rt"],
+                "Universal_RT_Backbone_Verified": res["universal_rt_backbone_verified"],
+                "RT_Arm_Linkage_Status": res["rt_arm_linkage_status"],
                 "Arm_RT_Linkage": res["Arm_RT_Linkage"],
                 "Study_Level_Screen_Passed": res["Study_Level_Screen_Passed"],
-                "Arm_Level_Confirmed_Active_Or_Completed": res["Arm_Level_Confirmed_Active_Or_Completed"],
+                "Arm_Level_Eligibility_Adjudicated": res["Arm_Level_Eligibility_Adjudicated"],
                 "ArmA_Bucket": "",
                 "Manually_Reviewed": res["Manually_Reviewed"],
                 "Manual_Override_Applied": res["Manual_Override_Applied"],
@@ -832,14 +948,11 @@ def main() -> None:
         arm_b_sum_rows.append({
             "Protector_Drug": p,
             "Retrieved_Records": int(qobj.get("totalCount", len(sts))),
-            "Confirmed_HNSCC_Active_Or_Completed": len(conf_hnscc_ncts),
-            "HN_Histology_Unspecified_Active_Or_Completed": len(hist_unspec_ncts),
+            "Confirmed_HNSCC_Eligibility_Adjudicated": len(conf_hnscc_ncts),
+            "HN_Histology_Unspecified_Eligibility_Adjudicated": len(hist_unspec_ncts),
             "Manual_Override_Accepted": len(ov_ncts),
             "Final_Confirmed_HNSCC_Plus_Override": len(final_conf),
-            "Active_Or_Recruiting": st_active,
-            "Completed_With_Results": st_comp_res,
-            "Completed_No_Posted_Results": st_comp_nores,
-            "Withdrawn_Or_Zero_Enrolment_Excluded": len(wd_ncts),
+            **status_counts_b,
             "Arm_RT_Backbone_Breakdown": bk_str,
             "Adjudicated_Confirmed_HNSCC_NCT_List": "; ".join(final_conf),
             "Adjudicated_Histology_Unspecified_NCT_List": "; ".join(sorted(hist_unspec_ncts)),
@@ -859,7 +972,7 @@ def main() -> None:
                 mr = man_lookup.get(m_key)
                 if mr:
                     bound_keys.add(m_key)
-                verdict, arm_v, reason, res = adjudicate_pair_v46(st, syn_map[s], syn_map[p], mr)
+                verdict, arm_v, reason, res = adjudicate_pair_v47(st, syn_map[s], syn_map[p], mr)
                 f = res["f"]
                 nct = f["nct_id"]
                 if verdict == "ADJUDICATED_SAME_ARM_PAIR" and arm_v:
@@ -867,7 +980,9 @@ def main() -> None:
                 adj_rows.append({
                     "Query_Type": "Dual_Pair_HNSCC", "Query_Target": f"{s}+{p}", "Query_Term": term,
                     "Raw_TotalCount": qobj.get("totalCount", 0), "NCT_ID": nct, "Title": f["title"],
-                    "Overall_Status": f["overall_status"], "Enrollment_Count": f["enrollment_count"],
+                    "Overall_Status": f["overall_status"],
+                    "Registry_Status_Category": f["registry_status_category"],
+                    "Enrollment_Count": f["enrollment_count"],
                     "Has_Results_Posted": f["has_results_posted"], "Primary_Completion_Date": f["primary_completion_date"],
                     "Last_Update_Post_Date": f["last_update_post_date"], "Is_Withdrawn_Or_Zero_Enrolment": f["is_withdrawn_or_zero"],
                     "Anatomical_Site_Category": res["Anatomical_Site_Category"],
@@ -883,9 +998,11 @@ def main() -> None:
                     "RT_Requirement": res["RT_Requirement"],
                     "ArmGroups_Present": f["arm_groups_present"],
                     "Arm_Verified": arm_v, "Same_Arm_RT_Verified": arm_v,
-                    "Arm_RT_Linkage": "Explicit_In_Arm_RT" if arm_v else "Not_Confirmed",
+                    "Universal_RT_Backbone_Verified": res["universal_rt_backbone_verified"],
+                    "RT_Arm_Linkage_Status": res["rt_arm_linkage_status"],
+                    "Arm_RT_Linkage": res["rt_arm_linkage_status"] if arm_v else "Not_Confirmed",
                     "Study_Level_Screen_Passed": arm_v,
-                    "Arm_Level_Confirmed_Active_Or_Completed": arm_v,
+                    "Arm_Level_Eligibility_Adjudicated": arm_v,
                     "ArmA_Bucket": "",
                     "Manually_Reviewed": bool(mr is not None),
                     "Manual_Override_Applied": bool(mr and mr["binding_decision"] != "NOTE_ONLY"),
@@ -894,13 +1011,24 @@ def main() -> None:
             pair_counts[(s, p)] = valid_n
 
     unbound = set(man_lookup.keys()) - bound_keys
-    assert not unbound, f"Unbound manual_trial_adjudication_v46.json entries: {sorted(unbound)}"
+    assert not unbound, f"Unbound manual_trial_adjudication_v47.json entries: {sorted(unbound)}"
     print(f"Binding assertion PASS: all {len(man_lookup)} manual adjudication entries bound to snapshot records.")
 
+    arm_b_sum_df = pd.DataFrame(arm_b_sum_rows)
+    active_check = {
+        r["Protector_Drug"]: int(r["Recruiting"]) + int(r["Active_Not_Recruiting"])
+        for _, r in arm_b_sum_df.iterrows()
+    }
+    assert active_check["Benzydamine"] == 0, f"Expected Benzydamine active=0, got {active_check['Benzydamine']}"
+    assert active_check["Amifostine"] == 0, f"Expected Amifostine active=0, got {active_check['Amifostine']}"
+    assert active_check["Palifermin"] == 0, f"Expected Palifermin active=0, got {active_check['Palifermin']}"
+    assert active_check["BMX-001"] == 1, f"Expected BMX-001 active=1, got {active_check['BMX-001']}"
+    print("Arm B 10-category status assertion PASS (Recruiting+Active_Not_Recruiting: Benzydamine=0, Amifostine=0, Palifermin=0, BMX-001=1).")
+
     adj_df = pd.DataFrame(adj_rows)
-    adj_df.to_csv(processed_dir / "trial_adjudication_ctgov_v46.csv", index=False)
-    pd.DataFrame(arm_a_sum_rows).to_csv(processed_dir / "arm_a_ctgov_summary_v46.csv", index=False)
-    pd.DataFrame(arm_b_sum_rows).to_csv(processed_dir / "arm_b_ctgov_summary_v46.csv", index=False)
+    adj_df.to_csv(processed_dir / "trial_adjudication_ctgov_v47.csv", index=False)
+    pd.DataFrame(arm_a_sum_rows).to_csv(processed_dir / "arm_a_ctgov_summary_v47.csv", index=False)
+    arm_b_sum_df.to_csv(processed_dir / "arm_b_ctgov_summary_v47.csv", index=False)
 
     ddi_rows = []
     merged_rows = []
@@ -941,8 +1069,8 @@ def main() -> None:
                 **ddi,
             })
 
-    pd.DataFrame(ddi_rows).to_csv(processed_dir / "ddi_pairwise_v46.csv", index=False)
-    pd.DataFrame(merged_rows).to_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v46.csv", index=False)
+    pd.DataFrame(ddi_rows).to_csv(processed_dir / "ddi_pairwise_v47.csv", index=False)
+    pd.DataFrame(merged_rows).to_csv(outputs_dir / "manuscript_therapeutic_ratio_matrix_v47.csv", index=False)
     print(f"Adjudicated {len(adj_df)} CT.gov records (unique NCTs: {adj_df['NCT_ID'].nunique()})")
 
 
