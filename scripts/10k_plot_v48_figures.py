@@ -1,4 +1,4 @@
-"""v4.8 Honest 300-DPI British-English Publication Figures (Pair-Level [EXCL] Highlight, Differentiated PRISM 10/6/0, 0-80 Index)."""
+"""v4.8 Honest 300-DPI British-English Publication Figures (Framework Diagram + Heatmap + Evidence Summary)."""
 
 from pathlib import Path
 import re
@@ -38,7 +38,235 @@ def fmt_score(val: float, pair_flag: str) -> str:
     return s
 
 
-def plot_fig1(outputs_dir: Path) -> None:
+def _draw_box(
+    ax: plt.Axes,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    body: str,
+    fc: str,
+    ec: str,
+    title_col: str = "#1B2631",
+    body_col: str = "#2C3E50",
+    title_fs: float = 9.0,
+    body_fs: float = 7.6,
+    lw: float = 1.6,
+) -> None:
+    box = patches.FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle="round,pad=0.005,rounding_size=0.012",
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
+        zorder=2,
+    )
+    ax.add_patch(box)
+    if body:
+        ax.text(
+            x + w / 2.0,
+            y + h * 0.72,
+            title,
+            ha="center",
+            va="center",
+            fontsize=title_fs,
+            fontweight="bold",
+            color=title_col,
+            zorder=3,
+        )
+        ax.text(
+            x + w / 2.0,
+            y + h * 0.34,
+            body,
+            ha="center",
+            va="center",
+            fontsize=body_fs,
+            color=body_col,
+            linespacing=1.28,
+            zorder=3,
+        )
+    else:
+        ax.text(
+            x + w / 2.0,
+            y + h / 2.0,
+            title,
+            ha="center",
+            va="center",
+            fontsize=title_fs,
+            fontweight="bold",
+            color=title_col,
+            linespacing=1.25,
+            zorder=3,
+        )
+
+
+def plot_fig1_framework(outputs_dir: Path) -> None:
+    fig, ax = plt.subplots(figsize=(12.0, 7.5))
+    ax.set_xlim(0.0, 1.0)
+    ax.set_ylim(0.0, 1.0)
+    ax.axis("off")
+
+    # Main Title
+    ax.text(
+        0.50,
+        0.965,
+        "Dual-Arm Workflow, Categorical Risk Gates, and 80-Point Exploratory Prioritisation Framework",
+        ha="center",
+        va="center",
+        fontsize=12.4,
+        fontweight="bold",
+        color="#1B2631",
+    )
+
+    # --- BAND 1: Dual-Arm Intake (y: 0.73 to 0.92) ---
+    ax.text(0.02, 0.915, "1. Dual-Arm Candidate Intake", ha="left", va="center", fontsize=9.2, fontweight="bold", color="#1B4F72")
+    _draw_box(
+        ax, 0.03, 0.785, 0.42, 0.105,
+        "Arm A: Candidate Radiosensitisers",
+        "TCGA-HNSC 43 matched tumour–normal pairs + survival\n+ DGIdb druggability → 5 active + 1 historical drug",
+        fc="#EBF5FB", ec="#2874A6", title_col="#1B4F72", title_fs=9.3, body_fs=7.7,
+    )
+    _draw_box(
+        ax, 0.55, 0.785, 0.42, 0.105,
+        "Arm B: Oral Mucositis Protectors",
+        "RadBioNet + clinical literature + DepMap PRISM\n28 HNSCC squamous lines → 8 protector candidates",
+        fc="#E8F8F5", ec="#117A65", title_col="#0E6251", title_fs=9.3, body_fs=7.7,
+    )
+
+    # Converging arrows to 40 Active Pairs (+ 8 Historical Extension)
+    _draw_box(
+        ax, 0.30, 0.700, 0.40, 0.052,
+        "40 Active Pairs (+ 8 Historical Extension)",
+        "",
+        fc="#F4F6F7", ec="#34495E", title_col="#1B2631", title_fs=9.1, lw=1.8,
+    )
+    ax.annotate("", xy=(0.39, 0.754), xytext=(0.24, 0.783), arrowprops=dict(arrowstyle="->", color="#2874A6", lw=1.8))
+    ax.annotate("", xy=(0.61, 0.754), xytext=(0.76, 0.783), arrowprops=dict(arrowstyle="->", color="#117A65", lw=1.8))
+
+    # --- BAND 2: Categorical Safety & Risk Gates (y: 0.49 to 0.67) ---
+    ax.text(
+        0.02, 0.662,
+        "2. Categorical Safety & Risk Gates (Kept Outside Numeric Score)",
+        ha="left", va="center", fontsize=9.2, fontweight="bold", color="#7D6608",
+    )
+    ax.annotate("", xy=(0.50, 0.635), xytext=(0.50, 0.698), arrowprops=dict(arrowstyle="->", color="#34495E", lw=1.8))
+
+    _draw_box(
+        ax, 0.03, 0.515, 0.215, 0.115,
+        "Gate 1: No Configured\nExclusion Flag",
+        "Benzydamine, Pentoxifylline,\nAvasopasem, BMX-001",
+        fc="#EBF5FB", ec="#1B4F72", title_col="#1B4F72", title_fs=8.2, body_fs=7.2,
+    )
+    _draw_box(
+        ax, 0.262, 0.515, 0.205, 0.115,
+        "Gate 2: Antioxidant /\nROS Caution",
+        "Curcumin,\nMelatonin",
+        fc="#FEF9E7", ec="#9A7D0A", title_col="#7D6608", title_fs=8.2, body_fs=7.4,
+    )
+    _draw_box(
+        ax, 0.484, 0.515, 0.215, 0.115,
+        "Gate 3: Regulatory Avoid\n/ Off-Label High Risk",
+        "Amifostine,\nPalifermin",
+        fc="#FDEDEC", ec="#922B21", title_col="#78281F", title_fs=8.2, body_fs=7.4,
+    )
+    _draw_box(
+        ax, 0.718, 0.515, 0.252, 0.115,
+        "Independent Pair-Level Override",
+        "Protocol Exclusion (Nitroglycerin +\nBMX-001, NCT06532279) dominates\nacross all protector gates",
+        fc="#FADBD8", ec="#C0392B", title_col="#922B21", body_col="#641E16", title_fs=8.4, body_fs=7.2, lw=2.3,
+    )
+
+    # --- BAND 3: 5-Component Exploratory Prioritisation Index (y: 0.07 to 0.46) ---
+    ax.text(
+        0.02, 0.455,
+        "3. Five-Component Exploratory Prioritisation Index (0–80 Points, Floored at 0.0)",
+        ha="left", va="center", fontsize=9.2, fontweight="bold", color="#1B2631",
+    )
+
+    # Proportional horizontal stacked bar: 25 + 20 + 10 + 15 + 10 = 80
+    bar_x0 = 0.03
+    bar_w = 0.94
+    bar_y = 0.365
+    bar_h = 0.062
+    segments = [
+        (25, "Arm A Target\nBiology (25)", "#2874A6", "white"),
+        (20, "Arm B Clinical\nEvidence (20)", "#117A65", "white"),
+        (10, "PRISM\n(±10)", "#D4AC0D", "#1B2631"),
+        (15, "Regulatory &\nFormulation (15)", "#7D3C98", "white"),
+        (10, "DDI\n(10)", "#CA6F1E", "white"),
+    ]
+    seg_centers = []
+    cur_x = bar_x0
+    for pts, lbl, col, tcol in segments:
+        sw = bar_w * (pts / 80.0)
+        rect = patches.Rectangle((cur_x, bar_y), sw, bar_h, facecolor=col, edgecolor="white", linewidth=1.8, zorder=2)
+        ax.add_patch(rect)
+        ax.text(cur_x + sw / 2.0, bar_y + bar_h / 2.0, lbl, ha="center", va="center", fontsize=7.8, fontweight="bold", color=tcol, zorder=3)
+        seg_centers.append((cur_x + sw / 2.0, col))
+        cur_x += sw
+
+    # 5 aligned breakdown boxes below the bar
+    box_w = 0.176
+    box_gap = 0.015
+    box_y = 0.105
+    box_h = 0.215
+    breakdowns = [
+        (
+            "1. Arm A Target Biology\n(0 to 25 pts)",
+            "Paired overexpression (15)\n+ FDR-significant OS (10;\n0 default for nominal-only\nsurvival trends)",
+            "#EBF5FB", "#2874A6",
+        ),
+        (
+            "2. Arm B Clinical Evidence\n(0 to 20 pts)",
+            "Guideline (20), Qualified\nPhase III (12), Small RCT (6),\nCo-intervention RCT (4),\nPhase I/II + RCT (3), Avoid (0)",
+            "#E8F8F5", "#117A65",
+        ),
+        (
+            "3. PRISM Single-Agent\nViability (-10 to +10 pts)",
+            "Unirradiated 2.5 μM screen:\nReduced viability (+10),\nNeutral (+6), Not screened (0),\nPro-survival (-10)",
+            "#FEF9E7", "#B7950B",
+        ),
+        (
+            "4. Regulatory & Form.\nProxy (0 to 15 pts)",
+            "Oral/topical approved\n(7.5/drug), IV/biologic (5.0),\nInvestigational (3.0),\nDiscontinued (0.0)",
+            "#F5EEF8", "#7D3C98",
+        ),
+        (
+            "5. Drug–Drug Interaction\nScreen (0 to 10 pts)",
+            "Topical low-absorption\nproxy (7.0) vs. insufficient\npair data / caution /\nexclusion (0.0)",
+            "#FDF2E9", "#CA6F1E",
+        ),
+    ]
+    for i, ((btitle, bbody, bfc, bec), (scx, scol)) in enumerate(zip(breakdowns, seg_centers)):
+        bx = bar_x0 + i * (box_w + box_gap)
+        _draw_box(ax, bx, box_y, box_w, box_h, btitle, bbody, fc=bfc, ec=bec, title_fs=7.9, body_fs=7.0)
+        # Connector from segment bottom centre to box top centre
+        ax.plot([scx, bx + box_w / 2.0], [bar_y, box_y + box_h], color=scol, linewidth=1.3, linestyle="--", zorder=1)
+
+    # Footer Note
+    ax.text(
+        0.50,
+        0.040,
+        "Exploratory prioritisation index (0–80) for ranking experimental hypotheses only — does not establish clinical efficacy, pharmacological synergy, or absence of tumour radioprotection.",
+        ha="center",
+        va="center",
+        fontsize=7.8,
+        style="italic",
+        color="#2C3E50",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9F9", edgecolor="#BDC3C7", linewidth=1.0),
+    )
+
+    plt.tight_layout(pad=0.4)
+    out_path = outputs_dir / "fig1_scoring_framework_v48.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
+def plot_fig2_heatmap(outputs_dir: Path) -> None:
     ext_df = pd.read_csv(outputs_dir / "extended_matrix_with_historical_v48.csv")
     prim_df = pd.read_csv(outputs_dir / "primary_active_matrix_v48.csv")
 
@@ -99,7 +327,6 @@ def plot_fig1(outputs_dir: Path) -> None:
         ax=ax,
     )
 
-    # Bold contrasting border box around pair-level Protocol Exclusion cell (Nitroglycerin + BMX-001)
     for cx, ry in excl_coords:
         rect = patches.Rectangle(
             (cx + 0.03, ry + 0.03), 0.94, 0.94,
@@ -135,7 +362,7 @@ def plot_fig1(outputs_dir: Path) -> None:
     ax.set_xticklabels(prot_order, rotation=20, ha="right", fontsize=9.5)
     ax.set_xlabel("Arm B: Oral Mucositis Mitigator / Protector Candidate (Stratified by Protector Risk-Gate Tier)", fontsize=10.2, fontweight="bold", labelpad=8)
     ax.set_ylabel("Arm A: Candidate Compound (Putative Target)", fontsize=10.2, fontweight="bold", labelpad=8)
-    ax.set_title("Exploratory Dual-Arm HNSCC Prioritisation Matrix (v4.8)", fontsize=13.2, fontweight="bold", pad=52)
+    ax.set_title("Figure 2. Exploratory Dual-Arm HNSCC Prioritisation Matrix (v4.8)", fontsize=13.2, fontweight="bold", pad=52)
 
     legend_txt = (
         "P-CYT: Reduced viability (<= -0.50; 10 pts)  |  P-NEU: Neutral viability (-0.50 to +0.20; 6 pts)  |  NO-P: No evaluable HNSCC PRISM result (0 pts)\n"
@@ -144,7 +371,7 @@ def plot_fig1(outputs_dir: Path) -> None:
     fig.text(0.47, 0.905, legend_txt, ha="center", va="center", fontsize=7.4, color="#222222")
 
     plt.tight_layout(rect=[0, 0, 1, 0.88])
-    out_path = outputs_dir / "fig1_exploratory_prioritization_heatmap_v48.png"
+    out_path = outputs_dir / "fig2_exploratory_prioritization_heatmap_v48.png"
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
     print(f"Saved {out_path}")
@@ -156,7 +383,7 @@ def _split_tokens(val: object) -> list[str]:
     return [t.strip() for t in re.split(r"[;,|]", str(val)) if t.strip()]
 
 
-def plot_fig2(root: Path, processed_dir: Path, outputs_dir: Path) -> None:
+def plot_fig3_evidence(root: Path, processed_dir: Path, outputs_dir: Path) -> None:
     targets_df = pd.read_csv(processed_dir / "arm_a_validated_targets_v48.csv")
     hpv_df = pd.read_csv(processed_dir / "arm_a_hpv_stratified_v48.csv")
     vetted_b = pd.read_csv(processed_dir / "arm_b_expanded_vetted_v48.csv")
@@ -269,9 +496,9 @@ def plot_fig2(root: Path, processed_dir: Path, outputs_dir: Path) -> None:
     ax2.spines["right"].set_visible(False)
     ax2.text(-0.10, 1.06, "B", transform=ax2.transAxes, fontsize=14, fontweight="bold")
 
-    fig.suptitle("Arm A Unadjusted Continuous OS Associations and Arm B Single-Agent PRISM Viability (v4.8)", fontsize=12.3, fontweight="bold", y=0.98)
+    fig.suptitle("Figure 3. Arm A Unadjusted Continuous OS Associations and Arm B Single-Agent PRISM Viability (v4.8)", fontsize=12.3, fontweight="bold", y=0.98)
     plt.tight_layout(rect=[0, 0, 1, 0.94])
-    out_path = outputs_dir / "fig2_exploratory_evidence_summary_v48.png"
+    out_path = outputs_dir / "fig3_exploratory_evidence_summary_v48.png"
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
     print(f"Saved {out_path}")
@@ -279,8 +506,10 @@ def plot_fig2(root: Path, processed_dir: Path, outputs_dir: Path) -> None:
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    plot_fig1(root / "outputs")
-    plot_fig2(root, root / "processed", root / "outputs")
+    outputs_dir = root / "outputs"
+    plot_fig1_framework(outputs_dir)
+    plot_fig2_heatmap(outputs_dir)
+    plot_fig3_evidence(root, root / "processed", outputs_dir)
 
 
 if __name__ == "__main__":

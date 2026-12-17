@@ -1,4 +1,4 @@
-"""Post-process outputs/manuscript_blinded_v47.docx: Calibri font, true landscape Tables 2-3, compact Table 3 single-page fit, cantSplit/tblHeader, blank author metadata."""
+"""Post-process outputs/manuscript_blinded_v48.docx: Calibri font, true landscape Tables 1-3, compact Table 3 single-page fit, cantSplit/tblHeader, blank author metadata."""
 
 from pathlib import Path
 from docx import Document
@@ -97,10 +97,15 @@ def main() -> None:
         sec.left_margin = Inches(0.85)
         sec.right_margin = Inches(0.85)
 
-    # Format Table 1 (Portrait, 11 cols, ~6.80 in)
+    # Format Table 1 in its own true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 1:
+        t1_el = doc.tables[0]._tbl
+        t1_prev = t1_el.getprevious()
+        if t1_prev is not None:
+            insert_section_break_before_or_after(t1_prev, landscape=False)
+        insert_section_break_before_or_after(t1_el, landscape=True)
         t1_data = _unwrap_data_table(doc.tables[0])
-        set_table_formatting(t1_data, [0.76, 0.48, 0.36, 0.56, 0.56, 0.56, 0.62, 0.56, 0.52, 0.88, 0.94], font_pt=7.2, cell_pad_dxa=25)
+        set_table_formatting(t1_data, [1.15, 0.90, 0.72, 0.85, 0.88, 1.05, 0.95, 0.85, 0.85, 0.95, 0.75], font_pt=8.0, cell_pad_dxa=25)
 
     # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
     if len(doc.tables) >= 3:
@@ -125,7 +130,7 @@ def main() -> None:
         set_table_formatting(t2_data, [0.95, 1.85, 1.35, 1.85, 1.35, 2.55], font_pt=8.0, cell_pad_dxa=30)
         set_table_formatting(
             t3_data,
-            [0.42, 1.45, 0.90, 0.85, 0.50, 1.12, 0.50, 0.50, 0.55, 0.48, 0.48, 2.15],
+            [0.45, 1.65, 1.05, 0.95, 0.55, 1.15, 0.55, 0.55, 0.55, 0.78, 0.50, 0.90],
             font_pt=7.5,
             cell_pad_dxa=18,
             space_pt=0.0,
@@ -133,7 +138,7 @@ def main() -> None:
         )
 
     doc.save(doc_path)
-    print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 2-3) and cleared metadata in {doc_path}")
+    print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 1-3) and cleared metadata in {doc_path}")
 
 
 if __name__ == "__main__":

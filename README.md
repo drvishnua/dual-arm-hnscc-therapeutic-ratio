@@ -28,7 +28,7 @@ quarto render outputs/title_page_v48.qmd --to docx
 python scripts/12_format_docx_tables.py
 ```
 
-*(Pass `--refresh` on `07_ddi_and_ctri.py` or omit `--offline` on `02_arm_a_drugs.py` / `03_arm_b_filter.py` to refresh frozen JSON snapshots in `raw/api_snapshots/`. Legacy scripts are archived in `scripts/legacy/`.)*
+*(Pass `--refresh` on `07_ddi_and_ctri.py` or omit `--offline` on `02_arm_a_drugs.py` / `03_arm_b_filter.py` to refresh frozen JSON snapshots in `raw/api_snapshots/`. Legacy scripts are archived in `scripts/legacy/`. `10k_plot_v48_figures.py` generates Figures 1–3: `outputs/fig1_scoring_framework_v48.png`, `outputs/fig2_exploratory_prioritization_heatmap_v48.png`, and `outputs/fig3_exploratory_evidence_summary_v48.png`.)*
 
 ## Raw Datasets & Exact Download Sources
 
