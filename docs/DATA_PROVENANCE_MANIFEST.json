@@ -1,6 +1,6 @@
 {
   "manifest_version": "v4.8",
-  "generated_utc": "2026-12-17T15:46:58Z",
+  "generated_utc": "2026-12-17T15:55:37Z",
   "raw_datasets_and_api_snapshots": [
     {
       "path": "raw/HNSC_clinicalMatrix.tsv",
@@ -293,13 +293,13 @@
   "local_submission_artifacts": [
     {
       "path": "outputs/manuscript_blinded_v48.qmd",
-      "size_bytes": 35577,
-      "sha256": "155fcd1476c4014d0961b868de79f4d540b770d35cdd9a5abf39d7921acb2f0b"
+      "size_bytes": 35610,
+      "sha256": "9936db460cb9a4fcadb948eb729e97af5e01ca626e6f01c8d6b6da03f0cb93ed"
     },
     {
       "path": "outputs/manuscript_blinded_v48.docx",
-      "size_bytes": 2552039,
-      "sha256": "105aa7139053a909d53350ea126f411e6e185e9408c1b46444d27f97e1ed1480"
+      "size_bytes": 2552054,
+      "sha256": "afc13486d2747afd1238602e6531d9d885e81bc31556970ae80cda6716c47aa9"
     },
     {
       "path": "outputs/title_page_v48.qmd",
@@ -368,8 +368,8 @@
     },
     {
       "path": "submission/blinded_for_review/Manuscript_Blinded.docx",
-      "size_bytes": 2552039,
-      "sha256": "105aa7139053a909d53350ea126f411e6e185e9408c1b46444d27f97e1ed1480"
+      "size_bytes": 2552054,
+      "sha256": "afc13486d2747afd1238602e6531d9d885e81bc31556970ae80cda6716c47aa9"
     },
     {
       "path": "submission/editorial_unblinded/Cover_Letter.docx",
