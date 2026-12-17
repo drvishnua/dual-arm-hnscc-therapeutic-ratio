@@ -1,0 +1,30 @@
+---
+format:
+  docx:
+    toc: false
+    number-sections: false
+---
+
+17 December 2026
+
+To the Editor-in-Chief  
+*Medical Oncology* (Springer Nature)
+
+Dear Editor-in-Chief,
+
+I am pleased to submit the original research manuscript entitled **"Targeting Radioresistance While Sparing the Mucosa: An Exploratory Dual-Arm Computational Framework for Drug-Pair Prioritisation in Head and Neck Squamous Cell Carcinoma"** (comprising 3 Figures, 3 Tables, and 2 Online Resources) for consideration as an Original Article in *Medical Oncology* via the **Subscription (no-APC)** publishing route.
+
+This computational, hypothesis-generating study integrates paired The Cancer Genome Atlas Head and Neck Squamous Cell Carcinoma (TCGA-HNSC) multi-omics validation (43 paired tumour–normal patients; 519 overall-survival primary tumours; subsite-aware human papillomavirus [HPV] stratification), Drug–Gene Interaction Database (DGIdb 5.0) target mapping, unirradiated Dependency Map Profiling Relative Inhibition Simultaneously in Mixtures (DepMap PRISM) 2.5 μM viability across 28 head and neck squamous cell carcinoma (HNSCC) cell lines, cross-jurisdictional regulatory/formulation proxies, pairwise drug–drug interaction screening, and archived ClinicalTrials.gov v2 screening (290 retrieved records; 286 unique National Clinical Trial [NCT] identifiers). Across 286 unique records retrieved using our prespecified search strategy, no dedicated same-arm dual-agent HNSCC radiotherapy trial was identified. Regimen eligibility was decoupled from the complete 14-value official ClinicalTrials.gov study status classification mapped to 16 mutually exclusive literal status-with-results categories across five separate fields, and universal radiotherapy backbones were explicitly verified rather than assumed. Within Gate 1, three pairs tied for Rank 1 at 67.0/80.0 around topical benzydamine, while nitroglycerin + BMX-001 (28.5/80.0) was separated under pair-level protocol exclusion (*NCT06532279*). Across 35 sensitivity scenarios, rankings remained stable (Spearman rank correlation = 0.8969–1.0000).
+
+**Note Regarding Author Email Address:** In accordance with *Medical Oncology*'s submission policy on institutional email addresses, I wish to clarify transparently that I completed my postgraduate MD training in Radiation Oncology in November 2026 and conducted this secondary computational study as an independent researcher without a current institutional affiliation or institutional email address. My identity and research provenance can be verified directly via my registered ORCID ([https://orcid.org/0009-0006-1420-9042](https://orcid.org/0009-0006-1420-9042)) and the public code repository (`https://github.com/drvishnua/dual-arm-hnscc-therapeutic-ratio`).
+
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. I declare no competing financial or non-financial interests and received no external funding. In accordance with anonymous peer review, all author identifiers and repository links are confined to the separate Title Page.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+**Dr. Vishnu Alagarsamy, MD (Radiation Oncology)**  
+Independent Researcher, Chennai, Tamil Nadu, India  
+ORCID: [https://orcid.org/0009-0006-1420-9042](https://orcid.org/0009-0006-1420-9042)  
+Email: drvishnu.a.245@gmail.com

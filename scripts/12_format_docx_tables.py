@@ -1,8 +1,8 @@
-"""Post-process outputs/manuscript_blinded_v48.docx: Calibri font, true landscape Tables 1-3, compact Table 3 single-page fit, cantSplit/tblHeader, blank author metadata."""
+"""Post-process outputs/manuscript_blinded_v48.docx: Times New Roman font, automatic page numbering, true landscape Tables 1-3, compact Table 3 single-page fit, cantSplit/tblHeader, blank author metadata."""
 
 from pathlib import Path
 from docx import Document
-from docx.enum.section import WD_ORIENT, WD_SECTION
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
@@ -11,8 +11,8 @@ from docx.shared import Inches, Pt
 def set_table_formatting(
     table,
     widths_in: list[float],
-    font_pt: float = 8.5,
-    cell_pad_dxa: int = 30,
+    font_pt: float = 8.0,
+    cell_pad_dxa: int = 25,
     space_pt: float = 0.5,
     line_spacing: float | None = None,
 ) -> None:
@@ -39,7 +39,7 @@ def set_table_formatting(
                 if line_spacing is not None:
                     para.paragraph_format.line_spacing = line_spacing
                 for run in para.runs:
-                    run.font.name = "Calibri"
+                    run.font.name = "Times New Roman"
                     run.font.size = Pt(font_pt)
 
 
@@ -73,6 +73,49 @@ def _unwrap_data_table(tbl):
     return tbl
 
 
+def add_page_number_footer(doc: Document) -> None:
+    sec0 = doc.sections[0]
+    footer = sec0.footer
+    footer.is_linked_to_previous = False
+    p = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    # Clear existing runs
+    for r in list(p.runs):
+        r._element.getparent().remove(r._element)
+    fld = OxmlElement("w:fldSimple")
+    fld.set(qn("w:instr"), "PAGE")
+    r = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), "Times New Roman")
+    rFonts.set(qn("w:hAnsi"), "Times New Roman")
+    sz = OxmlElement("w:sz")
+    sz.set(qn("w:val"), "20")
+    rPr.append(rFonts)
+    rPr.append(sz)
+    r.append(rPr)
+    t = OxmlElement("w:t")
+    t.text = "1"
+    r.append(t)
+    fld.append(r)
+    p._p.append(fld)
+
+    # Propagate footerReference from final sectPr to all inline sectPr elements
+    final_sectPr = doc.sections[-1]._sectPr
+    frefs = final_sectPr.findall(qn("w:footerReference"))
+    if not frefs:
+        frefs = sec0._sectPr.findall(qn("w:footerReference"))
+    if frefs:
+        rid = frefs[0].get(qn("r:id"))
+        for sectPr in doc.element.body.iter(qn("w:sectPr")):
+            existing = sectPr.findall(qn("w:footerReference"))
+            if not existing:
+                fref = OxmlElement("w:footerReference")
+                fref.set(qn("w:type"), "default")
+                fref.set(qn("r:id"), rid)
+                sectPr.append(fref)
+
+
 def main() -> None:
     doc_path = Path("outputs/manuscript_blinded_v48.docx")
     doc = Document(doc_path)
@@ -82,12 +125,15 @@ def main() -> None:
     doc.core_properties.last_modified_by = ""
     doc.core_properties.comments = ""
 
-    # Standardize font to Calibri on all body paragraphs and fit Abstract cleanly on Page 1
+    # Standardize font to plain Times New Roman across body paragraphs
     for i, para in enumerate(doc.paragraphs):
+        style_name = (para.style.name or "") if para.style else ""
         for run in para.runs:
-            run.font.name = "Calibri"
+            run.font.name = "Times New Roman"
             if i == 0:
-                run.font.size = Pt(20)
+                run.font.size = Pt(16)
+            elif "Heading" not in style_name and not run.font.size:
+                run.font.size = Pt(10.5)
         if para.paragraph_format.space_after and para.paragraph_format.space_after > Pt(3):
             para.paragraph_format.space_after = Pt(2)
         if para.paragraph_format.space_before and para.paragraph_format.space_before > Pt(8):
@@ -97,7 +143,7 @@ def main() -> None:
         sec.left_margin = Inches(0.85)
         sec.right_margin = Inches(0.85)
 
-    # Format Table 1 in its own true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
+    # Format Table 1 in its own true Landscape section
     if len(doc.tables) >= 1:
         t1_el = doc.tables[0]._tbl
         t1_prev = t1_el.getprevious()
@@ -107,7 +153,7 @@ def main() -> None:
         t1_data = _unwrap_data_table(doc.tables[0])
         set_table_formatting(t1_data, [1.15, 0.90, 0.72, 0.85, 0.88, 1.05, 0.95, 0.85, 0.85, 0.95, 0.75], font_pt=8.0, cell_pad_dxa=25)
 
-    # Wrap Table 2 and Table 3 in a true Landscape section (11.0 x 8.5 in, 0.55 in margins -> ~9.9 in usable)
+    # Wrap Table 2 and Table 3 in a true Landscape section
     if len(doc.tables) >= 3:
         t2_el = doc.tables[1]._tbl
         t3_el = doc.tables[2]._tbl
@@ -118,7 +164,6 @@ def main() -> None:
 
         t2_data = _unwrap_data_table(doc.tables[1])
         t3_data = _unwrap_data_table(doc.tables[2])
-        # Insert explicit page break before Table 3 so all 16 rows sit on ONE single landscape page
         br_p = OxmlElement("w:p")
         br_r = OxmlElement("w:r")
         br_el = OxmlElement("w:br")
@@ -137,8 +182,9 @@ def main() -> None:
             line_spacing=1.0,
         )
 
+    add_page_number_footer(doc)
     doc.save(doc_path)
-    print(f"Formatted {len(doc.tables)} tables (with landscape sections for Tables 1-3) and cleared metadata in {doc_path}")
+    print(f"Formatted {len(doc.tables)} tables (Times New Roman, page numbering, landscape Tables 1-3) and cleared metadata in {doc_path}")
 
 
 if __name__ == "__main__":

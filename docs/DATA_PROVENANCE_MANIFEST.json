@@ -1,6 +1,6 @@
 {
   "manifest_version": "v4.8",
-  "generated_utc": "2026-12-17T12:57:31Z",
+  "generated_utc": "2026-12-17T15:46:58Z",
   "raw_datasets_and_api_snapshots": [
     {
       "path": "raw/HNSC_clinicalMatrix.tsv",
@@ -86,8 +86,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 4726,
-      "sha256": "0d6d3e0382f1c9684d45346c4daf52318961c5656c94a3432048cd1611e6c59d"
+      "size_bytes": 4632,
+      "sha256": "6e4987e40cf53b757550acb2aa3f9ae106aa831098a78b24e9dae3174fe4b89a"
     },
     {
       "path": "requirements.txt",
@@ -156,8 +156,8 @@
     },
     {
       "path": "scripts/10k_plot_v48_figures.py",
-      "size_bytes": 21650,
-      "sha256": "05ce1e25658c35ecded637b55762861836ce8a4426c925bbb294291c0af8b535"
+      "size_bytes": 20021,
+      "sha256": "278c1d34e84e93c1b25e12a9f65532e560effe02864f2d9c16f4ab19bc05f11f"
     },
     {
       "path": "scripts/11_resolve_citations.py",
@@ -166,8 +166,8 @@
     },
     {
       "path": "scripts/12_format_docx_tables.py",
-      "size_bytes": 5658,
-      "sha256": "63f937e9e2829fd227b55e74403d9f7de8930ba4f8195129a027c871569ebb1f"
+      "size_bytes": 7208,
+      "sha256": "58e2e1bc58107beffc1620d1e60f2a7e6e2fdc6935a16ae4b1326b614a8e20dc"
     },
     {
       "path": "config/arm_a_b_regulatory_registry_v48.json",
@@ -275,56 +275,66 @@
       "sha256": "05ad2839116e3d1aefdbd43db3b140dc5b7e7a862c5846ace3dcd01b7467453f"
     },
     {
-      "path": "outputs/fig1_scoring_framework_v48.png",
-      "size_bytes": 589522,
-      "sha256": "11d71d1a8976250d91eeea42a55a81a103bfa5c765492417738cef7e62406553"
+      "path": "outputs/Fig1.png",
+      "size_bytes": 1067294,
+      "sha256": "093383617de156ef7e9d122f662161b2e204eee7e14ba2da48650ddce728a6f9"
     },
     {
-      "path": "outputs/fig2_exploratory_prioritization_heatmap_v48.png",
-      "size_bytes": 580812,
-      "sha256": "eb12e500734282cb827feb4f7ca3cfbc166f84a6ee3d583164f460d5ef43b832"
+      "path": "outputs/Fig2.png",
+      "size_bytes": 989804,
+      "sha256": "214db6f01693899299ac1a1a8011e795a1801b533ab7288415a8480c6a404338"
     },
     {
-      "path": "outputs/fig3_exploratory_evidence_summary_v48.png",
-      "size_bytes": 441937,
-      "sha256": "73fe21b58103955f8a0d2c693cae05832db027ccbf75fa7f9d2902ab4e00ddca"
+      "path": "outputs/Fig3.png",
+      "size_bytes": 767358,
+      "sha256": "cec345a8ebab19af2b70db51aa57ce4ff81de20d041e278f282ddf9dbbd448f5"
     }
   ],
   "local_submission_artifacts": [
     {
       "path": "outputs/manuscript_blinded_v48.qmd",
-      "size_bytes": 46393,
-      "sha256": "4c56e76583903643fdb5a8a35e17d0081ec71c2f379715df37cb2e441bbcfc8f"
+      "size_bytes": 35577,
+      "sha256": "155fcd1476c4014d0961b868de79f4d540b770d35cdd9a5abf39d7921acb2f0b"
     },
     {
       "path": "outputs/manuscript_blinded_v48.docx",
-      "size_bytes": 1540904,
-      "sha256": "d4ea6ff69fe8f4bdd37042357beb564d1b1b19c6e8885c496d29c1d336d75010"
+      "size_bytes": 2552039,
+      "sha256": "105aa7139053a909d53350ea126f411e6e185e9408c1b46444d27f97e1ed1480"
     },
     {
       "path": "outputs/title_page_v48.qmd",
-      "size_bytes": 2021,
-      "sha256": "4c36dfd529305b4bfb444703a0b78ad73eac22106c959e29eb1908d1249c8fe1"
+      "size_bytes": 1907,
+      "sha256": "05d47671425781021f745805432332feb3ec1f1fa1934aa82011816431c65a7a"
     },
     {
       "path": "outputs/title_page_v48.docx",
-      "size_bytes": 12266,
-      "sha256": "2c2cc9e7d5fea685be8f1c712027c8c3656522fc263baea03e567d4be4884706"
+      "size_bytes": 12260,
+      "sha256": "56bc508e0aebacf8277ead55420805c33fcd21fb8b8fc3c5b347cf7b24751e9e"
     },
     {
       "path": "outputs/references.bib",
-      "size_bytes": 17141,
-      "sha256": "6f23eb8c83374d300a5e6ad5a503a70b3cb5ac148d70a784588932e45fbfd0dc"
+      "size_bytes": 16904,
+      "sha256": "b75b8336c745459d1e2492a9120fa5aeebb4987a2db704dc7c85918ca55ec506"
     },
     {
       "path": "outputs/vancouver.csl",
-      "size_bytes": 18661,
-      "sha256": "30c63e286b4c5ba18d21061c94583126518092d00a5e60f6924c5f8d18b7bf54"
+      "size_bytes": 18674,
+      "sha256": "93b7d2de4d10a35a8f90d0ae30908aa898ff698536b36f562f045a83804e83de"
     },
     {
       "path": "outputs/cover_letter_medonc_v48.md",
-      "size_bytes": 2566,
-      "sha256": "594af9d94f1ff99a3e5893c1076fc13fcc3e013306762fbbb56248d3ab803fc4"
+      "size_bytes": 3229,
+      "sha256": "8832cc4a99e5d7dc9105ad0e8f18575f2d285c597c86089bd970f373502f6d80"
+    },
+    {
+      "path": "outputs/cover_letter_medonc_v48.qmd",
+      "size_bytes": 3376,
+      "sha256": "72c9aff7d1fec59d1bdb064d4660c1e5bbe35565260e4f08fa39d1fd559034f2"
+    },
+    {
+      "path": "outputs/cover_letter_medonc_v48.docx",
+      "size_bytes": 12576,
+      "sha256": "aa89108c9fa74ba9ca7381373ac89c2cd7e43707996c5bbfe53a216ed5d877de"
     },
     {
       "path": "outputs/highlights_v48.md",
@@ -332,49 +342,54 @@
       "sha256": "f109fbaa17f5a73fe6c2402b8cc58d840e8c342b82d863c3de0934f563fec83e"
     },
     {
-      "path": "submission_v48/blinded_for_review/fig1_scoring_framework_v48.png",
-      "size_bytes": 589522,
-      "sha256": "11d71d1a8976250d91eeea42a55a81a103bfa5c765492417738cef7e62406553"
+      "path": "submission/blinded_for_review/ESM_1.csv",
+      "size_bytes": 64242,
+      "sha256": "e78b19f79828ea6ae8461c40da2ca814d3f6fef13377880d77f7c58463afaf83"
     },
     {
-      "path": "submission_v48/blinded_for_review/fig2_exploratory_prioritization_heatmap_v48.png",
-      "size_bytes": 580812,
-      "sha256": "eb12e500734282cb827feb4f7ca3cfbc166f84a6ee3d583164f460d5ef43b832"
-    },
-    {
-      "path": "submission_v48/blinded_for_review/fig3_exploratory_evidence_summary_v48.png",
-      "size_bytes": 441937,
-      "sha256": "73fe21b58103955f8a0d2c693cae05832db027ccbf75fa7f9d2902ab4e00ddca"
-    },
-    {
-      "path": "submission_v48/blinded_for_review/manuscript_blinded_v48.docx",
-      "size_bytes": 1540904,
-      "sha256": "d4ea6ff69fe8f4bdd37042357beb564d1b1b19c6e8885c496d29c1d336d75010"
-    },
-    {
-      "path": "submission_v48/blinded_for_review/supplementary_table_s1_v48.csv",
-      "size_bytes": 64246,
-      "sha256": "41b86f60ce1a89a8f9ab8dc481971e754ac68c2a0e6bbcfb01acb67c71c8b08b"
-    },
-    {
-      "path": "submission_v48/blinded_for_review/supplementary_table_s2_ctgov_adjudication_v48.csv",
+      "path": "submission/blinded_for_review/ESM_2.csv",
       "size_bytes": 226818,
       "sha256": "05ad2839116e3d1aefdbd43db3b140dc5b7e7a862c5846ace3dcd01b7467453f"
     },
     {
-      "path": "submission_v48/editorial_unblinded/cover_letter_medonc_v48.md",
-      "size_bytes": 2566,
-      "sha256": "594af9d94f1ff99a3e5893c1076fc13fcc3e013306762fbbb56248d3ab803fc4"
+      "path": "submission/blinded_for_review/Fig1.png",
+      "size_bytes": 1067294,
+      "sha256": "093383617de156ef7e9d122f662161b2e204eee7e14ba2da48650ddce728a6f9"
     },
     {
-      "path": "submission_v48/editorial_unblinded/highlights_v48.md",
+      "path": "submission/blinded_for_review/Fig2.png",
+      "size_bytes": 989804,
+      "sha256": "214db6f01693899299ac1a1a8011e795a1801b533ab7288415a8480c6a404338"
+    },
+    {
+      "path": "submission/blinded_for_review/Fig3.png",
+      "size_bytes": 767358,
+      "sha256": "cec345a8ebab19af2b70db51aa57ce4ff81de20d041e278f282ddf9dbbd448f5"
+    },
+    {
+      "path": "submission/blinded_for_review/Manuscript_Blinded.docx",
+      "size_bytes": 2552039,
+      "sha256": "105aa7139053a909d53350ea126f411e6e185e9408c1b46444d27f97e1ed1480"
+    },
+    {
+      "path": "submission/editorial_unblinded/Cover_Letter.docx",
+      "size_bytes": 12576,
+      "sha256": "aa89108c9fa74ba9ca7381373ac89c2cd7e43707996c5bbfe53a216ed5d877de"
+    },
+    {
+      "path": "submission/editorial_unblinded/Cover_Letter.md",
+      "size_bytes": 3229,
+      "sha256": "8832cc4a99e5d7dc9105ad0e8f18575f2d285c597c86089bd970f373502f6d80"
+    },
+    {
+      "path": "submission/editorial_unblinded/Highlights.md",
       "size_bytes": 309,
       "sha256": "f109fbaa17f5a73fe6c2402b8cc58d840e8c342b82d863c3de0934f563fec83e"
     },
     {
-      "path": "submission_v48/editorial_unblinded/title_page_v48.docx",
-      "size_bytes": 12266,
-      "sha256": "2c2cc9e7d5fea685be8f1c712027c8c3656522fc263baea03e567d4be4884706"
+      "path": "submission/editorial_unblinded/Title_Page.docx",
+      "size_bytes": 12260,
+      "sha256": "56bc508e0aebacf8277ead55420805c33fcd21fb8b8fc3c5b347cf7b24751e9e"
     }
   ]
 }

@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from PIL import Image
 
 plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial"]
 plt.rcParams["axes.unicode_minus"] = False
@@ -36,6 +37,22 @@ def fmt_score(val: float, pair_flag: str) -> str:
     if pair_flag in {"Label_PD_Caution", "Mechanistic_PK_Caution"}:
         return f"{s}*"
     return s
+
+
+def _save_600dpi_rgb(fig: plt.Figure, out_path: Path) -> None:
+    fig.savefig(out_path, dpi=600, facecolor="white")
+    plt.close(fig)
+    with Image.open(out_path) as im:
+        if im.mode != "RGB":
+            bg = Image.new("RGB", im.size, (255, 255, 255))
+            if im.mode == "RGBA":
+                bg.paste(im, mask=im.split()[3])
+            else:
+                bg = im.convert("RGB")
+            bg.save(out_path, format="PNG", dpi=(600, 600))
+        else:
+            im.save(out_path, format="PNG", dpi=(600, 600))
+    print(f"Saved {out_path} (600 DPI RGB)")
 
 
 def _draw_box(
@@ -104,22 +121,10 @@ def _draw_box(
 
 
 def plot_fig1_framework(outputs_dir: Path) -> None:
-    fig, ax = plt.subplots(figsize=(12.0, 7.5))
+    fig, ax = plt.subplots(figsize=(12.0, 7.0))
     ax.set_xlim(0.0, 1.0)
-    ax.set_ylim(0.0, 1.0)
+    ax.set_ylim(0.08, 0.94)
     ax.axis("off")
-
-    # Main Title
-    ax.text(
-        0.50,
-        0.965,
-        "Dual-Arm Workflow, Categorical Risk Gates, and 80-Point Exploratory Prioritisation Framework",
-        ha="center",
-        va="center",
-        fontsize=12.4,
-        fontweight="bold",
-        color="#1B2631",
-    )
 
     # --- BAND 1: Dual-Arm Intake (y: 0.73 to 0.92) ---
     ax.text(0.02, 0.915, "1. Dual-Arm Candidate Intake", ha="left", va="center", fontsize=9.2, fontweight="bold", color="#1B4F72")
@@ -246,24 +251,8 @@ def plot_fig1_framework(outputs_dir: Path) -> None:
         # Connector from segment bottom centre to box top centre
         ax.plot([scx, bx + box_w / 2.0], [bar_y, box_y + box_h], color=scol, linewidth=1.3, linestyle="--", zorder=1)
 
-    # Footer Note
-    ax.text(
-        0.50,
-        0.040,
-        "Exploratory prioritisation index (0–80) for ranking experimental hypotheses only — does not establish clinical efficacy, pharmacological synergy, or absence of tumour radioprotection.",
-        ha="center",
-        va="center",
-        fontsize=7.8,
-        style="italic",
-        color="#2C3E50",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9F9", edgecolor="#BDC3C7", linewidth=1.0),
-    )
-
-    plt.tight_layout(pad=0.4)
-    out_path = outputs_dir / "fig1_scoring_framework_v48.png"
-    fig.savefig(out_path, dpi=300)
-    plt.close(fig)
-    print(f"Saved {out_path}")
+    plt.tight_layout(pad=0.35)
+    _save_600dpi_rgb(fig, outputs_dir / "Fig1.png")
 
 
 def plot_fig2_heatmap(outputs_dir: Path) -> None:
@@ -362,19 +351,9 @@ def plot_fig2_heatmap(outputs_dir: Path) -> None:
     ax.set_xticklabels(prot_order, rotation=20, ha="right", fontsize=9.5)
     ax.set_xlabel("Arm B: Oral Mucositis Mitigator / Protector Candidate (Stratified by Protector Risk-Gate Tier)", fontsize=10.2, fontweight="bold", labelpad=8)
     ax.set_ylabel("Arm A: Candidate Compound (Putative Target)", fontsize=10.2, fontweight="bold", labelpad=8)
-    ax.set_title("Figure 2. Exploratory Dual-Arm HNSCC Prioritisation Matrix (v4.8)", fontsize=13.2, fontweight="bold", pad=52)
 
-    legend_txt = (
-        "P-CYT: Reduced viability (<= -0.50; 10 pts)  |  P-NEU: Neutral viability (-0.50 to +0.20; 6 pts)  |  NO-P: No evaluable HNSCC PRISM result (0 pts)\n"
-        "[EXCL] = Pair-specific protocol exclusion (NCT06532279 excludes concurrent nitrates; dominates independently across all protector gates (Gate 1/2/3))  |  * Label-PD / mechanistic-PK DDI caution (0.0/10 DDI)"
-    )
-    fig.text(0.47, 0.905, legend_txt, ha="center", va="center", fontsize=7.4, color="#222222")
-
-    plt.tight_layout(rect=[0, 0, 1, 0.88])
-    out_path = outputs_dir / "fig2_exploratory_prioritization_heatmap_v48.png"
-    fig.savefig(out_path, dpi=300)
-    plt.close(fig)
-    print(f"Saved {out_path}")
+    plt.tight_layout(rect=[0, 0, 1, 0.94])
+    _save_600dpi_rgb(fig, outputs_dir / "Fig2.png")
 
 
 def _split_tokens(val: object) -> list[str]:
@@ -424,12 +403,6 @@ def plot_fig3_evidence(root: Path, processed_dir: Path, outputs_dir: Path) -> No
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels(genes, fontsize=10, fontweight="bold")
     ax1.set_xlabel("Continuous OS Hazard Ratio (Log Scale, 95% CI)", fontsize=10, fontweight="bold")
-    ax1.set_title(
-        "Oropharyngeal HPV-neg (n = 8, 1 event) not Cox-estimated; no target survives BH-FDR\n"
-        "(bulk q >= 0.153; nominal OS points = 0.0; CA9 PFI PH violated, cont p = 0.0046)",
-        fontsize=8.3,
-        pad=10,
-    )
     ax1.legend(loc="lower left", fontsize=7.3, frameon=True, ncol=1)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -490,18 +463,13 @@ def plot_fig3_evidence(root: Path, processed_dir: Path, outputs_dir: Path) -> No
     ax2.set_ylim(y_min, y_max)
     ax2.set_xlabel("Evaluable Arm B Candidates (4 of 8 in PRISM; 28/28 HNSCC Squamous Lines)", fontsize=9.3, fontweight="bold")
     ax2.set_ylabel("Single-Agent Tumour-Cell Viability Signal (2.5 uM LFC; Unirradiated)", fontsize=8.8, fontweight="bold")
-    ax2.set_title("DepMap PRISM Single-Agent HNSCC Screen (n = 28 Lines)", fontsize=9.5, pad=10)
     ax2.legend(loc="lower right", fontsize=7.4, frameon=True)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.text(-0.10, 1.06, "B", transform=ax2.transAxes, fontsize=14, fontweight="bold")
 
-    fig.suptitle("Figure 3. Arm A Unadjusted Continuous OS Associations and Arm B Single-Agent PRISM Viability (v4.8)", fontsize=12.3, fontweight="bold", y=0.98)
-    plt.tight_layout(rect=[0, 0, 1, 0.94])
-    out_path = outputs_dir / "fig3_exploratory_evidence_summary_v48.png"
-    fig.savefig(out_path, dpi=300)
-    plt.close(fig)
-    print(f"Saved {out_path}")
+    plt.tight_layout()
+    _save_600dpi_rgb(fig, outputs_dir / "Fig3.png")
 
 
 def main() -> None:
