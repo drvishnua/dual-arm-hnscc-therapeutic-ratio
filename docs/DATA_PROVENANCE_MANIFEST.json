@@ -1,6 +1,6 @@
 {
   "manifest_version": "v4.8",
-  "generated_utc": "2026-12-17T15:55:37Z",
+  "generated_utc": "2026-12-17T16:04:54Z",
   "raw_datasets_and_api_snapshots": [
     {
       "path": "raw/HNSC_clinicalMatrix.tsv",
@@ -293,23 +293,23 @@
   "local_submission_artifacts": [
     {
       "path": "outputs/manuscript_blinded_v48.qmd",
-      "size_bytes": 35610,
-      "sha256": "9936db460cb9a4fcadb948eb729e97af5e01ca626e6f01c8d6b6da03f0cb93ed"
+      "size_bytes": 35544,
+      "sha256": "c3f661bcf6b0c88aee0125a48185a6b8f6a27c76211e4bbe015ff3e621b94ddd"
     },
     {
       "path": "outputs/manuscript_blinded_v48.docx",
-      "size_bytes": 2552054,
-      "sha256": "afc13486d2747afd1238602e6531d9d885e81bc31556970ae80cda6716c47aa9"
+      "size_bytes": 2552024,
+      "sha256": "561d90c705ee84e05e14916b98503d115c0116c9cc5fe4db6703c0702ff2c023"
     },
     {
       "path": "outputs/title_page_v48.qmd",
-      "size_bytes": 1907,
-      "sha256": "05d47671425781021f745805432332feb3ec1f1fa1934aa82011816431c65a7a"
+      "size_bytes": 2225,
+      "sha256": "f47ecaa5941ca5e6d9d869f01d10c526a602c068f3e0e34f6f8985e0976b3099"
     },
     {
       "path": "outputs/title_page_v48.docx",
-      "size_bytes": 12260,
-      "sha256": "56bc508e0aebacf8277ead55420805c33fcd21fb8b8fc3c5b347cf7b24751e9e"
+      "size_bytes": 12555,
+      "sha256": "4f505a409b0dfbeb3d760b8478d882269202531e7b97c730c183c9e381b0aa74"
     },
     {
       "path": "outputs/references.bib",
@@ -323,18 +323,18 @@
     },
     {
       "path": "outputs/cover_letter_medonc_v48.md",
-      "size_bytes": 3229,
-      "sha256": "8832cc4a99e5d7dc9105ad0e8f18575f2d285c597c86089bd970f373502f6d80"
+      "size_bytes": 3498,
+      "sha256": "19c544041200e22e0c4728bf2e697ca9a91ee0865da188033a8f9dcfe7971a60"
     },
     {
       "path": "outputs/cover_letter_medonc_v48.qmd",
-      "size_bytes": 3376,
-      "sha256": "72c9aff7d1fec59d1bdb064d4660c1e5bbe35565260e4f08fa39d1fd559034f2"
+      "size_bytes": 3725,
+      "sha256": "70a2bf92015999cc207976f708e27646a4c09300d5a462dffff052fedf0105c9"
     },
     {
       "path": "outputs/cover_letter_medonc_v48.docx",
-      "size_bytes": 12576,
-      "sha256": "aa89108c9fa74ba9ca7381373ac89c2cd7e43707996c5bbfe53a216ed5d877de"
+      "size_bytes": 12712,
+      "sha256": "2f8ab5df3dcbc266e8201a0763236adc3ea711175fea387df73b91306a4e3611"
     },
     {
       "path": "outputs/highlights_v48.md",
@@ -368,18 +368,18 @@
     },
     {
       "path": "submission/blinded_for_review/Manuscript_Blinded.docx",
-      "size_bytes": 2552054,
-      "sha256": "afc13486d2747afd1238602e6531d9d885e81bc31556970ae80cda6716c47aa9"
+      "size_bytes": 2552024,
+      "sha256": "561d90c705ee84e05e14916b98503d115c0116c9cc5fe4db6703c0702ff2c023"
     },
     {
       "path": "submission/editorial_unblinded/Cover_Letter.docx",
-      "size_bytes": 12576,
-      "sha256": "aa89108c9fa74ba9ca7381373ac89c2cd7e43707996c5bbfe53a216ed5d877de"
+      "size_bytes": 12712,
+      "sha256": "2f8ab5df3dcbc266e8201a0763236adc3ea711175fea387df73b91306a4e3611"
     },
     {
       "path": "submission/editorial_unblinded/Cover_Letter.md",
-      "size_bytes": 3229,
-      "sha256": "8832cc4a99e5d7dc9105ad0e8f18575f2d285c597c86089bd970f373502f6d80"
+      "size_bytes": 3498,
+      "sha256": "19c544041200e22e0c4728bf2e697ca9a91ee0865da188033a8f9dcfe7971a60"
     },
     {
       "path": "submission/editorial_unblinded/Highlights.md",
@@ -388,8 +388,8 @@
     },
     {
       "path": "submission/editorial_unblinded/Title_Page.docx",
-      "size_bytes": 12260,
-      "sha256": "56bc508e0aebacf8277ead55420805c33fcd21fb8b8fc3c5b347cf7b24751e9e"
+      "size_bytes": 12555,
+      "sha256": "4f505a409b0dfbeb3d760b8478d882269202531e7b97c730c183c9e381b0aa74"
     }
   ]
 }
